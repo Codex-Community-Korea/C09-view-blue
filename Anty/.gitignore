@@ -1,0 +1,16 @@
+/Library/
+/Temp/
+/UserSettings/
+/Logs/
+/Obj/
+/Build/
+/Builds/
+/MemoryCaptures/
+/Recordings/
+/.vs/
+/.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+__pycache__/
