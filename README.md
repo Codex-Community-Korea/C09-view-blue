@@ -1,4 +1,12 @@
-# 흰개미지옥 (Anty)
+# 뷰블루
+
+## 팀 정보
+
+**Campus War: AI Game Build** · 2026년 12월 20일 · 서울대학교 39동
+
+| 조 | 팀 번호 | 팀명 |
+| --- | --- | --- |
+| C조 | C09 | 뷰블루 |
 
 볼펜으로 선을 그어 영토를 넓히고, 설탕으로 개미 군체를 키우는 실시간 전략 게임입니다. 여섯 군체 중 **마지막까지 살아남으면 승리**합니다.
 
@@ -65,10 +73,4 @@
 3. 패키지 설치와 에셋 임포트가 끝나면 Project 창에서 [Assets/Scenes/SampleScene.unity](Anty/Assets/Scenes/SampleScene.unity)를 엽니다.
 4. 재생 버튼 옆에서 **Default**를 선택하고 **Play**를 누릅니다. 여러 창으로 테스트할 때는 Windows 플랫폼에서 **Anty 2 Editors** 또는 **Anty 4 Editors**를 선택하세요.
 
-## 팀 정보
 
-**Campus War: AI Game Build** · 2026년 12월 20일 · 서울대학교 39동
-
-| 조 | 팀 번호 | 팀명 |
-| --- | --- | --- |
-| C조 | C09 | 뷰블루 |
