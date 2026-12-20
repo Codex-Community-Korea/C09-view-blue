@@ -39,9 +39,11 @@ public class ExpansionTests
     {
         game.Begin(new Cell(x,y));
         game.Drag(new Cell(x,y-3));
+        Assert.IsFalse(game.ExceededLimit);
         game.Cancel();
         game.Begin(new Cell(x,y));
         game.Drag(new Cell(x,y-12));
+        Assert.IsTrue(game.ExceededLimit);
         Assert.IsEmpty(game.Draft);
         Assert.AreEqual(1,game.Idle);
     }

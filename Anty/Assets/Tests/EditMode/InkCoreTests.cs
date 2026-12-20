@@ -4,6 +4,25 @@ using UnityEngine;
 public class InkCoreTests
 {
     [Test]
+    public void T13_InkAudioCuesLoopsAndJinglesAreAvailable()
+    {
+        foreach (string path in new[]{
+            "InkAudio/01_Draw/PenDown","InkAudio/01_Draw/PenSlow_Loop","InkAudio/01_Draw/PenFast_Loop",
+            "InkAudio/01_Draw/CloseLoop","InkAudio/01_Draw/Cancel","InkAudio/01_Draw/Limit","InkAudio/01_Draw/Danger",
+            "InkAudio/02_Battle/Feet_Loop","InkAudio/02_Battle/AntLost","InkAudio/02_Battle/Invasion",
+            "InkAudio/02_Battle/BaseHit","InkAudio/02_Battle/BaseFall","InkAudio/02_Battle/ShieldBlock",
+            "InkAudio/03_Reward/Coin1","InkAudio/03_Reward/Coin2","InkAudio/03_Reward/Coin3","InkAudio/03_Reward/AugmentOffer",
+            "InkAudio/04_UI/Hover","InkAudio/04_UI/Click","InkAudio/04_UI/Back",
+            "InkAudio/06_Results/Victory","InkAudio/06_Results/Defeat","InkAudio/06_Results/Draw",
+            "Claim","Cut","Upgrade","Augment"})
+        {
+            var clip=Resources.Load<AudioClip>("Music/"+path);
+            Assert.IsNotNull(clip,path);
+            Assert.Greater(clip.length,0,path);
+        }
+    }
+
+    [Test]
     public void T13_EffectsHaveTwelveCenteredFrames()
     {
         foreach (string effect in new[]{"InkBurst","TrailCut","ShieldBreak","CoinPop","NestFall"})

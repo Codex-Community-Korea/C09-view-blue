@@ -158,7 +158,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         page=Page.Match;
         sound.SetTheme(AntyAudio.Theme.March);
         Paint();
-        sound.Play(Cue.Send);
+        sound.Play(Cue.Click);
     }
 
     void Feedback(string message,Cue cue)
@@ -174,32 +174,39 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         {
             boughtUntil[(int)item]=Time.time+.4f;
             affordableUntil[(int)item]=0;
-            Feedback(keys[(int)item]+" 강화 완료",Cue.Buy);
+            Feedback(keys[(int)item]+" 강화 완료",Cue.Upgrade);
         }
-        else Feedback("금화가 부족해요",Cue.Invalid);
+        else Feedback("금화가 부족해요",Cue.Cancel);
     }
 
     void Pick(int slot)
     {
         Card card=Me.Option(slot);
-        if (game.Choose(1,slot)) Feedback(Names[(int)card],Cue.Pick);
+        if (game.Choose(1,slot)) Feedback(Names[(int)card],Cue.Augment);
     }
 
     void Roll()
     {
-        if (game.Reroll(1)) { dealtAt=Time.time; sound.Play(Cue.Offer); }
-        else Feedback("금화가 부족해요",Cue.Invalid);
+        if (game.Reroll(1)) { dealtAt=Time.time; sound.Play(Cue.AugmentOffer); }
+        else Feedback("금화가 부족해요",Cue.Cancel);
     }
 
     void Update()
     {
+        sound.Battlefield(0,false,false);
         var k=Keyboard.current;
         if (page!=Page.Match)
         {
-            sound.SetTheme(AntyAudio.Theme.Title);
+            if (page==Page.Result)
+            {
+                if (Time.time<showResultsAt) return;
+                sound.Finish(game.Winner==1 ? AntyAudio.Result.Victory : IsDraw ? AntyAudio.Result.Draw : AntyAudio.Result.Defeat);
+            }
+            else sound.SetTheme(AntyAudio.Theme.Title);
             if (page==Page.Menu) SelectDifficulty(k,Mouse.current);
             if (page!=Page.Settings && k?.enterKey.wasPressedThisFrame==true) StartMatch();
-            else if (k?.escapeKey.wasPressedThisFrame==true) page=Page.Menu;
+            else if (page!=Page.Menu && k?.escapeKey.wasPressedThisFrame==true)
+            { sound.Play(Cue.Back); page=Page.Menu; }
             return;
         }
         int previous=game.Area, losses=Me.Losses, kills=Me.Kills, deadline=Me.Deadline;
@@ -226,8 +233,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             page=Page.Result;
             showResultsAt=Time.time+.5f;
             for (int site=1;site<=6;site++) showResultsAt=Mathf.Max(showResultsAt,fallingUntil[site]);
-            if (Me.Losses>losses) sound.Play(Cue.Loss);
-            sound.Play(game.Winner==1 ? Cue.Win : Cue.Out);
+            if (Me.Losses>losses) sound.Play(Cue.AntLost);
             return;
         }
         var mouse=Mouse.current;
@@ -239,14 +245,17 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             if (!radial && Board.Contains(pointer)) Pan(mouse);
         }
         if (watching) return;
+        bool marching=game.Idle<game.Ants(1), incoming=game.Threat(1)!=null;
+        sound.Battlefield(0,marching,incoming);
         UpdateOffers();
         Guide();
-        if (deadline==0 && Me.Deadline!=0) { dealtAt=Time.time; sound.Play(Cue.Offer); }
-        if (deadline>0 && Me.Deadline==0) Feedback("증강 자동 선택",Cue.Pick);
-        if (Me.Losses>losses) Feedback("개미를 잃었어요!",Cue.Loss);
-        else if (Me.Kills>kills) Feedback("흔적 끊기 성공!",Cue.Hit);
-        else if (game.Area>previous && flash<=Time.time) sound.Play(Cue.Capture);
-        if (HandleWheel(k)) return;
+        if (deadline==0 && Me.Deadline!=0) { dealtAt=Time.time; sound.Play(Cue.AugmentOffer); }
+        if (deadline>0 && Me.Deadline==0) Feedback("증강 자동 선택",Cue.Augment);
+        if (Me.Losses>losses) Feedback("개미를 잃었어요!",Cue.AntLost);
+        else if (Me.Kills>kills) Feedback("흔적 끊기 성공!",Cue.Cut);
+        else if (game.Area>previous) sound.Play(Cue.Claim);
+        if (Me.Kills>kills) sound.Coin(.68f);
+        if (!Application.isFocused || HandleWheel(k)) return;
         if (k!=null)
         {
             if (k.qKey.wasPressedThisFrame) Purchase(Upgrade.Ant);
@@ -261,6 +270,11 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             }
         }
         RouteInput(mouse);
+        if (Drawing)
+        {
+            float speed=(pointer-previousPointer).magnitude/Mathf.Max(.001f,Time.unscaledDeltaTime);
+            sound.Battlefield(speed,marching,incoming);
+        }
     }
 
     void Paint()
@@ -303,6 +317,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void OnGUI()
     {
+        if (Event.current.type==EventType.Repaint) hoveredThisFrame=false;
         type ??= new GUIStyle(GUI.skin.label) { font=font, padding=new RectOffset(), wordWrap=false };
         Fill(new Rect(0,0,Screen.width,Screen.height),Navy);
         GUI.matrix=Matrix4x4.TRS(Margin,Quaternion.identity,new Vector3(Zoom,Zoom,1));
@@ -311,6 +326,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         else if (page==Page.Records) Records();
         else if (page==Page.Result && Time.time>=showResultsAt) Results();
         else Match();
+        if (Event.current.type==EventType.Repaint && !hoveredThisFrame) lastHover=default;
         GUI.matrix=Matrix4x4.identity;
     }
 

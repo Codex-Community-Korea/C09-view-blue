@@ -2,70 +2,90 @@
 
 public sealed class AntyAudio : MonoBehaviour
 {
-    public enum Cue { Pen, Send, Capture, Hit, Loss, Buy, Offer, Pick, Win, Out, Invalid, Warning }
+    public enum Cue
+    {
+        PenDown, CloseLoop, Cancel, Limit, Danger,
+        AntLost, Invasion, BaseHit, BaseFall, ShieldBlock,
+        AugmentOffer, Coin1, Coin2, Coin3, Hover, Click, Back,
+        Claim, Cut, Upgrade, Augment
+    }
     public enum Theme { Title, March, Rush, Final }
-    static readonly string[] Tracks = { "InkTrilogy", "InkMarch", "InkRush", "LastStand" };
-    const int Hz = 22050;
-    AudioSource current, previous, effects;
-    readonly AudioClip[] clips = new AudioClip[12];
-    readonly float[] last = new float[12];
-    readonly bool[] generated = new bool[12];
-    float fade, outgoing;
-    int selected = -1;
-    public float Music { get; set; } = .22f;
+    public enum Result { Victory, Defeat, Draw }
+    const string Root="InkAudio/";
+    static readonly string[] Tracks={"InkTrilogy","InkMarch","InkRush","LastStand"};
+    readonly AudioClip[] clips=new AudioClip[(int)Cue.Augment+1];
+    readonly float[] last=new float[(int)Cue.Augment+1];
+    AudioSource current, previous, effects, penSlow, penFast, feet, jingle;
+    AudioSource[] channels;
+    float fade, outgoing, musicGain=1, penGain, fastMix, footGain;
+    float penSpeed, lastCoin=-1;
+    bool moving, warning, results;
+    int selected=-1, coinIndex;
+
+    public float Music { get; set; }=.22f;
+    public float Effects { get => effects.volume; set => effects.volume=value; }
     public bool Muted
     {
         get => effects.mute;
-        set => current.mute=previous.mute=effects.mute=value;
+        set { foreach (var source in channels) source.mute=value; }
     }
-    public float Effects { get => effects.volume; set => effects.volume = value; }
+
+    AudioSource Source(bool loop=false,string path=null)
+    {
+        var source=gameObject.AddComponent<AudioSource>();
+        source.playOnAwake=false;
+        source.loop=loop;
+        source.volume=0;
+        if (path!=null) source.clip=Load(Root+path);
+        return source;
+    }
 
     void Awake()
     {
-        current = gameObject.AddComponent<AudioSource>();
-        previous = gameObject.AddComponent<AudioSource>();
-        effects = gameObject.AddComponent<AudioSource>();
-        current.loop = previous.loop = true;
-        current.volume = previous.volume = 0;
-        Effects = .48f;
-        var cut = Load("Cut");
-        clips[(int)Cue.Hit] = clips[(int)Cue.Loss] = cut;
-        clips[(int)Cue.Capture] = Load("Claim");
-        clips[(int)Cue.Buy] = Load("Upgrade");
-        clips[(int)Cue.Offer] = Load("Augment");
-
-        int[] keys = {88,69,74,42,50,81,78,83,86,55,46,92};
-        for (int i=0;i<keys.Length;i++)
+        current=Source(true);
+        previous=Source(true);
+        effects=Source();
+        penSlow=Source(true,"01_Draw/PenSlow_Loop");
+        penFast=Source(true,"01_Draw/PenFast_Loop");
+        feet=Source(true,"02_Battle/Feet_Loop");
+        jingle=Source();
+        channels=new[]{current,previous,effects,penSlow,penFast,feet,jingle};
+        Effects=.48f;
+        for (int i=0;i<clips.Length;i++)
         {
-            last[i] = -1;
-            if (clips[i]) continue;
-            var samples = new float[Hz/2];
-            Note(samples,0,keys[i],i==0?.05f:.32f,.55f);
-            if (i>0) Note(samples,Hz/9,keys[i]+(i==3 || i==4 || i>=9 ? -5 : 7),.35f,.4f);
-            var clip=AudioClip.Create(((Cue)i).ToString(),samples.Length,1,Hz,false);
-            clip.SetData(samples,0);
-            clips[i]=clip;
-            generated[i]=true;
+            last[i]=-1;
+            string folder=i<=(int)Cue.Danger ? Root+"01_Draw/" :
+                i<=(int)Cue.ShieldBlock ? Root+"02_Battle/" :
+                i<=(int)Cue.Coin3 ? Root+"03_Reward/" :
+                i<=(int)Cue.Back ? Root+"04_UI/" : "";
+            // 05_Original is identical to the four original Music clips.
+            clips[i]=Load(folder+(Cue)i);
         }
         SetTheme(Theme.Title);
     }
 
-    static AudioClip Load(string name)
+    static AudioClip Load(string path)
     {
-        var clip=Resources.Load<AudioClip>("Music/"+name);
-        if (!clip) Debug.LogWarning("Missing audio: "+name);
+        var clip=Resources.Load<AudioClip>("Music/"+path);
+        if (!clip) Debug.LogWarning("Missing audio: Music/"+path);
         return clip;
     }
 
     public void SetTheme(Theme theme)
     {
+        if (results)
+        {
+            jingle.Stop();
+            results=false;
+            musicGain=1;
+        }
         int next=(int)theme;
         if (selected==next) return;
         selected=next;
         var clip=Load(Tracks[next]);
         if (!clip) return;
         (previous,current)=(current,previous);
-        outgoing=Music>0 ? previous.volume/Music : 0;
+        outgoing=fade;
         fade=0;
         current.Stop();
         current.volume=0;
@@ -73,39 +93,71 @@ public sealed class AntyAudio : MonoBehaviour
         current.Play();
     }
 
-    void Update()
+    public void Finish(Result result)
     {
-        fade=Mathf.Min(1,fade+Time.unscaledDeltaTime/1.25f);
-        current.volume=Music*fade;
-        previous.volume=Music*outgoing*(1-fade);
+        if (results) return;
+        results=true;
+        selected=-1;
+        jingle.clip=Load(Root+"06_Results/"+result);
+        jingle.volume=Music;
+        if (jingle.clip) jingle.Play();
+    }
+
+    public void Battlefield(float pixelsPerSecond,bool marching,bool underAttack)
+    {
+        penSpeed=pixelsPerSecond;
+        moving=marching;
+        warning=underAttack;
+    }
+
+    static void Loop(AudioSource source,float volume)
+    {
+        source.volume=volume;
+        if (volume<=0)
+        {
+            if (source.isPlaying) source.Stop();
+        }
+        else if (!source.isPlaying && source.clip) source.Play();
+    }
+
+    void LateUpdate()
+    {
+        float dt=Time.unscaledDeltaTime;
+        fade=Mathf.Min(1,fade+dt/1.25f);
+        // A raid warning ducks both sides of the music crossfade by 5 dB.
+        musicGain=Mathf.MoveTowards(musicGain,results ? 0 : warning ? .56234f : 1,dt/.3f);
+        current.volume=Music*musicGain*fade;
+        previous.volume=Music*musicGain*outgoing*(1-fade);
         if (fade>=1 && previous.clip)
         {
             previous.Stop();
             previous.clip=null;
         }
+        if (results && musicGain==0 && current.isPlaying) current.Stop();
+
+        penGain=Mathf.MoveTowards(penGain,penSpeed>0 ? 1 : 0,dt/.04f);
+        if (penSpeed>0)
+            fastMix=Mathf.MoveTowards(fastMix,Mathf.InverseLerp(130,640,penSpeed),dt/.08f);
+        else if (penGain==0) fastMix=0;
+        Loop(penSlow,Effects*.52f*penGain*(1-fastMix));
+        Loop(penFast,Effects*.52f*penGain*fastMix);
+        footGain=Mathf.MoveTowards(footGain,moving ? 1 : 0,dt/.09f);
+        Loop(feet,Effects*.24f*footGain);
     }
 
-    static void Note(float[] data,int at,int key,float duration,float gain)
+    public void Coin(float volume)
     {
-        float pitch = 440*Mathf.Pow(2,(key-69)/12f);
-        for (int i=0;i<duration*Hz && at+i<data.Length;i++)
-        {
-            float t=i/(float)Hz, phase=2*Mathf.PI*pitch*t;
-            float envelope=Mathf.Min(1,t*180)*Mathf.Exp(-7*t/duration);
-            data[at+i]+=gain*envelope*(Mathf.Sin(phase)+.2f*Mathf.Sin(2*phase));
-        }
+        if (Time.unscaledTime-lastCoin<.1f) return;
+        lastCoin=Time.unscaledTime;
+        Play(Cue.Coin1+coinIndex,volume);
+        coinIndex=(coinIndex+1)%3;
     }
 
-    public void Play(Cue cue)
+    public void Play(Cue cue,float volume=1)
     {
         int i=(int)cue;
-        if (Time.unscaledTime-last[i]<.12f) return;
+        if (!clips[i] || Time.unscaledTime-last[i]<.065f) return;
         last[i]=Time.unscaledTime;
-        effects.PlayOneShot(clips[i]);
-    }
-
-    void OnDestroy()
-    {
-        for (int i=0;i<clips.Length;i++) if (generated[i]) Destroy(clips[i]);
+        effects.PlayOneShot(clips[i],volume);
     }
 }

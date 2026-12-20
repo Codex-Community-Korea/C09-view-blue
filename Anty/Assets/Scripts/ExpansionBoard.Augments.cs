@@ -66,6 +66,7 @@ public sealed partial class ExpansionBoard
                 Text(new Rect(x+37,r.y+10,122,27),$"보유 ×{Me.Count(option)}",16,accent);
             Text(new Rect(x,r.y+37,165,34),Names[card],23,accent);
             Text(new Rect(x,r.y+71,164,53),Descriptions[card],18,Paper);
+            HoverSound(r);
             if (GUI.Button(r,GUIContent.none,GUIStyle.none)) picked=slot;
         }
         if (Button(new Rect(1000,591,260,57),"",Me.Ink>=Me.RollCost ? Face.Highlight : Face.Disabled)) Roll();

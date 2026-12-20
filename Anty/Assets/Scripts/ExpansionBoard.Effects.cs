@@ -28,6 +28,8 @@ public sealed partial class ExpansionBoard
         {
             Fx effect=hit switch { Hit.Cut=>Fx.TrailCut, Hit.Shield=>Fx.ShieldBreak, _=>Fx.InkBurst };
             Vector2 cell=new((float)x,(float)y);
+            if (hit==Hit.Shield && Board.Contains(Board.position+Center(cell.x,cell.y)))
+                sound.Play(AntyAudio.Cue.ShieldBlock);
             // Two ants killed in the same body collision share one splash.
             foreach (var active in impacts)
                 if (active.start==Time.time && active.effect==effect && active.cell==cell) return;

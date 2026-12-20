@@ -25,12 +25,23 @@ public sealed partial class ExpansionBoard
             wedges[i]=Resources.Load<Texture2D>("InkUI/Radial/"+"QWE"[i]);
     }
 
+    Rect lastHover;
+    bool hoveredThisFrame;
+    void HoverSound(Rect r)
+    {
+        if (Event.current.type!=EventType.Repaint || !GUI.enabled || !r.Contains(Event.current.mousePosition)) return;
+        if (lastHover!=r) sound.Play(Cue.Hover,.45f);
+        lastHover=r;
+        hoveredThisFrame=true;
+    }
+
     bool Button(Rect r,string label,Face face=Face.Normal,int size=23,Glyph glyph=Glyph.None)
     {
         bool hover=GUI.enabled && r.Contains(Event.current.mousePosition);
         bool disabled=face==Face.Disabled;
         if (hover && !disabled)
         {
+            HoverSound(r);
             if (GUIUtility.hotControl!=0) face=Face.Pressed;
             else if (face==Face.Normal) face=Face.Highlight;
         }
@@ -64,6 +75,8 @@ public sealed partial class ExpansionBoard
         GUI.enabled=enabled && !disabled;
         bool clicked=GUI.Button(r,GUIContent.none,GUIStyle.none);
         GUI.enabled=enabled;
+        if (clicked && label.Length>0)
+            sound.Play(glyph is Glyph.Home or Glyph.Close or Glyph.Back ? Cue.Back : Cue.Click);
         return clicked;
     }
 

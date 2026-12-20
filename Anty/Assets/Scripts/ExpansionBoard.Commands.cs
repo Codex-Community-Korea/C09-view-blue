@@ -33,20 +33,27 @@ public sealed partial class ExpansionBoard
         game.Launched+=t=>
         {
             launchPulse[t.IsRaid ? t.Source : t.Player]=Time.time+.38f;
-            if (t.Target==1) sound.Play(Cue.Warning);
+            if (t.Target==1) sound.Play(Cue.Invasion);
             Trace($"P{t.Player} #{t.Serial} {(t.IsRaid ? "raid" : "expand")} target={t.Target} speed={t.Velocity:F2} eta={t.Arrival:F3}");
         };
         game.SiteCaptured+=(site,old,owner)=>
         {
-            if (site==old) Fall(site);
+            if (site==old)
+            {
+                Fall(site);
+                if (old==1 || owner==1 || watching) sound.Play(Cue.BaseFall);
+            }
             float reveal=Mathf.Max(Time.time,fallingUntil[site]);
             launchPulse[site]=reveal+.38f;
             capturedUntil[site]=owner==1 ? reveal+1.6f : 0;
-            if (owner==1) Feedback("전초기지 확보 · 주변 영토 획득",Cue.Capture);
-            else if (old==1 && site!=1) Feedback("전초기지를 빼앗겼어요",Cue.Warning);
+            if (owner==1) Feedback("전초기지 확보 · 주변 영토 획득",Cue.Claim);
+            else if (old==1 && site!=1) Feedback("전초기지를 빼앗겼어요",Cue.BaseHit);
         };
         game.BaseResolved+=(time,id,defense,count,pairs)=>
+        {
+            if (pairs>0 && (id==1 || watching)) sound.Play(Cue.BaseHit);
             Trace($"P{id} arrival={time:F3} defense={defense} raids={count} exchanges={pairs}");
+        };
         game.Eliminated+=(id,cause)=>Trace($"P{id} eliminated={cause}");
     }
 
@@ -78,6 +85,7 @@ public sealed partial class ExpansionBoard
     {
         if (k==null || !Application.isFocused || k.escapeKey.wasPressedThisFrame)
         {
+            if (Drawing || radial) sound.Play(Cue.Cancel);
             StopDrawing();
             return true;
         }
@@ -93,7 +101,7 @@ public sealed partial class ExpansionBoard
         }
         if (!radial) return false;
         int next=(pointer-wheelOrigin).sqrMagnitude<36 ? -1 : WheelChoice(pointer-radialCenter);
-        if (next!=selection && next>=0) sound.Play(Cue.Pen);
+        if (next!=selection && next>=0) sound.Play(Cue.Hover,.5f);
         selection=next;
         if (!k.spaceKey.isPressed)
         {
@@ -106,7 +114,12 @@ public sealed partial class ExpansionBoard
 
     void RouteInput(Mouse mouse)
     {
-        if (mouse==null || !Board.Contains(pointer)) { StopDrawing(); return; }
+        if (mouse==null || !Board.Contains(pointer))
+        {
+            if (Drawing) sound.Play(Cue.Cancel);
+            StopDrawing();
+            return;
+        }
         Cell cell=PointerCell();
         hoverBase=Drawing ? 0 : HoveredBase(cell);
         if (mouse.leftButton.wasPressedThisFrame)
@@ -114,20 +127,32 @@ public sealed partial class ExpansionBoard
             confirming=false;
             if (Targeting)
             {
-                if (game.Invade(hoverBase)) Feedback($"{TeamColors[game.SiteOwner(hoverBase)]} {SiteName(hoverBase)} 침공!",Cue.Send);
-                else Feedback(game.Idle==0 ? "대기 개미가 없어요" : "침공 경로가 없어요",Cue.Invalid);
+                if (game.Invade(hoverBase)) Feedback($"{TeamColors[game.SiteOwner(hoverBase)]} {SiteName(hoverBase)} 침공!",Cue.Invasion);
+                else Feedback(game.Idle==0 ? "대기 개미가 없어요" : "침공 경로가 없어요",Cue.Cancel);
                 return;
             }
             game.Begin(cell);
-            if (game.Draft.Count>0) sound.Play(Cue.Pen);
-            else Feedback(game.Idle==0 ? "대기 개미가 없어요" : "파란 영토에서 시작하세요",Cue.Invalid);
+            if (game.Draft.Count>0) sound.Play(Cue.PenDown);
+            else Feedback(game.Idle==0 ? "대기 개미가 없어요" : "파란 영토에서 시작하세요",Cue.Cancel);
         }
-        if (!mouse.leftButton.isPressed) { game.Cancel(); return; }
+        if (!mouse.leftButton.isPressed)
+        {
+            if (Drawing) sound.Play(Cue.Cancel);
+            game.Cancel();
+            return;
+        }
         int idle=game.Idle;
         bool drawing=game.Draft.Count>0;
+        double danger=game.Limit(1)*.1;
+        bool safe=game.Remaining>danger;
         game.Drag(cell);
-        if (game.Idle<idle) sound.Play(Cue.Send);
-        else if (drawing && game.Draft.Count==0) Feedback("경로 취소 · 장애물, 길이와 교차 확인",Cue.Invalid);
+        if (game.Idle<idle) sound.Play(Cue.CloseLoop);
+        else if (drawing && !Drawing)
+        {
+            if (game.ExceededLimit) Feedback("경로 취소 · 최대 길이를 넘었어요",Cue.Limit);
+            else Feedback("경로 취소 · 장애물과 교차 확인",Cue.Cancel);
+        }
+        else if (Drawing && safe && game.Remaining<=danger) sound.Play(Cue.Danger);
     }
 
     int HoveredBase(Cell cell)
@@ -297,6 +322,7 @@ public sealed partial class ExpansionBoard
                     foreach (var c in t.Path) if (Cell.Distance(c,cell)<3) { busy=true; break; }
                 if (!busy) coins[coinCount++]=cell;
             }
+            if (coinCount>0 && second%3==0) sound.Coin(.24f);
         }
         int frame=game.Ticks%30*Rates[(int)Fx.CoinPop]/30;
         if (frame>=Frames) return;

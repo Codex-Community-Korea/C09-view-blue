@@ -88,6 +88,7 @@ namespace Anty
         public void Begin(Cell c, int player = 1)
         {
             Cancel();
+            ExceededLimit=false;
             if (Finished || player < 1 || player > 6 || Available(player) == 0 || Owner(c) != player) return;
             drawingPlayer = player;
             draft.Add(c);
@@ -99,8 +100,10 @@ namespace Anty
             length = 0;
         }
 
+        public bool ExceededLimit { get; private set; }
         public void Drag(Cell target)
         {
+            ExceededLimit=false;
             if (draft.Count == 0) return;
             Cell a = draft[^1];
             int dx = target.X-a.X, dy = target.Y-a.Y;
@@ -117,7 +120,9 @@ namespace Anty
             length += Cell.Distance(last,c);
             bool corner = c.X!=last.X && c.Y!=last.Y &&
                 (Owner(new Cell(c.X,last.Y))<0 || Owner(new Cell(last.X,c.Y))<0);
-            if (owner < 0 || corner || length > Limit(drawingPlayer) || (owner != drawingPlayer && length >= Limit(drawingPlayer)) ||
+            bool tooLong=length > Limit(drawingPlayer) || (owner != drawingPlayer && length >= Limit(drawingPlayer));
+            if (drawingPlayer==1) ExceededLimit=tooLong;
+            if (owner < 0 || corner || tooLong ||
                 (draft.Contains(c) && c.Index != draft[0].Index))
             {
                 Cancel();
