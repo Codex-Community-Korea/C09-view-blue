@@ -40,7 +40,7 @@ public sealed partial class ExpansionBoard
         bool hover=GUI.enabled && r.Contains(Event.current.mousePosition);
         bool disabled=face==Face.Disabled;
         if (hover && disabled && Event.current.type==EventType.MouseDown && Event.current.button==0)
-            Feedback("금화가 부족해요",Cue.NoGold);
+            Feedback("설탕이 부족해요",Cue.NoGold);
         if (hover && !disabled)
         {
             HoverSound(r);
@@ -111,7 +111,7 @@ public sealed partial class ExpansionBoard
             Icon(upgrades[i],center-new Vector2(0,14),iconSize);
             Text(new Rect(center.x-52,center.y+17,104,23),keys[i],19,Navy,true);
             float priceX=center.x+(i==1 ? 13 : i==2 ? -13 : 0);
-            Icon(coin,new Vector2(priceX-21,center.y+48),24);
+            SugarIcon(new Vector2(priceX-21,center.y+48),24);
             Text(new Rect(priceX-13,center.y+36,54,24),$"{price:0}",18,canBuy ? Navy : Ink[2],true);
         }
         string hint=selection<0 ? "취소" : Me.Ink>=game.Price(localSeat,(Upgrade)selection) ? "구매" : "부족";
@@ -149,7 +149,7 @@ public sealed partial class ExpansionBoard
                 float a=i*Mathf.PI/5;
                 Vector2 offset=new Vector2(Mathf.Cos(a),Mathf.Sin(a))*(18+58*t);
                 offset.y+=40*t*t-28*t;
-                if (Board.Contains(p+offset+Board.position)) Icon(coin,p+offset+Board.position,23*(1-t));
+                if (Board.Contains(p+offset+Board.position)) SugarIcon(p+offset+Board.position,23*(1-t));
             }
         if (!radial && !Drawing && game.Threat(localSeat)==null)
             Bubble(p+Board.position-Vector2.up*(NestSize+15),"전초기지 확보!","영토 · 생산량 증가",false);

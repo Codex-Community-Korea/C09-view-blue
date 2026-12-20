@@ -149,6 +149,15 @@ namespace Anty
             return line;
         }
 
+        // Count the live trips, not drafted paths or attacks on captured outposts.
+        public int HomeAttackers(int id)
+        {
+            int count=0;
+            foreach (var t in trips)
+                if (t.IsRaid && t.Target==id && t.Destination==id) count++;
+            return count;
+        }
+
         public Trip Threat(int id)
         {
             Trip first=null;

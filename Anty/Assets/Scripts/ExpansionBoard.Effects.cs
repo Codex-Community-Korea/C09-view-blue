@@ -4,9 +4,9 @@ using static Anty.Expansion;
 
 public sealed partial class ExpansionBoard
 {
-    enum Fx { InkBurst, TrailCut, ShieldBreak, CoinPop, NestFall }
+    enum Fx { InkBurst, TrailCut, ShieldBreak, NestFall }
     const int Frames=12;
-    static readonly int[] Rates={24,30,20,16,15};
+    static readonly int[] Rates={24,30,20,15};
     readonly Texture2D[,] frames=new Texture2D[Rates.Length,Frames];
     readonly List<(Fx effect,Vector2 cell,float start)> impacts=new(16);
     readonly float[] fallingUntil=new float[7];

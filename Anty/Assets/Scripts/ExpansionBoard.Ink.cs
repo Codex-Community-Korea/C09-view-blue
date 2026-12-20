@@ -4,7 +4,7 @@ using static Anty.Expansion;
 public sealed partial class ExpansionBoard
 {
     readonly Texture2D[] walk=new Texture2D[4], props=new Texture2D[4], upgrades=new Texture2D[3];
-    Texture2D playmap, nest, coin, reroll, pen, shield, exposed, target, alert, stroke, gauge, flag;
+    Texture2D playmap, nest, sugarSheet, reroll, pen, shield, exposed, target, alert, stroke, gauge, flag;
     readonly RenderTexture[] flags=new RenderTexture[7];
     RenderTexture territory, arc;
     Material inkMaterial;
@@ -26,7 +26,7 @@ public sealed partial class ExpansionBoard
         upgrades[0]=Art("UI/Recruit");
         upgrades[1]=Art("UI/Speed");
         upgrades[2]=Art("UI/Range");
-        coin=Art("UI/Coin");
+        sugarSheet=Resources.Load<Texture2D>("sugar-sprite") ?? Resources.Load<Texture2D>("Sugar sprite");
         reroll=Art("UI/Reroll");
         pen=Art("UI/Pen");
         shield=Art("UI/Shield");
@@ -70,6 +70,22 @@ public sealed partial class ExpansionBoard
     }
 
     static Rect Square(Vector2 p,float size) => new(p.x-size*.5f,p.y-size*.5f,size,size);
+
+    enum SugarArt { Cube, Pile, Sparkle }
+
+    void SugarIcon(Vector2 center,float size,SugarArt art=SugarArt.Cube)
+    {
+        if (Event.current.type!=EventType.Repaint || !sugarSheet || size<=0) return;
+        // Top-left pixel coordinates on the supplied 1536 x 1024 sheet.
+        Rect crop=art switch
+        {
+            SugarArt.Pile=>new Rect(263,333,224,212),
+            SugarArt.Sparkle=>new Rect(828,600,300,316),
+            _=>new Rect(55,347,198,198)
+        };
+        var uv=new Rect(crop.x/1536,1-crop.yMax/1024,crop.width/1536,crop.height/1024);
+        GUI.DrawTextureWithTexCoords(Square(center,size),sugarSheet,uv);
+    }
 
     static void Icon(Texture texture,Vector2 center,float size)
     {

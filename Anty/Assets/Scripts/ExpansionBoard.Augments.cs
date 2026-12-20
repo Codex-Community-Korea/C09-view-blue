@@ -6,9 +6,9 @@ public sealed partial class ExpansionBoard
     readonly Texture2D[] cardFrames=new Texture2D[3];
     readonly Texture2D[] cardIcons=new Texture2D[18];
     static readonly string[] Descriptions={
-        "이동 속도 +2","최대 길이 +6","개미 +1","금화 생산 +10%","개미 가격 5% 할인","흔적 처치마다\n금화 +25",
-        "이동 속도 +5","최대 길이 +15","금화 생산 +25%","빼앗은 땅 1칸당\n금화 +0.25","개미 손실마다\n금화 +50","길이 45% 이하\n이동 속도 +25%",
-        "개미 +2","라운드마다 흔적\n공격 1회 방어","길이 75% 이상\n이동 속도 +35%","잘라낸 땅 1칸당\n금화 +0.3","손실 후 다음 출격\n이동 속도 +50%","처치 시 개미 +1\n재사용 15초"
+        "이동 속도 +2","최대 길이 +6","개미 +1","설탕 생산 +10%","개미 가격 5% 할인","흔적 처치마다\n설탕 +25",
+        "이동 속도 +5","최대 길이 +15","설탕 생산 +25%","빼앗은 땅 1칸당\n설탕 +0.25","개미 손실마다\n설탕 +50","길이 45% 이하\n이동 속도 +25%",
+        "개미 +2","라운드마다 흔적\n공격 1회 방어","길이 75% 이상\n이동 속도 +35%","잘라낸 땅 1칸당\n설탕 +0.3","손실 후 다음 출격\n이동 속도 +50%","처치 시 개미 +1\n재사용 15초"
     };
     static readonly string[] Tiers={"일반","희귀","전설"};
     // Resolve shared palette values after all partial class fields are initialized.
@@ -38,42 +38,57 @@ public sealed partial class ExpansionBoard
             caption,Mathf.Min(18,Mathf.RoundToInt(r.width*.2f)),Lettering(tier),true);
     }
 
+    bool waitForRelease;
+
     void DrawOffers()
     {
         int ticks=Me.Deadline-game.Ticks;
-        Color timer=ticks<=90 ? Gold : Paper;
-        Text(new Rect(1000,118,184,38),"증강 선택",25,Paper);
-        Text(new Rect(1190,118,70,38),$"{(ticks+29)/30}초",24,timer,true);
-        Fill(new Rect(1000,157,260,3),Color.Lerp(Navy,Paper,.2f));
-        Fill(new Rect(1000,157,260*Mathf.Clamp01(ticks/450f),3),timer);
+        float age=Time.time-dealtAt;
+        Color timer=ticks<=90 ? new Color32(255,141,112,255) : Gold;
+        Fill(new Rect(0,0,1280,720),new Color(.035f,.065f,.11f,.74f));
+        Rect panel=new(204,103,872,535);
+        Fill(panel,Navy);
+        Fill(new Rect(panel.x,panel.y,panel.width,4),Gold);
+        Text(new Rect(285,115,710,56),"증강을 선택하세요",40,Paper,true);
+        Text(new Rect(937,115,108,56),$"{(ticks+29)/30}초",29,timer,true);
+        Fill(new Rect(230,174,820,4),Color.Lerp(Navy,Paper,.2f));
+        Fill(new Rect(230,174,820*Mathf.Clamp01(ticks/450f),4),timer);
+        bool enabled=GUI.enabled;
+        GUI.enabled=enabled && !waitForRelease;
         int picked=-1;
         for (int slot=0;slot<3;slot++)
         {
             Card option=Me.Option(slot);
             int card=(int)option,tier=card/6;
-            Rect r=new(995,169+slot*138,270,131);
+            float enter=Mathf.SmoothStep(0,1,(age-.055f*slot)/.26f);
+            Rect r=new(230+slot*278,197,264,351);
             bool hover=GUI.enabled && r.Contains(Event.current.mousePosition);
-            float enter=Mathf.SmoothStep(0,1,(Time.time-dealtAt-.04f*slot)/.18f);
+            Rect face=r;
+            face.y+=26*(1-enter)-(hover ? 6 : 0);
             Color accent=Accent(tier);
-            Fill(r,Color.Lerp(Navy,accent,hover ? .24f : .085f));
-            Fill(new Rect(r.xMax-3,r.y+6,3,r.height-12),accent);
-            float width=hover ? 91 : 86;
-            CardArt(card,new Rect(r.x+47-width/2,r.center.y-width*.75f+9*(1-enter),width,width*1.5f),Tiers[tier]);
-            float x=r.x+99;
-            Fill(new Rect(x,r.y+11,27,25),accent);
-            Text(new Rect(x,r.y+11,27,25),(slot+1).ToString(),20,Navy,true);
-            if (Me.Count(option)>0)
-                Text(new Rect(x+37,r.y+10,122,27),$"보유 ×{Me.Count(option)}",16,accent);
-            Text(new Rect(x,r.y+37,165,34),Names[card],23,accent);
-            Text(new Rect(x,r.y+71,164,53),Descriptions[card],18,Paper);
+            float glow=Mathf.Clamp01(1-age/.8f);
+            Fill(face,Color.Lerp(Navy,hover ? Gold : accent,hover ? 1 : .32f+glow*.68f));
+            Fill(new Rect(face.x+3,face.y+3,face.width-6,face.height-6),Color.Lerp(Navy,accent,hover ? .20f : .09f));
+            Fill(new Rect(face.x+12,face.y+12,30,30),accent);
+            Text(new Rect(face.x+12,face.y+12,30,30),(slot+1).ToString(),21,Navy,true);
+            float w=144+12*enter;
+            CardArt(card,new Rect(face.center.x-w/2,face.y+4,w,w*1.5f),Tiers[tier]);
+            int copies=Me.Count(option);
+            if (copies>0) Text(new Rect(face.xMax-64,face.y+10,58,30),$"×{copies}",20,accent,true);
+            Text(new Rect(face.x,face.y+227,face.width,48),Names[card],29,accent,true);
+            Text(new Rect(face.x,face.y+273,face.width,64),Descriptions[card],22,Paper,true);
             HoverSound(r);
             if (GUI.Button(r,GUIContent.none,GUIStyle.none)) picked=slot;
         }
-        if (Button(new Rect(1000,591,260,57),"",Me.Ink>=Me.RollCost ? Face.Highlight : Face.Disabled)) Roll();
-        Icon(reroll,new Vector2(1028,616),46);
-        Text(new Rect(1054,587,118,57),"R 다시 뽑기",21,Navy);
-        Icon(coin,new Vector2(1188,616),34);
-        Text(new Rect(1206,587,54,57),$"{Me.RollCost:0}",19,Navy);
+        Text(new Rect(235,568,252,52),waitForRelease ? "마우스를 놓고 선택하세요" : "클릭 또는 숫자 1 · 2 · 3",20,Paper);
+        if (Button(new Rect(500,562,280,65),"",Me.Ink>=Me.RollCost ? Face.Highlight : Face.Disabled)) Roll();
+        Icon(reroll,new Vector2(530,592),46);
+        Text(new Rect(558,563,125,57),"R 다시 뽑기",22,Navy);
+        SugarIcon(new Vector2(699,592),31);
+        Text(new Rect(720,563,52,57),$"{Me.RollCost:0}",20,Navy);
+        Text(new Rect(793,559,265,35),$"보유 설탕  {(int)Me.Ink}",20,Gold,true);
+        Text(new Rect(793,591,265,30),"시간이 끝나면 자동 선택",18,Paper,true);
+        GUI.enabled=enabled;
         if (picked>=0) Pick(picked);
     }
 

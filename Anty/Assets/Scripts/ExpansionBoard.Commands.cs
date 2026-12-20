@@ -17,14 +17,14 @@ public sealed partial class ExpansionBoard
     int coinCount, coinSecond;
     bool siteChanged, repelled;
     bool Drawing => MyDraft.Count>0;
-    bool Targeting => !watching && !radial && !Drawing && !penDown &&
+    bool Targeting => !Guiding && !watching && !radial && !Drawing && !penDown &&
         game.SiteOwner(hoverBase)>0 && game.SiteOwner(hoverBase)!=localSeat;
 
     string SiteName(int site) => game.IsOutpost(site) ? "전초기지" : "본진";
 
     void BindCommands()
     {
-        radial=false;
+        radial=panning=resumeAtTip=waitForRelease=false;
         hoverBase=coinCount=coinSecond=0;
         BindEffects();
         System.Array.Clear(capturedUntil,0,capturedUntil.Length);
@@ -37,7 +37,10 @@ public sealed partial class ExpansionBoard
             launchPulse[t.IsRaid ? t.Source : t.Player]=Time.time+.38f;
             if (t.Target==localSeat) sound.Play(Cue.Invasion);
             if (t.Player==localSeat && !t.IsRaid)
+            {
+                tutorial?.Launched();
                 sound.Play(MyIdle==1 ? Cue.Deploy : Cue.CloseLoop);
+            }
             Trace($"P{t.Player} #{t.Serial} {(t.IsRaid ? "raid" : "expand")} target={t.Target} speed={t.Velocity:F2} eta={t.Arrival:F3}");
         };
         game.SiteCaptured+=(site,old,owner)=>
@@ -78,7 +81,7 @@ public sealed partial class ExpansionBoard
     void StopDrawing()
     {
         EndPen();
-        radial=false;
+        radial=panning=resumeAtTip=false;
         hoverBase=0;
     }
 
@@ -146,6 +149,7 @@ public sealed partial class ExpansionBoard
             if (Online) { NetworkPen(mouse,cell); return; }
             game.Begin(cell);
             if (MyDraft.Count>0) sound.Play(Cue.PenDown);
+            else if (game.BlockedAt.HasValue) InvalidStroke();
             else Feedback(MyIdle==0 ? "대기 개미가 없어요" : "파란 영토에서 시작하세요",MyIdle==0 ? Cue.NoAnt : Cue.InvalidPath);
         }
         if (Online) { NetworkPen(mouse,cell); return; }
@@ -160,12 +164,18 @@ public sealed partial class ExpansionBoard
         double danger=game.Limit(localSeat)*.1;
         bool safe=PenLeft>danger;
         game.Drag(cell);
-        if (drawing && !Drawing && MyIdle==idle)
-        {
-            if (game.ExceededLimit) Feedback("경로 취소 · 최대 길이를 넘었어요",Cue.Limit);
-            else Feedback("경로 취소 · 장애물과 교차 확인",Cue.InvalidPath);
-        }
+        if (drawing && !Drawing && MyIdle==idle) InvalidStroke();
         else if (Drawing && safe && PenLeft<=danger) sound.Play(Cue.Danger);
+    }
+
+    void InvalidStroke()
+    {
+        if (game.BlockedAt.HasValue) Feedback("장애물에는 선을 그릴 수 없어요",Cue.InvalidPath);
+        else if (game.ExceededLimit) Feedback("경로 취소 · 최대 길이를 넘었어요",Cue.Limit);
+        else Feedback("경로 취소 · 선이 겹치지 않게 그려 보세요",Cue.InvalidPath);
+        if (tutorial==null) return;
+        tutorial.InvalidStroke(game.BlockedAt,game.ExceededLimit);
+        if (tutorial.Talking) OpenDialogue();
     }
 
     int HoveredBase(Cell cell)
@@ -243,6 +253,48 @@ public sealed partial class ExpansionBoard
         }
     }
 
+    void DrawHomeAlert(bool modal)
+    {
+        int attackers=game.HomeAttackers(localSeat);
+        if (attackers==0) return;
+        Vector2 home=Board.position+Center(game.StartCell(localSeat));
+        bool offscreen=!Board.Contains(home);
+        Vector2 direction=home-Board.center;
+        const float w=318, h=83;
+        Rect r=new(0,0,w,h);
+        if (modal) r.center=new Vector2(640,52);
+        else
+        {
+            Vector2 point=home-Vector2.up*(NestSize+61);
+            if (offscreen)
+            {
+                // Project from the camera through the nest to the safe edge of the HUD.
+                Vector2 bounds=(Board.size-r.size)*.5f-Vector2.one*5;
+                point=Board.center+direction/Mathf.Max(Mathf.Abs(direction.x)/bounds.x,Mathf.Abs(direction.y)/bounds.y);
+            }
+            else if (point.y-h*.5f<Board.y) point=home+Vector2.up*(NestSize*.5f+60);
+            r.center=point;
+            r.x=Mathf.Clamp(r.x,Board.x+5,Board.xMax-w-5);
+            r.y=Mathf.Clamp(r.y,Board.y+5,Board.yMax-h-5);
+        }
+        Fill(r,Navy);
+        Fill(new Rect(r.x,r.y,6,h),Ink[2]);
+        Fill(new Rect(r.x+6,r.y,w-6,3),Color.Lerp(Ink[2],Gold,.45f+.4f*Mathf.Sin(Time.time*6)));
+        Text(new Rect(r.x+16,r.y+4,105,44),"본진 침공",23,Paper,true);
+        Text(new Rect(r.x+120,r.y+3,138,47),$"적 {attackers}마리",32,Gold,true);
+        Text(new Rect(r.x+18,r.y+45,236,32),$"아군 대기 {MyIdle}마리",21,Paper,true);
+        Vector2 arrow=r.center+Vector2.right*124;
+        Vector2 aim=offscreen ? direction : home-arrow;
+        var matrix=GUI.matrix;
+        // Rotate in board coordinates first so letterboxing and zoom apply only once.
+        var rotation=Quaternion.Euler(0,0,Mathf.Atan2(aim.y,aim.x)*Mathf.Rad2Deg);
+        GUI.matrix=matrix*Matrix4x4.TRS(arrow,rotation,Vector3.one);
+        Fill(new Rect(-15,-3,26,6),Gold);
+        for (int i=0;i<14;i++)
+            Fill(new Rect(1+i,-14+i,2,28-2*i),Gold);
+        GUI.matrix=matrix;
+    }
+
     void PenHud()
     {
         var incoming=game.Threat(localSeat);
@@ -285,7 +337,7 @@ public sealed partial class ExpansionBoard
                 }
             }
         }
-        if (incoming!=null)
+        if (incoming!=null && game.HomeAttackers(localSeat)==0)
         {
             var origin=Center(incoming.Path[0])-Center(incoming.Path[^1]);
             int sector=(Mathf.RoundToInt(Mathf.Atan2(origin.y,origin.x)*4/Mathf.PI)+8)%8;
@@ -337,12 +389,13 @@ public sealed partial class ExpansionBoard
             }
             if (coinCount>0 && second%3==0) sound.Coin(.24f);
         }
-        int frame=game.Ticks%30*Rates[(int)Fx.CoinPop]/30;
-        if (frame>=Frames) return;
+        float progress=game.Ticks%30/22f;
+        if (progress>=1) return;
         for (int i=0;i<coinCount;i++)
         {
             if (game.Owner(coins[i])!=localSeat) continue;
-            Icon(frames[(int)Fx.CoinPop,frame],Center(coins[i]),82);
+            var p=Center(coins[i])-Vector2.up*(progress*28);
+            SugarIcon(p,44*Mathf.Sin(progress*Mathf.PI),SugarArt.Sparkle);
         }
     }
 }

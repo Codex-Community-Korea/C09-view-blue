@@ -42,6 +42,22 @@ public class InvasionTests
         g.Drag(new Cell(x+width,y));
     }
 
+    [Test] public void H08_HomeAlertCountsAllFactionsAndRemovesACutRaid()
+    {
+        Setup(2,4,48,2);
+        Send();
+        Tick(25);
+        Expand(3,40,60,-12,3);
+        Send();
+        Send(3,2);
+        Assert.AreEqual(3,g.HomeAttackers(2));
+        Assert.AreEqual(0,g.HomeAttackers(1));
+        Tick(13);
+        Assert.AreEqual(2,g.HomeAttackers(2));
+        Tick(150);
+        Assert.AreEqual(0,g.HomeAttackers(2));
+    }
+
     [Test] public void H01_OneClickLaunchesBeyondTheExpansionLimit()
     {
         Setup(1,2,300);

@@ -18,6 +18,7 @@ public sealed class MatchHistory
     }
 
     public int version=1, started, completed, wins, draws, ranks, best, peak, kills, losses, seconds, hints;
+    public bool tutorialPlayed;
     public int[] upgrades=new int[3], cards=new int[18];
     public List<Entry> recent=new();
     public string current;
@@ -52,6 +53,7 @@ public sealed class MatchHistory
 
     public string Begin()
     {
+        tutorialPlayed=true;
         current=Guid.NewGuid().ToString("N");
         started++;
         Save();

@@ -93,12 +93,14 @@ namespace Anty
             if (draft.Count > 0 && Owner(draft[0]) != drawingPlayer) Cancel();
         }
 
+        public const int MinimumArea=24;
+
         void CheckSurvival()
         {
             int eliminated = 0;
             for (int id = 1; id <= 6; id++)
             {
-                if (ranks[id]!=0 || (defeated[id]==Defeat.None && ants[id]>0 && areas[id]>=24)) continue;
+                if (ranks[id]!=0 || (defeated[id]==Defeat.None && ants[id]>0 && areas[id]>=MinimumArea)) continue;
                 if (defeated[id]==Defeat.None) defeated[id]=ants[id]==0 ? Defeat.NoAnts : Defeat.Area;
                 plans[id].points.Clear();
                 plans[id].samples.Clear();

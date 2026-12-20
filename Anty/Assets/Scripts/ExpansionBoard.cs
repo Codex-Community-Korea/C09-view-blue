@@ -48,10 +48,41 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         focus.y=Mathf.Clamp(focus.y,half.y,Height-half.y);
     }
 
-    void Pan(Mouse mouse)
+    bool panning, resumeAtTip;
+    Vector2 grabFocus, grabPointer;
+
+    bool Pan(bool grab,bool held,bool leftHeld,float wheel)
     {
-        float wheel=mouse.scroll.y.ReadValue();
-        if (!Drawing && wheel!=0)
+        if (!panning && Board.Contains(pointer) && grab)
+        {
+            panning=true;
+            grabPointer=pointer;
+            grabFocus=focus;
+            hoverBase=0;
+        }
+        if (panning)
+        {
+            Vector2 shift=(pointer-grabPointer)/Scale;
+            focus=grabFocus+new Vector2(-shift.x,shift.y);
+            ClampFocus();
+            if (!leftHeld && (Drawing || penDown)) EndPen();
+            if (!held)
+            {
+                panning=false;
+                // At a map edge the camera may stop before the pointer does.
+                // Require the pointer to return to the pen tip before drawing again.
+                resumeAtTip=(Drawing || penDown) && !AtPenTip();
+            }
+            return true;
+        }
+        if (resumeAtTip)
+        {
+            if (!leftHeld) EndPen();
+            resumeAtTip=(Drawing || penDown) && !AtPenTip();
+            return true;
+        }
+        if (!Board.Contains(pointer)) return false;
+        if (!Drawing && !penDown && wheel!=0)
             magnification=Mathf.Clamp(magnification*Mathf.Pow(1.14f,Mathf.Sign(wheel)),Board.width/(Width*4f),2.86f);
         Vector2 delta=pointer-Board.center;
         Vector2 edge=Board.size*.5f-Vector2.one*(24/Zoom);
@@ -60,7 +91,15 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         motion=Vector2.ClampMagnitude(motion*Zoom/24,1);
         focus+=motion*(Board.width*.6f/Scale*Time.deltaTime);
         ClampFocus();
-        if (motion.sqrMagnitude>0) Hint(2,"화면 가장자리로 이동하고 휠로 확대·축소할 수 있어요.");
+        if (motion.sqrMagnitude>0) Hint(2,"가장자리 이동과 휠 버튼 드래그로 지도를 옮기고, 휠을 굴려 확대·축소하세요.");
+        return false;
+    }
+
+    bool AtPenTip()
+    {
+        var cell=PointerCell();
+        int tip=penDown ? lastCell : MyDraft[^1].Index;
+        return Board.Contains(pointer) && Mathf.Abs(cell.X-tip%Width)<=1 && Mathf.Abs(cell.Y-tip/Width)<=1;
     }
 
     void Hint(int index,string message)
@@ -74,14 +113,14 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Guide()
     {
-        if (Me.Deadline>0) Hint(5,"15초 안에 1 · 2 · 3으로 증강 선택! R은 금화를 써서 다시 뽑습니다.");
+        if (Me.Deadline>0) Hint(5,"15초 안에 1 · 2 · 3으로 증강 선택! R은 설탕을 써서 다시 뽑습니다.");
         else if (Me.Losses>0 || MyArea<50) Hint(6,"본진 함락, 개미 전멸, 24칸 미만이면 탈락합니다.");
         else if (MyIdle<game.Ants(localSeat)) Hint(1,"돌아오면 내 땅이 됩니다. 지나간 실선을 적에게 들키지 마세요.");
-        else if (Me.Ink>=70) Hint(3,"금화로 강화하세요. Q는 개미, W는 속도, E는 길이입니다.");
+        else if (Me.Ink>=70) Hint(3,"설탕으로 강화하세요. Q는 개미, W는 속도, E는 길이입니다.");
         if ((history.hints&16)==0)
             foreach (var trip in game.Trips)
                 if (trip.Player!=localSeat && trip.Progress>1 && new Rect(Vector2.zero,Board.size).Contains(Center(trip.Path[0])))
-                { Hint(4,"적의 실선을 끊으면 처치 보상 25 금화를 받습니다."); break; }
+                { Hint(4,"적의 실선을 끊으면 처치 보상 설탕 25개를 받습니다."); break; }
     }
     MatchHistory history;
     string matchId;
@@ -149,13 +188,14 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         sound.Play(paused ? Cue.Pause : Cue.Resume);
     }
 
-    void StartMatch()
+    void StartMatch(bool replayTutorial=false)
     {
         matchSeed=Online ? room.Seed : seed==0 ? System.Environment.TickCount : seed;
         game=Online ? new Expansion(matchSeed,room.Speed,room.Limit,room.Level)
             : new Expansion(matchSeed,speed,maxLength,difficulty);
         elapsed=flash=0;
         BindCommands();
+        tutorial=!Online && (replayTutorial || !history.tutorialPlayed) ? new FirstMatchTutorial(MyArea) : null;
         matchId=Online ? null : history.Begin();
         magnification=1.45f;
         Cell home=game.StartCell(localSeat);
@@ -166,6 +206,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             notice=$"내 색상은 {TeamColors[localSeat]}입니다. 내 땅에서 선을 그려 복귀하세요.";
             flash=Time.time+4;
         }
+        else if (tutorial!=null) StartTutorial(home);
         else Hint(0,"파란 땅에서 선을 그려 복귀하세요. 마지막 개미가 나가면 본진이 무방비가 됩니다.");
         watching=false;
         confirming=false;
@@ -197,7 +238,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             affordableUntil[(int)item]=0;
             Feedback(keys[(int)item]+" 강화 완료",Cue.Upgrade);
         }
-        else Feedback("금화가 부족해요",Cue.NoGold);
+        else Feedback("설탕이 부족해요",Cue.NoGold);
     }
 
     void Pick(int slot)
@@ -218,11 +259,19 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     {
         if (Online) { room.Submit(Order.Reroll); return; }
         if (game.Reroll(1)) Deal(true);
-        else Feedback("금화가 부족해요",Cue.NoGold);
+        else Feedback("설탕이 부족해요",Cue.NoGold);
     }
 
     void Deal(bool rerolled)
     {
+        if (!rerolled)
+        {
+            // A press that began on the map cannot be used to pick a card.
+            waitForRelease=Mouse.current?.leftButton.isPressed==true;
+            radial=panning=false;
+            hoverBase=0;
+            resumeAtTip=Drawing || penDown;
+        }
         dealtAt=Time.time;
         int tier=0;
         for (int i=0;i<3;i++) tier=Mathf.Max(tier,(int)Me.Option(i)/6);
@@ -255,7 +304,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             { sound.Play(Cue.Back); page=Page.Menu; }
             return;
         }
-        if (suspended) return;
+        if (suspended || UpdateTutorial(k)) return;
         int previous=MyArea, losses=Me.Losses, kills=Me.Kills, deadline=Me.Deadline;
         int idle=MyIdle, ants=game.Ants(localSeat);
         bool threatened=game.Threat(localSeat)!=null;
@@ -289,19 +338,22 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         bool incoming=game.Threat(localSeat)!=null;
         sound.MatchMusic(game.Ticks/30f+elapsed,game.Alive,watching,!watching && incoming && MyIdle==0);
         var mouse=Mouse.current;
+        bool movingMap=false;
         if (mouse!=null && Application.isFocused)
         {
             Vector2 raw=mouse.position.ReadValue();
             previousPointer=pointer;
             pointer=(new Vector2(raw.x,Screen.height-raw.y)-Margin)/Zoom;
-            if (!radial && Board.Contains(pointer)) Pan(mouse);
+            if (!radial && (watching || Me.Deadline==0))
+                movingMap=Pan(mouse.middleButton.wasPressedThisFrame,mouse.middleButton.isPressed,
+                    mouse.leftButton.isPressed,mouse.scroll.y.ReadValue());
         }
         if (watching) return;
         bool marching=MyIdle<game.Ants(localSeat);
         sound.Battlefield(0,marching,incoming);
         sound.Countdown(Me.Deadline,game.Ticks);
         UpdateOffers();
-        Guide();
+        if (tutorial==null) Guide();
         if (deadline==0 && Me.Deadline!=0) Deal(false);
         if (deadline>0 && Me.Deadline==0) Feedback("증강 자동 선택",Cue.Augment);
         if (repelled && !siteChanged) Feedback("침공 저지 · 방어 개미 교환",Cue.RaidStopped);
@@ -311,19 +363,32 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             sound.Play(Cue.Return);
         else if (!siteChanged && MyArea>previous) sound.Play(Cue.Claim);
         if (Me.Kills>kills) sound.Coin(.68f);
-        if (!Application.isFocused || HandleWheel(k)) return;
+        if (CheckTutorialOffers()) return;
+        if (!Application.isFocused) return;
+        if (Me.Deadline>0)
+        {
+            if (mouse==null || !mouse.leftButton.isPressed)
+            {
+                if (penDown || Drawing) EndPen();
+                waitForRelease=false;
+            }
+            if (k?.digit1Key.wasPressedThisFrame==true) Pick(0);
+            else if (k?.digit2Key.wasPressedThisFrame==true) Pick(1);
+            else if (k?.digit3Key.wasPressedThisFrame==true) Pick(2);
+            else if (k?.rKey.wasPressedThisFrame==true) Roll();
+            return;
+        }
+        if (movingMap)
+        {
+            if (k?.escapeKey.wasPressedThisFrame==true) StopDrawing();
+            return;
+        }
+        if (HandleWheel(k)) return;
         if (k!=null)
         {
             if (k.qKey.wasPressedThisFrame) Purchase(Upgrade.Ant);
             if (k.wKey.wasPressedThisFrame) Purchase(Upgrade.Speed);
             if (k.eKey.wasPressedThisFrame) Purchase(Upgrade.Length);
-            if (Me.Deadline>0)
-            {
-                if (k.digit1Key.wasPressedThisFrame) Pick(0);
-                else if (k.digit2Key.wasPressedThisFrame) Pick(1);
-                else if (k.digit3Key.wasPressedThisFrame) Pick(2);
-                else if (k.rKey.wasPressedThisFrame) Roll();
-            }
         }
         RouteInput(mouse);
         if (Drawing)
@@ -344,7 +409,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             bool border=game.Owner(new Cell(cell.X-1,cell.Y))!=id || game.Owner(new Cell(cell.X+1,cell.Y))!=id ||
                 game.Owner(new Cell(cell.X,cell.Y-1))!=id || game.Owner(new Cell(cell.X,cell.Y+1))!=id;
             Color color=id<0 ? Navy : Ink[id];
-            color.a=id<0 ? (border ? .68f : .16f) : (border ? .92f : .28f);
+            color.a=id<0 ? (border ? .68f : .16f) : (border ? .96f : .38f);
             pixels[i]=color;
         }
         paper.SetPixels32(pixels);
@@ -431,7 +496,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Text(new Rect(190,85,800,48),"ANTY     /     종이 위의 여섯 군체",29,Blue);
         Text(new Rect(185,138,900,122),"살아남는 법",94,Navy);
         if (termite) GUI.DrawTexture(new Rect(955,75,166,166),termite);
-        Text(new Rect(710,545,450,65),"휠 확대·축소   /   가장자리 이동",22,Blue);
+        Text(new Rect(700,545,475,65),"휠 드래그 이동   /   휠 확대·축소   /   가장자리 이동",20,Blue);
         {
             string[] help={
                 "01   내 땅에서 드래그하고 돌아오면 개미가 출발합니다. 놓거나 Esc로 취소하세요.",
@@ -442,7 +507,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
                 "06   확장 개미만 적의 실선을 끊습니다. 침공선도 노출됩니다. 몸이 부딪히면 둘 다 죽습니다."
             };
             for (int i=0;i<help.Length;i++) Text(new Rect(190,255+i*44,980,40),help[i],24,Navy);
-            if (Button(new Rect(190,545,250,65),"시작",Face.Confirm,25,Glyph.Play)) StartMatch();
+            if (Button(new Rect(190,545,250,65),"튜토리얼",Face.Confirm,25,Glyph.Play)) StartMatch(true);
             if (Button(new Rect(455,545,220,65),"뒤로",Face.Normal,23,Glyph.Back)) page=Page.Menu;
         }
     }
@@ -457,12 +522,13 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     void Match()
     {
         string heading=Online ? "내 색상 "+TeamColors[localSeat] : "흰개미지옥";
-        Text(new Rect(20,10,196,48),$"{heading}   {Clock(game.Ticks)}",Online?21:27,Paper);
-        Text(new Rect(213,10,90,48),LevelName(game.Level),20,Gold,true);
+        Text(new Rect(20,10,125,48),heading,Online?21:23,Paper);
+        Text(new Rect(146,10,78,48),Clock(game.Ticks),22,Paper,true);
+        Text(new Rect(224,10,76,48),LevelName(game.Level),20,Gold,true);
         Text(new Rect(305,10,375,48),$"생존 {game.Alive}/6   영토 {MyArea} ({100f*MyArea/game.Playable:0.0}%)",23,Paper);
-        Text(new Rect(680,10,300,48),$"다음 증강  {30-game.Ticks/30%30}초",26,Gold);
-        Icon(coin,new Vector2(1020,33),46);
-        Text(new Rect(1046,10,228,48),$"금화 {(int)Me.Ink}  +{game.Rate(localSeat):0.0}/초",22,Gold);
+        Text(new Rect(680,10,300,48),Guiding ? "튜토리얼   ·   시간 정지" : $"다음 증강  {30-game.Ticks/30%30}초",Guiding ? 22 : 26,Gold);
+        SugarIcon(new Vector2(1020,33),44,SugarArt.Pile);
+        Text(new Rect(1046,10,228,48),$"설탕 {(int)Me.Ink}  +{game.Rate(localSeat):0.0}/초",22,Gold);
         GUI.BeginGroup(Board);
         if (Event.current.type==EventType.Repaint)
         {
@@ -494,8 +560,14 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             if (Button(new Rect(1000,225,255,60),"메뉴",Face.Normal,23,Glyph.Home)) page=Page.Menu;
             return;
         }
+        if (Me.Deadline>0)
+        {
+            DrawOffers();
+            DrawHomeAlert(true);
+            return;
+        }
         bool enabled=GUI.enabled;
-        GUI.enabled=enabled && !radial;
+        GUI.enabled=enabled && !radial && !panning && !resumeAtTip && !Guiding;
         if (Online) ExitOnline();
         else if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",confirming ? Face.Cancel : Face.Normal,18,Glyph.Home))
         {
@@ -509,38 +581,37 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             }
             confirming=true;
         }
-        if (Me.Deadline>0) DrawOffers();
-        else
+        Text(new Rect(1000,116,265,38),$"대기 {MyIdle}/{game.Ants(localSeat)}   처치 {Me.Kills}   손실 {Me.Losses}",19,Paper);
+        string[] actions={ $"{game.Ants(localSeat)} → {game.Ants(localSeat)+1}",
+            $"{game.Speed(localSeat):0.#} → {game.Speed(localSeat)+1.5:0.#}",
+            $"{game.Limit(localSeat)} → {game.Limit(localSeat)+4}" };
+        for (int i=0;i<3;i++)
         {
-            Text(new Rect(1000,116,265,38),$"대기 {MyIdle}/{game.Ants(localSeat)}   처치 {Me.Kills}   손실 {Me.Losses}",19,Paper);
-            string[] actions={ $"{game.Ants(localSeat)} → {game.Ants(localSeat)+1}",
-                $"{game.Speed(localSeat):0.#} → {game.Speed(localSeat)+1.5:0.#}",
-                $"{game.Limit(localSeat)} → {game.Limit(localSeat)+4}" };
-            for (int i=0;i<3;i++)
-            {
-                var item=(Upgrade)i;
-                double price=game.Price(localSeat,item);
-                float pop=Mathf.Sin(Mathf.Clamp01((boughtUntil[i]-Time.time)/.4f)*Mathf.PI);
-                float pulse=Mathf.Clamp01(affordableUntil[i]-Time.time);
-                Rect r=new(1000,173+i*99,260,88);
-                if (Button(r,"",Me.Ink>=price ? Face.Highlight : Face.Disabled)) Purchase(item);
-                Icon(upgrades[i],new Vector2(r.x+42,r.center.y-5),69+pop*14+6*pulse);
-                Text(new Rect(r.x+81,r.y+5,100,36),keys[i],23,Navy);
-                Icon(coin,new Vector2(r.x+177,r.y+24),32);
-                Text(new Rect(r.x+193,r.y+6,59,36),$"{price:0}",19,Navy);
-                Text(new Rect(r.x+81,r.y+40,165,32),actions[i],20,Navy);
-            }
-            DrawInventory();
+            var item=(Upgrade)i;
+            double price=game.Price(localSeat,item);
+            float pop=Mathf.Sin(Mathf.Clamp01((boughtUntil[i]-Time.time)/.4f)*Mathf.PI);
+            float pulse=Mathf.Clamp01(affordableUntil[i]-Time.time);
+            Rect r=UpgradeRect(i);
+            if (Button(r,"",Me.Ink>=price ? Face.Highlight : Face.Disabled)) Purchase(item);
+            Icon(upgrades[i],new Vector2(r.x+42,r.center.y-5),69+pop*14+6*pulse);
+            Text(new Rect(r.x+81,r.y+5,100,36),keys[i],23,Navy);
+            SugarIcon(new Vector2(r.x+177,r.y+24),29);
+            Text(new Rect(r.x+193,r.y+6,59,36),$"{price:0}",19,Navy);
+            Text(new Rect(r.x+81,r.y+40,165,32),actions[i],20,Navy);
         }
+        DrawInventory();
         GUI.enabled=enabled;
-        DrawFooter();
-        PenHud();
+        if (Guiding) DrawTutorial();
+        else DrawFooter();
+        if (!panning && !resumeAtTip && (!Guiding || Drawing)) PenHud();
+        DrawHomeAlert(false);
     }
 
     void DrawFooter()
     {
-        Text(new Rect(20,664,960,48),flash>Time.time ? notice :
-            "내 땅 드래그 확장   /   적 거점 좌클릭 침공   /   Space 강화   /   휠 확대·축소   /   Esc 취소",22,Paper);
+        Text(new Rect(20,664,960,48),resumeAtTip ? "그리던 선 끝으로 돌아가 이어 그리세요. 왼쪽 버튼을 놓으면 취소됩니다." :
+            panning ? "지도 이동 중   ·   휠 버튼을 놓으면 멈춰요" : flash>Time.time ? notice :
+            "드래그 확장   /   적 거점 클릭 침공   /   Space 강화   /   휠 드래그 이동   /   휠 확대·축소   /   Esc 취소",21,Paper);
     }
 
     void DrawPaths()

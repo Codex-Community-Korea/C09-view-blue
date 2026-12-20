@@ -133,7 +133,7 @@ public sealed partial class ExpansionBoard
             var item=listings[i+listPage*Rows];
             float y=220+i*65;
             Fill(new Rect(195,y,890,62),Color.Lerp(Paper,Blue,i%2==0?.035f:.09f));
-            Icon(coin,new Vector2(227,y+31),37);
+            SugarIcon(new Vector2(227,y+31),37,SugarArt.Pile);
             Text(new Rect(255,y,282,62),item.Name,24,Navy);
             Text(new Rect(548,y,140,62),$"{item.Count} / {AntLobby.Capacity}",24,Navy,true);
             Text(new Rect(698,y,150,62),LevelName(item.Level),23,Blue,true);
@@ -219,7 +219,7 @@ public sealed partial class ExpansionBoard
                 break;
             case Order.Reroll:
                 if (ok) Deal(true);
-                else if (Me.Deadline>0) Feedback("금화가 부족해요",Cue.NoGold);
+                else if (Me.Deadline>0) Feedback("설탕이 부족해요",Cue.NoGold);
                 break;
             case Order.Begin:
                 if (!ok) { penDown=false; Feedback("내 영토에서 시작하세요",Cue.InvalidPath); }
