@@ -1,4 +1,4 @@
-using Anty;
+﻿using Anty;
 using UnityEngine;
 
 public sealed partial class ExpansionBoard
@@ -68,11 +68,11 @@ public sealed partial class ExpansionBoard
             Text(new Rect(x,r.y+71,164,53),Descriptions[card],18,Paper);
             if (GUI.Button(r,GUIContent.none,GUIStyle.none)) picked=slot;
         }
-        if (Button(new Rect(1000,591,260,57),"",Me.Ink>=Me.RollCost ? Gold : Paper,Navy)) Roll();
-        Icon(reroll,new Vector2(1028,620),46);
-        Text(new Rect(1054,591,118,57),"R 다시 뽑기",21,Navy);
-        Icon(coin,new Vector2(1188,620),34);
-        Text(new Rect(1206,591,54,57),$"{Me.RollCost:0}",19,Navy);
+        if (Button(new Rect(1000,591,260,57),"",Me.Ink>=Me.RollCost ? Face.Highlight : Face.Disabled)) Roll();
+        Icon(reroll,new Vector2(1028,616),46);
+        Text(new Rect(1054,587,118,57),"R 다시 뽑기",21,Navy);
+        Icon(coin,new Vector2(1188,616),34);
+        Text(new Rect(1206,587,54,57),$"{Me.RollCost:0}",19,Navy);
         if (picked>=0) Pick(picked);
     }
 

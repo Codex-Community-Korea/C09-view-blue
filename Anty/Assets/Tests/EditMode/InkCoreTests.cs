@@ -4,6 +4,22 @@ using UnityEngine;
 public class InkCoreTests
 {
     [Test]
+    public void T13_InkUIHasCompleteButtonsPanelsAndAlignedWheelLayers()
+    {
+        string[] paths={"Buttons/Normal","Buttons/Pressed","Buttons/Highlight","Buttons/Confirm",
+            "Buttons/Cancel","Buttons/Disabled","Panels/Paper","Panels/Blue","Panels/Alert","Panels/Tip",
+            "Radial/Base","Radial/Q","Radial/W","Radial/E"};
+        foreach (string path in paths)
+        {
+            var sprite=Resources.Load<Sprite>("InkUI/"+path);
+            Assert.IsNotNull(sprite,path);
+            if (!path.StartsWith("Radial/")) continue;
+            Assert.AreEqual(new Rect(0,0,768,768),sprite.rect);
+            Assert.AreEqual(new Vector2(384,384),sprite.pivot);
+        }
+    }
+
+    [Test]
     public void T09_T13_EveryAugmentHasArtInItsTier()
     {
         string[] tiers={"Common","Rare","Legendary"};

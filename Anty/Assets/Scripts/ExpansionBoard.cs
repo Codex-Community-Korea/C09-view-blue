@@ -89,7 +89,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Records()
     {
-        Fill(new Rect(95,55,1090,610),Paper);
+        GUI.DrawTexture(new Rect(95,45,1090,630),note);
         Text(new Rect(145,70,960,74),"내 경기 기록",52,Blue);
         int total=Mathf.Max(1,history.completed);
         Text(new Rect(145,150,1020,39),$"시작 {history.started}   결과 {history.completed}   승 {history.wins}   패 {history.completed-history.wins-history.draws}   무 {history.draws}   승률 {100f*history.wins/total:0.#}%    평균 {history.ranks/(float)total:0.#}위    최고 {history.best}위",24,Navy);
@@ -104,10 +104,10 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             var e=history.recent[i+historyPage*6];
             Text(new Rect(145,282+i*40,1010,37),$"{e.date}    {LevelName(e.difficulty)}    {e.outcome} {e.rank}위    {e.seconds}초    최대 {e.peak}    처치 {e.kills} / 손실 {e.losses}    MAP0{e.map}   {e.seed}",21,Navy);
         }
-        if (Button(new Rect(145,540,165,58),"메뉴",Navy,Paper)) page=Page.Menu;
-        if (historyPage>0 && Button(new Rect(330,540,130,58),"이전",Blue,Paper)) historyPage--;
-        if ((historyPage+1)*6<history.recent.Count && Button(new Rect(470,540,130,58),"다음",Blue,Paper)) historyPage++;
-        if (Button(new Rect(820,540,295,58),confirming?"한 번 더 눌러 삭제":"기록 초기화",Ink[2],Color.white))
+        if (Button(new Rect(145,540,165,58),"메뉴",Face.Normal)) page=Page.Menu;
+        if (historyPage>0 && Button(new Rect(330,540,130,58),"이전",Face.Confirm)) historyPage--;
+        if ((historyPage+1)*6<history.recent.Count && Button(new Rect(470,540,130,58),"다음",Face.Confirm)) historyPage++;
+        if (Button(new Rect(820,540,295,58),confirming?"한 번 더 눌러 삭제":"기록 초기화",Face.Cancel))
         {
             if (!confirming) confirming=true;
             else { history=new MatchHistory(); history.Save(); historyPage=0; confirming=false; }
@@ -130,6 +130,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         paper=new Texture2D(Width,Height,TextureFormat.RGBA32,false) {filterMode=FilterMode.Point};
         LoadInk();
         LoadAugments();
+        LoadUI();
     }
 
     void OnApplicationFocus(bool focused) { if (!focused) StopDrawing(); }
@@ -164,7 +165,12 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Purchase(Upgrade item)
     {
-        if (game.Buy(1,item)) Feedback("강화 완료",Cue.Buy);
+        if (game.Buy(1,item))
+        {
+            boughtUntil[(int)item]=Time.time+.4f;
+            affordableUntil[(int)item]=0;
+            Feedback(keys[(int)item]+" 강화 완료",Cue.Buy);
+        }
         else Feedback("금화가 부족해요",Cue.Invalid);
     }
 
@@ -286,14 +292,6 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         GUI.Label(r,value,type);
     }
 
-    bool Button(Rect r,string value,Color bg,Color fg,int size=23)
-    {
-        bool hover=r.Contains(Event.current.mousePosition);
-        Fill(r,hover ? Color.Lerp(bg,Gold,.25f) : bg);
-        Text(r,value,size,fg,true);
-        return GUI.Button(r,GUIContent.none,GUIStyle.none);
-    }
-
     static void Dot(Vector2 p,float size,Color color) =>
         Fill(new Rect(p.x-size/2,p.y-size/2,size,size),color);
 
@@ -326,22 +324,18 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         if (titleArt) GUI.DrawTexture(new Rect(0,0,1280,720),titleArt,ScaleMode.ScaleToFit);
         else Text(new Rect(140,40,1000,200),"흰개미지옥",98,Paper,true);
         // Keep the title lettering and the two colonies clear of the controls.
-        Fill(new Rect(588,450,570,255),new Color(1,.97f,.89f,.96f));
-        Fill(new Rect(588,450,570,4),Navy);
+        GUI.DrawTexture(new Rect(571,431,604,289),note);
         Text(new Rect(603,465,115,44),"AI 난이도",24,Navy);
         for (int i=0;i<Levels.Length;i++)
         {
             var level=Levels[i];
             bool selected=difficulty==level;
             var r=LevelRect(i);
-            Fill(r,Navy);
-            if (Button(new Rect(r.x+2,r.y+2,r.width-4,r.height-4),
-                LevelName(level),selected?Gold:Paper,Navy,25)) difficulty=level;
+            if (Button(r,LevelName(level),selected ? Face.Highlight : Face.Normal,24)) difficulty=level;
         }
-        Fill(new Rect(605,530,546,60),Navy);
-        if (Button(new Rect(600,524,546,60),"게임 시작    Enter",Blue,Color.white,34)) StartMatch();
-        if (Button(new Rect(600,602,269,46),"조작 방법",Navy,Paper,25)) page=Page.Help;
-        if (Button(new Rect(877,602,269,46),"경기 기록",Navy,Paper,25))
+        if (Button(new Rect(600,524,546,60),"게임 시작    Enter",Face.Confirm,33)) StartMatch();
+        if (Button(new Rect(600,602,269,46),"조작 방법",Face.Normal,24)) page=Page.Help;
+        if (Button(new Rect(877,602,269,46),"경기 기록",Face.Normal,24))
         { page=Page.Records; historyPage=0; confirming=false; }
         Text(new Rect(608,656,102,42),"배경 음악",21,Navy);
         sound.Music=GUI.HorizontalSlider(new Rect(708,670,145,26),sound.Music,0,1);
@@ -352,8 +346,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     void Menu()
     {
         if (page==Page.Menu) { TitleMenu(); return; }
-        Fill(new Rect(95,55,1090,610),Paper);
-        for (int y=115;y<650;y+=42) Fill(new Rect(95,y,1090,1),new Color(.38f,.6f,.74f,.2f));
+        GUI.DrawTexture(new Rect(95,45,1090,630),note);
         Fill(new Rect(155,55,2,610),new Color(.85f,.35f,.3f,.4f));
         Text(new Rect(190,85,800,48),"ANTY     /     종이 위의 여섯 군체",29,Blue);
         Text(new Rect(185,138,900,122),"살아남는 법",94,Navy);
@@ -369,8 +362,8 @@ public sealed partial class ExpansionBoard : MonoBehaviour
                 "06   확장 개미만 적의 실선을 끊습니다. 침공선도 노출됩니다. 몸이 부딪히면 둘 다 죽습니다."
             };
             for (int i=0;i<help.Length;i++) Text(new Rect(190,255+i*44,980,40),help[i],24,Navy);
-            if (Button(new Rect(190,545,250,65),"시작",Blue,Color.white)) StartMatch();
-            if (Button(new Rect(455,545,220,65),"뒤로",Navy,Paper)) page=Page.Menu;
+            if (Button(new Rect(190,545,250,65),"시작",Face.Confirm)) StartMatch();
+            if (Button(new Rect(455,545,220,65),"뒤로",Face.Normal)) page=Page.Menu;
         }
     }
 
@@ -403,17 +396,19 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         DrawBases();
         GUI.EndGroup();
         if (Event.current.type==EventType.Repaint) DrawAnts();
+        for (int site=1;site<=6;site++)
+            if (capturedUntil[site]>Time.time) CaptureEffect(site,Center(game.StartCell(site)));
         Roster();
         if (watching)
         {
             Text(new Rect(1000,114,260,36),"관전 중",34,Paper);
-            if (Button(new Rect(1000,150,255,60),"다시 시작",Gold,Navy)) StartMatch();
-            if (Button(new Rect(1000,225,255,60),"메뉴",Paper,Navy)) page=Page.Menu;
+            if (Button(new Rect(1000,150,255,60),"다시 시작",Face.Highlight)) StartMatch();
+            if (Button(new Rect(1000,225,255,60),"메뉴",Face.Normal)) page=Page.Menu;
             return;
         }
         bool enabled=GUI.enabled;
         GUI.enabled=enabled && !radial;
-        if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",Navy,Paper,19))
+        if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",confirming ? Face.Cancel : Face.Normal,18))
         {
             if (confirming)
             {
@@ -435,14 +430,15 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             {
                 var item=(Upgrade)i;
                 double price=game.Price(1,item);
-                if (affordable[i] && Time.time<affordableUntil[i]) Fill(new Rect(995,168+i*99,270,98),Color.white);
+                float pop=Mathf.Sin(Mathf.Clamp01((boughtUntil[i]-Time.time)/.4f)*Mathf.PI);
+                float pulse=Mathf.Clamp01(affordableUntil[i]-Time.time);
                 Rect r=new(1000,173+i*99,260,88);
-                if (Button(r,"",Me.Ink>=price ? Gold : Paper,Navy)) Purchase(item);
-                Icon(upgrades[i],new Vector2(r.x+40,r.center.y),77);
-                Text(new Rect(r.x+81,r.y+7,100,38),keys[i],24,Navy);
-                Icon(coin,new Vector2(r.x+187,r.y+26),32);
-                Text(new Rect(r.x+203,r.y+8,55,36),$"{price:0}",19,Navy);
-                Text(new Rect(r.x+81,r.y+43,175,36),actions[i],21,Navy);
+                if (Button(r,"",Me.Ink>=price ? Face.Highlight : Face.Disabled)) Purchase(item);
+                Icon(upgrades[i],new Vector2(r.x+42,r.center.y-5),69+pop*14+6*pulse);
+                Text(new Rect(r.x+81,r.y+5,100,36),keys[i],23,Navy);
+                Icon(coin,new Vector2(r.x+177,r.y+24),32);
+                Text(new Rect(r.x+193,r.y+6,59,36),$"{price:0}",19,Navy);
+                Text(new Rect(r.x+81,r.y+40,165,32),actions[i],20,Navy);
             }
             DrawInventory();
         }
@@ -537,7 +533,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Results()
     {
-        Fill(new Rect(100,55,1080,610),Paper);
+        GUI.DrawTexture(new Rect(90,40,1100,636),feature);
         string title=game.Winner==1?"최후의 군체":game.Alive==0 && game.Rank(1)==1?"무승부":game.Cause(1) switch
         {
             Defeat.Occupied=>"본진 점령당함", Defeat.Invaded=>"본진 함락",
@@ -548,9 +544,9 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Text(new Rect(155,188,990,62),$"생존 시간 {Clock(endTick)}     최대 영토 {Me.Peak}     최종 영토 {finalArea}     처치 {Me.Kills}     손실 {Me.Losses}",29,Navy);
         Text(new Rect(155,260,985,42),$"획득 증강    /    {LevelName(game.Level)}    /    MAP0{game.Template}    /    시드 {matchSeed}     /     {(game.Finished ? game.Winner==0 ? "공동 탈락" : $"승자 {TeamColors[game.Winner]}" : "경기 진행 중")}",24,Blue);
         DrawFinalHand();
-        if (Button(new Rect(155,545,280,68),"다시 시작",Blue,Color.white,30)) StartMatch();
-        else if (Button(new Rect(460,545,240,68),"메뉴",Navy,Paper)) page=Page.Menu;
-        else if (!game.Finished && Button(new Rect(725,545,245,68),"관전",Gold,Navy))
+        if (Button(new Rect(155,545,280,68),"다시 시작",Face.Confirm,29)) StartMatch();
+        else if (Button(new Rect(460,545,240,68),"메뉴",Face.Normal)) page=Page.Menu;
+        else if (!game.Finished && Button(new Rect(725,545,245,68),"관전",Face.Highlight))
         {
             watching=true;
             page=Page.Match;

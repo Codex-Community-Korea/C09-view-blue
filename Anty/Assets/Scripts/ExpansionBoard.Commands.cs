@@ -26,6 +26,8 @@ public sealed partial class ExpansionBoard
         radial=false;
         hoverBase=coinCount=coinSecond=0;
         shieldBreak=0;
+        System.Array.Clear(capturedUntil,0,capturedUntil.Length);
+        System.Array.Clear(boughtUntil,0,boughtUntil.Length);
         System.Array.Clear(affordable,0,3);
         System.Array.Clear(affordableUntil,0,3);
         System.Array.Clear(launchPulse,0,7);
@@ -38,6 +40,7 @@ public sealed partial class ExpansionBoard
         game.SiteCaptured+=(site,old,owner)=>
         {
             launchPulse[site]=Time.time+.38f;
+            capturedUntil[site]=owner==1 ? Time.time+1.6f : 0;
             if (owner==1) Feedback("전초기지 확보 · 주변 영토 획득",Cue.Capture);
             else if (old==1 && site!=1) Feedback("전초기지를 빼앗겼어요",Cue.Warning);
         };
@@ -80,14 +83,17 @@ public sealed partial class ExpansionBoard
         if (k.spaceKey.wasPressedThisFrame && !Drawing && Board.Contains(pointer))
         {
             radial=true;
-            radialCenter=new Vector2(Mathf.Clamp(pointer.x,Board.x+171,Board.xMax-171),
-                Mathf.Clamp(pointer.y,Board.y+122,Board.yMax-65));
+            openedAt=Time.time;
+            selection=-1;
+            float half=WheelSize*.5f;
+            radialCenter=new Vector2(Mathf.Clamp(pointer.x,Board.x+half,Board.xMax-half),
+                Mathf.Clamp(pointer.y,Board.y+half,Board.yMax-half));
             wheelOrigin=pointer;
         }
         if (!radial) return false;
-        Vector2 delta=pointer-radialCenter;
-        selection=(pointer-wheelOrigin).sqrMagnitude<36 || delta.sqrMagnitude<28*28 ? -1 :
-            -delta.y>Mathf.Abs(delta.x)*.8f ? 0 : Mathf.Abs(delta.x)>delta.y*.6f ? (delta.x<0 ? 1 : 2) : -1;
+        int next=(pointer-wheelOrigin).sqrMagnitude<36 ? -1 : WheelChoice(pointer-radialCenter);
+        if (next!=selection && next>=0) sound.Play(Cue.Pen);
+        selection=next;
         if (!k.spaceKey.isPressed)
         {
             radial=false;
@@ -96,20 +102,6 @@ public sealed partial class ExpansionBoard
         return true;
     }
     Vector2 wheelOrigin;
-
-    void DrawWheel()
-    {
-        Fill(new Rect(radialCenter.x-168,radialCenter.y-113,336,168),Navy);
-        for (int i=0;i<3;i++)
-        {
-            var r=new Rect(radialCenter.x+(i==0 ? 0 : i==1 ? -97 : 97)-61,
-                radialCenter.y+(i==0 ? -102 : -24),122,62);
-            Fill(r,i==selection ? Gold : Paper);
-            Icon(upgrades[i],new Vector2(r.x+23,r.center.y),45);
-            Text(new Rect(r.x+44,r.y,75,r.height),$"{keys[i]}\n{game.Price(1,(Upgrade)i):0} 금화",17,Navy,true);
-        }
-        Text(new Rect(radialCenter.x-35,radialCenter.y-16,70,36),"취소",20,Paper,true);
-    }
 
     void RouteInput(Mouse mouse)
     {
@@ -243,19 +235,28 @@ public sealed partial class ExpansionBoard
         }
         else
         {
-            string choices="";
-            for (int i=0;i<3;i++) if (affordable[i] && Time.time<affordableUntil[i]) choices+=" "+keys[i];
-            if (choices!="") label+="   "+choices;
-            else if (incoming==null && hoverBase>0) return;
+            if (incoming==null)
+            {
+                if (hoverBase>0) return;
+                string choices="";
+                for (int i=0;i<3;i++)
+                    if (affordable[i] && Time.time<affordableUntil[i]) choices+=keys[i][0]+" ";
+                if (choices!="")
+                {
+                    Bubble(p,"강화 가능",choices.Trim()+"  ·  Space",false);
+                    return;
+                }
+            }
         }
         if (incoming!=null)
         {
             var origin=Center(incoming.Path[0])-Center(incoming.Path[^1]);
             int sector=(Mathf.RoundToInt(Mathf.Atan2(origin.y,origin.x)*4/Mathf.PI)+8)%8;
-            label=$"{SiteName(incoming.Destination)} 침공 · {directions[sector]} · 방어 {game.Idle} · {incoming.Arrival-game.Ticks/30.0:0.0}초"+
-                (Drawing?$"\n남은 길이 {remaining:0.#}":"");
+            Bubble(p,$"{SiteName(incoming.Destination)} 침공!",
+                $"{directions[sector]} · 방어 {game.Idle} · {incoming.Arrival-game.Ticks/30.0:0.0}초",true);
+            if (!Drawing) return;
         }
-        float w=incoming!=null?355:Targeting?310:label.Length<7?74:256,h=label.Contains("\n")?54:29;
+        float w=Targeting?310:label.Length<7?74:256,h=label.Contains("\n")?54:29;
         var r=new Rect(Mathf.Clamp(p.x+(p.x>previousPointer.x? -w-24:24),Board.x,Board.xMax-w),
             Mathf.Clamp(p.y+21,Board.y,Board.yMax-h),w,h);
         if (Targeting)
@@ -264,13 +265,7 @@ public sealed partial class ExpansionBoard
             r.x=home.x<Board.center.x ? home.x+60 : home.x-w-60;
             r.y=Mathf.Clamp(home.y-h/2,Board.y,Board.yMax-h);
         }
-        if (radial) r.y=radialCenter.y>Board.center.y ? radialCenter.y-150 : radialCenter.y+60;
-        Fill(r,incoming!=null?Ink[2]:Navy);
-        if (incoming!=null)
-        {
-            Icon(alert,new Vector2(r.x+18,r.center.y),34);
-            r.xMin+=32;
-        }
+        Fill(r,Navy);
         Text(r,label,18,Drawing && ratio<=.3f ? Gold : Paper,true);
     }
 
