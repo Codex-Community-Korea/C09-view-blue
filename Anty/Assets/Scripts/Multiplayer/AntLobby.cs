@@ -28,7 +28,20 @@ public static class AntLobby
     static async Task SignIn()
     {
         if (UnityServices.State!=ServicesInitializationState.Initialized)
-            await UnityServices.InitializeAsync();
+        {
+            var options=new InitializationOptions();
+#if UNITY_EDITOR
+            // Each additional editor needs its own anonymous Lobby identity.
+            if (!Unity.Multiplayer.PlayMode.CurrentPlayer.IsMainEditor)
+                foreach (string tag in Unity.Multiplayer.PlayMode.CurrentPlayer.Tags)
+                    if (tag is "AntyGuest1" or "AntyGuest2" or "AntyGuest3")
+                    {
+                        options.SetProfile(tag);
+                        break;
+                    }
+#endif
+            await UnityServices.InitializeAsync(options);
+        }
         if (!AuthenticationService.Instance.IsSignedIn)
             await AuthenticationService.Instance.SignInAnonymouslyAsync();
     }
