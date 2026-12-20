@@ -138,12 +138,17 @@ namespace Anty
             return true;
         }
 
+        public event Action<int,Card,bool> AugmentChosen;
+
         public bool Choose(int id,int slot)
         {
             var c = colonies[id];
             if (Finished || c.Deadline == 0 || (uint)slot >= 3 || ants[id]==0) return false;
+            bool automatic=Ticks>=c.Deadline;
+            var card=c.Option(slot);
             c.Deadline = 0;
-            Grant(id,c.Option(slot));
+            Grant(id,card);
+            AugmentChosen?.Invoke(id,card,automatic);
             return true;
         }
 

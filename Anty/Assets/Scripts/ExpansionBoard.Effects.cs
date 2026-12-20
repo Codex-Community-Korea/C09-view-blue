@@ -21,6 +21,8 @@ public sealed partial class ExpansionBoard
 
     void BindEffects()
     {
+        acquiredCard=-1;
+        game.AugmentChosen+=Chosen;
         impacts.Clear();
         showResultsAt=0;
         System.Array.Clear(fallingUntil,0,fallingUntil.Length);

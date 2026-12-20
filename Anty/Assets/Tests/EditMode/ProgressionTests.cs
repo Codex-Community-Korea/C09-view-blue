@@ -54,6 +54,41 @@ public class ProgressionTests
         Assert.AreEqual(.14,c.Probability(2),1e-6);
     }
 
+    [Test] public void T10_ChoiceEffectFiresOnceAfterConfirmedSelection()
+    {
+        Run(900);
+        int notifications=0;
+        game.AugmentChosen+=(seat,card,automatic)=>
+        {
+            Assert.AreEqual(1,seat);
+            Assert.AreEqual(Card.Shield,card);
+            Assert.False(automatic);
+            Assert.AreEqual(1,c.Count(card));
+            notifications++;
+        };
+        Assert.True(game.Reroll(1));
+        c.choices[1]=Card.Shield;
+        Assert.AreEqual(0,notifications);
+        Assert.False(game.Choose(1,3));
+        var choose=new MatchOrder(1,Order.Choose,1);
+        Assert.True(game.ApplyOrder(choose,2));
+        Assert.False(game.ApplyOrder(choose,2));
+        Assert.AreEqual(1,notifications);
+    }
+
+    [Test] public void T10_TimeoutReportsTheActualCardOnceForEachSeat()
+    {
+        int[] counts=new int[7];
+        game.AugmentChosen+=(seat,card,automatic)=>
+        {
+            Assert.True(automatic);
+            Assert.AreEqual(1,game.Stats(seat).Count(card));
+            counts[seat]++;
+        };
+        Run(1351);
+        for (int seat=1;seat<=6;seat++) Assert.AreEqual(1,counts[seat]);
+    }
+
     [Test] public void T10_RollTimeoutAndReset()
     {
         Run(900);

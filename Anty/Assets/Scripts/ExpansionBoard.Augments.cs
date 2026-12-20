@@ -14,10 +14,12 @@ public sealed partial class ExpansionBoard
     // Resolve shared palette values after all partial class fields are initialized.
     static Color Accent(int tier) => tier switch { 0=>Paper, 1=>new Color32(145,218,242,255), _=>Gold };
     static Color Lettering(int tier) => tier switch { 0=>Navy, 1=>Blue, _=>new Color32(142,75,10,255) };
-    float dealtAt;
+    float dealtAt, acquiredAt;
+    int acquiredCard=-1;
 
     void LoadAugments()
     {
+        LoadAugmentEffects();
         string[] frames={"Common","Rare","Legendary"};
         for (int tier=0;tier<frames.Length;tier++)
         {
@@ -43,7 +45,7 @@ public sealed partial class ExpansionBoard
     void DrawOffers()
     {
         int ticks=Me.Deadline-game.Ticks;
-        float age=Time.time-dealtAt;
+        float age=Time.unscaledTime-dealtAt;
         Color timer=ticks<=90 ? new Color32(255,141,112,255) : Gold;
         Fill(new Rect(0,0,1280,720),new Color(.035f,.065f,.11f,.74f));
         Rect panel=new(204,103,872,535);
@@ -60,19 +62,23 @@ public sealed partial class ExpansionBoard
         {
             Card option=Me.Option(slot);
             int card=(int)option,tier=card/6;
-            float enter=Mathf.SmoothStep(0,1,(age-.055f*slot)/.26f);
+            float cardAge=Mathf.Max(0,age-.055f*slot);
+            float enter=Mathf.SmoothStep(0,1,cardAge/.26f);
             Rect r=new(230+slot*278,197,264,351);
             bool hover=GUI.enabled && r.Contains(Event.current.mousePosition);
             Rect face=r;
             face.y+=26*(1-enter)-(hover ? 6 : 0);
             Color accent=Accent(tier);
-            float glow=Mathf.Clamp01(1-age/.8f);
-            Fill(face,Color.Lerp(Navy,hover ? Gold : accent,hover ? 1 : .32f+glow*.68f));
+            float glow=Mathf.Clamp01(1-cardAge/.8f);
+            float edge=tier==0 ? .32f : .78f;
+            Fill(face,hover ? (tier==0 ? Gold : Color.Lerp(accent,Color.white,.55f)) : Color.Lerp(Navy,accent,Mathf.Lerp(edge,1,glow)));
             Fill(new Rect(face.x+3,face.y+3,face.width-6,face.height-6),Color.Lerp(Navy,accent,hover ? .20f : .09f));
+            if (tier>0) DrawAugmentAura(face,tier,cardAge,hover);
             Fill(new Rect(face.x+12,face.y+12,30,30),accent);
             Text(new Rect(face.x+12,face.y+12,30,30),(slot+1).ToString(),21,Navy,true);
             float w=144+12*enter;
             CardArt(card,new Rect(face.center.x-w/2,face.y+4,w,w*1.5f),Tiers[tier]);
+            if (tier>0) DrawAugmentStars(face,tier,cardAge,hover);
             int copies=Me.Count(option);
             if (copies>0) Text(new Rect(face.xMax-64,face.y+10,58,30),$"×{copies}",20,accent,true);
             Text(new Rect(face.x,face.y+227,face.width,48),Names[card],29,accent,true);
@@ -117,7 +123,8 @@ public sealed partial class ExpansionBoard
             Fill(r,Color.Lerp(Navy,accent,active ? .26f : .09f));
             Fill(new Rect(r.x,r.y,3,r.height),accent);
             float size=r.height;
-            Icon(cardIcons[i],new Vector2(r.x+size/2+1,r.center.y),size);
+            var iconCenter=new Vector2(r.x+size/2+1,r.center.y);
+            Icon(cardIcons[i],iconCenter,size);
             string stack=copies>1 && columns==1 ? $" ×{copies}" : "";
             if (columns<6)
                 Text(new Rect(r.x+size+3,r.y,r.width-size-3,r.height),Names[i]+stack,columns==1?21:15,accent);
@@ -127,6 +134,7 @@ public sealed partial class ExpansionBoard
                 Fill(badge,Navy);
                 Text(badge,$"×{copies}",13,Gold,true);
             }
+            if (i==acquiredCard && i>=6) DrawAcquiredGlow(r,iconCenter,i/6,Time.unscaledTime-acquiredAt);
         }
         string title=Me.Protected ? "방어막 충전됨" : Me.Charged ? "반격 준비됨" : "보유 증강";
         Text(new Rect(1000,467,260,40),hover>=0 ? Names[hover] : title,23,Gold);

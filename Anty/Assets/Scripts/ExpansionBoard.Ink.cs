@@ -63,6 +63,9 @@ public sealed partial class ExpansionBoard
     {
         room?.Dispose();
         Destroy(paper);
+        Destroy(augmentHalo);
+        Destroy(augmentRays);
+        Destroy(augmentSpark);
         Destroy(inkMaterial);
         Destroy(arc);
         Destroy(territory);

@@ -243,16 +243,20 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Pick(int slot)
     {
-        if (Online) { room.Submit(Order.Choose,slot); return; }
-        Card card=Me.Option(slot);
-        if (!game.Choose(1,slot)) return;
-        Chosen(card);
+        if (Online) room.Submit(Order.Choose,slot);
+        else game.Choose(1,slot);
     }
 
-    void Chosen(Card card)
+    void Chosen(int seat,Card card,bool automatic)
     {
+        if (seat!=localSeat || watching) return;
         sound.Countdown(0,0);
-        Feedback(Names[(int)card],Cue.Augment);
+        acquiredCard=(int)card;
+        acquiredAt=Time.unscaledTime;
+        int tier=acquiredCard/6;
+        string prefix=automatic ? "증강 자동 선택  ·  " : "";
+        if (tier>0) prefix+=Tiers[tier]+"  ·  ";
+        Feedback(prefix+Names[acquiredCard],Cue.Augment);
     }
 
     void Roll()
@@ -272,7 +276,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             hoverBase=0;
             resumeAtTip=Drawing || penDown;
         }
-        dealtAt=Time.time;
+        dealtAt=Time.unscaledTime;
         int tier=0;
         for (int i=0;i<3;i++) tier=Mathf.Max(tier,(int)Me.Option(i)/6);
         if (rerolled) sound.Play(Cue.Reroll,tier==0 ? 1 : .45f);
@@ -355,7 +359,6 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         UpdateOffers();
         if (tutorial==null) Guide();
         if (deadline==0 && Me.Deadline!=0) Deal(false);
-        if (deadline>0 && Me.Deadline==0) Feedback("증강 자동 선택",Cue.Augment);
         if (repelled && !siteChanged) Feedback("침공 저지 · 방어 개미 교환",Cue.RaidStopped);
         else if (Me.Losses>losses) Feedback("개미를 잃었어요!",Cue.AntLost);
         else if (Me.Kills>kills) Feedback("흔적 끊기 성공!",Cue.Cut);

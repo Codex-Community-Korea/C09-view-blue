@@ -214,9 +214,6 @@ public sealed partial class ExpansionBoard
                 if (ok) Feedback($"{TeamColors[game.SiteOwner(cmd.Value)]} {SiteName(cmd.Value)} 침공!",Cue.RaidLaunch);
                 else Feedback(MyIdle==0?"대기 개미가 없어요":"침공할 수 없어요",MyIdle==0?Cue.NoAnt:Cue.InvalidPath);
                 break;
-            case Order.Choose:
-                if (ok) Chosen(Me.Option(cmd.Value));
-                break;
             case Order.Reroll:
                 if (ok) Deal(true);
                 else if (Me.Deadline>0) Feedback("설탕이 부족해요",Cue.NoGold);
