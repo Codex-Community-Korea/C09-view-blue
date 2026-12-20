@@ -28,6 +28,9 @@ namespace Anty
 
         void Launch(Trip trip)
         {
+            trip.Serial=++sequence;
+            trip.MaxLength=Limit(trip.Player);
+            Launched?.Invoke(trip);
             foreach (var other in trips)
                 if (other.Player != trip.Player) Schedule(trip, other);
             trips.Add(trip);
@@ -44,7 +47,7 @@ namespace Anty
                 if (time > Math.Min(a.Times[^1],b.Times[^1]) + Epsilon) return;
                 if (Math.Abs(ta-tb) <= Epsilon)
                     events.Add(new Contact(time, Kind.Collision, a,b));
-                else
+                else if (!(ta>tb ? a : b).IsRaid)
                     events.Add(new Contact(time, Kind.Trail, ta > tb ? a : b, ta > tb ? b : a));
             }
 
@@ -80,14 +83,16 @@ namespace Anty
                 foreach (var e in events) first = Math.Min(first,e.Time);
                 if (first > now + Epsilon) break;
                 arrivals.Clear();
+                raids.Clear();
                 victims.Clear();
                 foreach (var e in events)
                     if (e.Type==Kind.Arrival && e.Time<=first+Epsilon && trips.Contains(e.Actor))
-                        arrivals.Add(e.Actor);
+                        (e.Actor.IsRaid ? raids : arrivals).Add(e.Actor);
                 Resolve(first,Kind.Collision);
                 Resolve(first,Kind.Trail);
                 foreach (var victim in victims) Kill(victim);
                 CaptureBatch(arrivals);
+                ResolveRaids(first);
                 CheckSurvival();
                 Settle(first);
                 for (int i = events.Count-1; i >= 0; i--)

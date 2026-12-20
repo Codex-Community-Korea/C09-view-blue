@@ -1,46 +1,82 @@
-using UnityEngine;
+﻿using UnityEngine;
 
-// Original four-bar loop and short pen / plucked-string cues.
 public sealed class AntyAudio : MonoBehaviour
 {
-    public enum Cue { Pen, Send, Capture, Hit, Loss, Buy, Offer, Pick, Win, Out }
+    public enum Cue { Pen, Send, Capture, Hit, Loss, Buy, Offer, Pick, Win, Out, Invalid, Warning }
+    public enum Theme { Title, March, Rush, Final }
+    static readonly string[] Tracks = { "InkTrilogy", "InkMarch", "InkRush", "LastStand" };
     const int Hz = 22050;
-    AudioSource music, effects;
-    AudioClip fallback;
-    readonly AudioClip[] clips = new AudioClip[10];
-    readonly float[] last = new float[10];
-    public float Music { get => music.volume; set => music.volume = value; }
+    AudioSource current, previous, effects;
+    readonly AudioClip[] clips = new AudioClip[12];
+    readonly float[] last = new float[12];
+    readonly bool[] generated = new bool[12];
+    float fade, outgoing;
+    int selected = -1;
+    public float Music { get; set; } = .22f;
     public float Effects { get => effects.volume; set => effects.volume = value; }
 
     void Awake()
     {
-        music = gameObject.AddComponent<AudioSource>();
+        current = gameObject.AddComponent<AudioSource>();
+        previous = gameObject.AddComponent<AudioSource>();
         effects = gameObject.AddComponent<AudioSource>();
-        Music = .2f;
+        current.loop = previous.loop = true;
+        current.volume = previous.volume = 0;
         Effects = .48f;
-        music.clip=Resources.Load<AudioClip>("Music/InkTrilogy");
-        if (!music.clip)
-        {
-            int[] melody = { 62,69,74,76,78,76,74,69,59,66,71,74,78,74,71,66,
-                             55,62,67,71,74,71,67,62,57,64,69,73,76,73,69,64 };
-            var loop = new float[Hz*12];
-            for (int i=0;i<melody.Length;i++)
-            {
-                int at = i*loop.Length/32;
-                Note(loop,at,melody[i],.7f,i%4==0?.35f:.18f);
-                if (i%8==0) Note(loop,at,melody[i]-12,2,.38f);
-            }
-            fallback=Clip("Paper waltz",loop);
-            music.clip=fallback;
-        }
-        music.loop = true;
-        int[] keys = {88,69,74,42,50,81,78,83,86,55};
+        var cut = Load("Cut");
+        clips[(int)Cue.Hit] = clips[(int)Cue.Loss] = cut;
+        clips[(int)Cue.Capture] = Load("Claim");
+        clips[(int)Cue.Buy] = Load("Upgrade");
+        clips[(int)Cue.Offer] = Load("Augment");
+
+        int[] keys = {88,69,74,42,50,81,78,83,86,55,46,92};
         for (int i=0;i<keys.Length;i++)
         {
+            last[i] = -1;
+            if (clips[i]) continue;
             var samples = new float[Hz/2];
             Note(samples,0,keys[i],i==0?.05f:.32f,.55f);
-            if (i>0) Note(samples,Hz/9,keys[i]+(i==3 || i==4 || i==9 ? -5 : 7),.35f,.4f);
-            clips[i] = Clip(((Cue)i).ToString(),samples);
+            if (i>0) Note(samples,Hz/9,keys[i]+(i==3 || i==4 || i>=9 ? -5 : 7),.35f,.4f);
+            var clip=AudioClip.Create(((Cue)i).ToString(),samples.Length,1,Hz,false);
+            clip.SetData(samples,0);
+            clips[i]=clip;
+            generated[i]=true;
+        }
+        SetTheme(Theme.Title);
+    }
+
+    static AudioClip Load(string name)
+    {
+        var clip=Resources.Load<AudioClip>("Music/"+name);
+        if (!clip) Debug.LogWarning("Missing audio: "+name);
+        return clip;
+    }
+
+    public void SetTheme(Theme theme)
+    {
+        int next=(int)theme;
+        if (selected==next) return;
+        selected=next;
+        var clip=Load(Tracks[next]);
+        if (!clip) return;
+        (previous,current)=(current,previous);
+        outgoing=Music>0 ? previous.volume/Music : 0;
+        fade=0;
+        current.Stop();
+        current.volume=0;
+        current.clip=clip;
+        current.Play();
+    }
+
+    void Update()
+    {
+        fade=Mathf.Min(1,fade+Time.unscaledDeltaTime/1.25f);
+        current.volume=Music*fade;
+        previous.volume=Music*outgoing*(1-fade);
+        if (fade>=1 && previous.clip)
+        {
+            previous.Stop();
+            previous.clip=null;
         }
     }
 
@@ -55,16 +91,8 @@ public sealed class AntyAudio : MonoBehaviour
         }
     }
 
-    static AudioClip Clip(string name,float[] samples)
-    {
-        var clip=AudioClip.Create(name,samples.Length,1,Hz,false);
-        clip.SetData(samples,0);
-        return clip;
-    }
-
     public void Play(Cue cue)
     {
-        if (!music.isPlaying) music.Play();
         int i=(int)cue;
         if (Time.unscaledTime-last[i]<.12f) return;
         last[i]=Time.unscaledTime;
@@ -73,7 +101,6 @@ public sealed class AntyAudio : MonoBehaviour
 
     void OnDestroy()
     {
-        if (fallback) Destroy(fallback);
-        foreach (var clip in clips) Destroy(clip);
+        for (int i=0;i<clips.Length;i++) if (generated[i]) Destroy(clips[i]);
     }
 }

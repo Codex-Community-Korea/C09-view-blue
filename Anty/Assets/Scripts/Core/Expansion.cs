@@ -5,7 +5,7 @@ namespace Anty
 {
     public sealed partial class Expansion
     {
-        public const int Width = 240, Height = 144;
+        public const int Width = 360, Height = 216;
         public readonly struct Cell
         {
             public readonly int X, Y;
@@ -19,13 +19,21 @@ namespace Anty
         {
             public readonly IReadOnlyList<Cell> Path;
             public int Player { get; }
+            public int Target { get; }
+            public bool IsRaid => Target!=0;
+            public double Departure => Times[0];
+            public double Arrival => Times[^1];
+            public double TimesForDisplay(int index) => Times[index];
+            public double MaxLength { get; internal set; }
+            public int Serial { get; internal set; }
             public double Progress { get; internal set; }
             public double Length { get; }
             public double Velocity { get; }
             public IReadOnlyList<Cell> Preview { get; internal set; }
             internal readonly double[] Times;
-            internal Trip(int player, List<Cell> path, double start, double speed, double length)
+            internal Trip(int player, List<Cell> path, double start, double speed, double length, int target=0)
             {
+                Target = target;
                 Player = player;
                 Path = path;
                 Length = length;
@@ -58,8 +66,9 @@ namespace Anty
 
         public int Owner(Cell c) => (uint)c.X < Width && (uint)c.Y < Height ? owners[c.Index] : -1;
 
-        public Expansion(int seed, double speed = 25, double limit = 76)
+        public Expansion(int seed, double speed = 25, double limit = 76, Difficulty difficulty = Difficulty.Hard)
         {
+            Level = difficulty;
             this.speed = speed;
             lottery = new Random(seed ^ 0x1a72);
             strategy = new Random(seed ^ 0x3241);
@@ -75,6 +84,7 @@ namespace Anty
         public void Begin(Cell c, int player = 1)
         {
             Cancel();
+            if (player>=1 && player<=6) CancelRaid(player);
             if (Finished || player < 1 || player > 6 || Available(player) == 0 || Owner(c) != player) return;
             drawingPlayer = player;
             draft.Add(c);
@@ -220,6 +230,7 @@ namespace Anty
                 {
                     centerX[id]/=areas[id];
                     centerY[id]/=areas[id];
+                    if (hasBases && Owner(starts[id])!=id) defeated[id]=Defeat.Occupied;
                     KeepLargest(id);
                 }
             Array.Clear(areas,0,7);
@@ -236,7 +247,7 @@ namespace Anty
                 }
             }
             RemoveDetached();
-            foreach (var active in trips) active.Preview=CloseLoop(active.Path,active.Player);
+            foreach (var active in trips) if (!active.IsRaid) active.Preview=CloseLoop(active.Path,active.Player);
             Revision++;
         }
     }

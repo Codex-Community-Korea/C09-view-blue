@@ -7,21 +7,23 @@ namespace Anty
     {
         // Two authored candidates per sector, followed by allowed obstacle centres.
         static readonly Cell[][] Templates = {
-            new Cell[]{new(34,31),new(42,40),new(115,35),new(127,27),new(199,35),new(207,42),
-                new(36,106),new(46,114),new(121,108),new(111,114),new(199,108),new(211,101)},
-            new Cell[]{new(27,70),new(22,78),new(79,24),new(88,31),new(159,25),new(167,30),
-                new(211,72),new(218,65),new(163,117),new(155,112),new(79,118),new(87,112)},
-            new Cell[]{new(23,24),new(30,32),new(105,54),new(95,47),new(176,24),new(189,34),
-                new(52,103),new(45,110),new(138,118),new(129,109),new(203,93),new(213,103)}
+            new Cell[]{new(51,47),new(63,72),new(173,52),new(191,41),new(299,52),new(310,71),
+                new(54,159),new(68,145),new(182,162),new(167,171),new(299,162),new(315,146)},
+            new Cell[]{new(41,105),new(33,117),new(105,66),new(132,47),new(239,38),new(255,65),
+                new(317,108),new(327,98),new(245,176),new(233,168),new(119,177),new(131,168)},
+            new Cell[]{new(35,36),new(45,48),new(158,81),new(143,71),new(264,36),new(284,51),
+                new(78,155),new(68,165),new(207,177),new(194,164),new(305,140),new(320,155)}
         };
         static readonly Cell[][] Zones = {
-            new Cell[]{new(78,49),new(160,91),new(122,72),new(55,74)},
-            new Cell[]{new(73,72),new(171,69),new(120,44),new(121,96)},
-            new Cell[]{new(50,61),new(151,61),new(89,94),new(177,104)}
+            new Cell[]{new(117,74),new(240,137),new(183,108),new(91,111)},
+            new Cell[]{new(110,108),new(257,104),new(180,66),new(182,144)},
+            new Cell[]{new(75,92),new(227,92),new(134,141),new(266,156)}
         };
         public int Template { get; private set; }
         readonly Cell[] starts = new Cell[7];
         public Cell StartCell(int id) => starts[id];
+        readonly List<(Cell center,int radius)> obstacles=new(4);
+        public IReadOnlyList<(Cell center,int radius)> Obstacles => obstacles;
 
         void Generate(Random random)
         {
@@ -38,18 +40,20 @@ namespace Anty
                     int j=random.Next(1,i+1);
                     (starts[i],starts[j])=(starts[j],starts[i]);
                 }
-                int[] cuts={random.Next(4,19),random.Next(4,19),random.Next(4,19),random.Next(4,19)};
+                int[] cuts={random.Next(6,28),random.Next(6,28),random.Next(6,28),random.Next(6,28)};
                 for (int y=0;y<Height;y++)
                 for (int x=0;x<Width;x++)
                     if (Math.Min(x,Width-1-x)+Math.Min(y,Height-1-y)<cuts[(x<Width/2?0:1)+(y<Height/2?0:2)])
                         owners[x+y*Width]=-1;
                 int count=fallback ? 2 : random.Next(2,5);
+                obstacles.Clear();
                 for (int k=0;k<count;k++)
                 {
                     var zone=Zones[Template-1][k];
                     int cx=zone.X+(fallback ? 0 : random.Next(-5,6));
                     int cy=zone.Y+(fallback ? 0 : random.Next(-5,6));
-                    int radius=count==2 ? 11 : 10;
+                    int radius=count==2 ? 17 : 15;
+                    obstacles.Add((new Cell(cx,cy),radius));
                     for (int y=-radius;y<=radius;y++)
                     for (int x=-radius;x<=radius;x++)
                         if (x*x+y*y<=radius*radius+(fallback ? 0 : random.Next(-8,9)))
@@ -70,7 +74,7 @@ namespace Anty
         {
             for (int id=1;id<=6;id++)
             {
-                for (int j=1;j<id;j++) if (Cell.Distance(starts[id],starts[j])<48) return false;
+                for (int j=1;j<id;j++) if (Cell.Distance(starts[id],starts[j])<72) return false;
                 for (int y=-13;y<13;y++)
                 for (int x=-13;x<13;x++)
                     if (Owner(new Cell(starts[id].X+x,starts[id].Y+y))<0) return false;

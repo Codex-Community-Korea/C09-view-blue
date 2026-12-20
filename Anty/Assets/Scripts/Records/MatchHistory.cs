@@ -13,6 +13,7 @@ public sealed class MatchHistory
     {
         public string id, date;
         public int map, seed, rank, seconds, peak, kills, losses;
+        public Expansion.Difficulty difficulty;
         public string outcome;
     }
 
@@ -64,7 +65,7 @@ public sealed class MatchHistory
         var c=game.Stats(1);
         bool win=game.Winner==1, draw=game.Alive==0 && game.Rank(1)==1;
         var result=new Entry {
-            id=id, date=DateTime.Now.ToString("yyyy-MM-dd HH:mm"), seed=seed, map=game.Template,
+            id=id, date=DateTime.Now.ToString("yyyy-MM-dd HH:mm"), seed=seed, map=game.Template, difficulty=game.Level,
             rank=game.Rank(1), seconds=game.Ticks/30, peak=c.Peak, kills=c.Kills, losses=c.Losses,
             outcome=win?"승리":draw?"무승부":"패배"
         };

@@ -1,0 +1,1173 @@
+fileFormatVersion: 2
+guid: 3348f1b8511e9bc45a3ca8db005851fa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4589794299821207317
+    second: Termite_0
+  - first:
+      213: 4486631661261791110
+    second: Termite_1
+  - first:
+      213: -485255226199195796
+    second: Termite_2
+  - first:
+      213: -5157455046597612051
+    second: Termite_3
+  - first:
+      213: -5218989102355365517
+    second: Termite_4
+  - first:
+      213: 4764053796710204775
+    second: Termite_5
+  - first:
+      213: 7077497754795347812
+    second: Termite_6
+  - first:
+      213: -2685319113708599916
+    second: Termite_7
+  - first:
+      213: -9142081986837431420
+    second: Termite_8
+  - first:
+      213: -7223952590037173416
+    second: Termite_9
+  - first:
+      213: 4729819706124165742
+    second: Termite_10
+  - first:
+      213: -6872955212215217481
+    second: Termite_11
+  - first:
+      213: 7527652348631961163
+    second: Termite_12
+  - first:
+      213: -592374947530864236
+    second: Termite_13
+  - first:
+      213: -7332820116090885911
+    second: Termite_14
+  - first:
+      213: -5239440828929796160
+    second: Termite_15
+  - first:
+      213: 9211082513479339680
+    second: Termite_16
+  - first:
+      213: 5112378528341847098
+    second: Termite_17
+  - first:
+      213: 6303883261452889955
+    second: Termite_18
+  - first:
+      213: -6407308410325398831
+    second: Termite_19
+  - first:
+      213: -4052861961250755842
+    second: Termite_20
+  - first:
+      213: -5513240162326410887
+    second: Termite_21
+  - first:
+      213: 9097156375210859671
+    second: Termite_22
+  - first:
+      213: -9062272170321376920
+    second: Termite_23
+  - first:
+      213: -2399428479921334205
+    second: Termite_24
+  - first:
+      213: 7347208452127948493
+    second: Termite_25
+  - first:
+      213: -7323921680574888699
+    second: Termite_26
+  - first:
+      213: -579328563214767827
+    second: Termite_27
+  - first:
+      213: -5470846843933907954
+    second: Termite_28
+  - first:
+      213: -7540684980987159530
+    second: Termite_29
+  - first:
+      213: 4743296602469246930
+    second: Termite_30
+  - first:
+      213: 4873247650432729008
+    second: Termite_31
+  - first:
+      213: 5696882767186848172
+    second: Termite_32
+  - first:
+      213: -2263609892219350786
+    second: Termite_33
+  - first:
+      213: 2399300674925480172
+    second: Termite_34
+  - first:
+      213: 8779139607954152765
+    second: Termite_35
+  - first:
+      213: 4837436467299596418
+    second: Termite_36
+  - first:
+      213: 7848831007852930037
+    second: Termite_37
+  - first:
+      213: -5871366272807699416
+    second: Termite_38
+  - first:
+      213: 6437215457077984904
+    second: Termite_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Termite_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 15
+        width: 1205
+        height: 1215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be05b0fe666cd40c0800000000000000
+      internalID: -4589794299821207317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_1
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 781
+        width: 17
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f978789b7b34e30800000000000000
+      internalID: 4486631661261791110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_2
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 795
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6fbef851f60449f0800000000000000
+      internalID: -485255226199195796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_3
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 789
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dede082e5f90d68b0800000000000000
+      internalID: -5157455046597612051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_4
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 789
+        width: 15
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3714973101d6297b0800000000000000
+      internalID: -5218989102355365517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_5
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 777
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76543c3efa15d1240800000000000000
+      internalID: 4764053796710204775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_6
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 773
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f8335b5b2583260800000000000000
+      internalID: 7077497754795347812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_7
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 769
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49505d65e74dbbad0800000000000000
+      internalID: -2685319113708599916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_8
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 730
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bbe0baedcc02180800000000000000
+      internalID: -9142081986837431420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_9
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 714
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b329cb46d5fbb90800000000000000
+      internalID: -7223952590037173416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_10
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 716
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e626c2b86f1b3a140800000000000000
+      internalID: 4729819706124165742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_11
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 704
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b21eb226ab5e90a0800000000000000
+      internalID: -6872955212215217481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 698
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ec7d88de7977860800000000000000
+      internalID: 7527652348631961163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_13
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 690
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499059eaf1677c7f0800000000000000
+      internalID: -592374947530864236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_14
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 698
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8609294f69c3a90800000000000000
+      internalID: -7332820116090885911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_15
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 696
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c716f96354c947b0800000000000000
+      internalID: -5239440828929796160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_16
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 680
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae8fbc5eb654df70800000000000000
+      internalID: 9211082513479339680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_17
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 678
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c662b5f21d2f640800000000000000
+      internalID: 5112378528341847098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_18
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 680
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f2e684d64eb7750800000000000000
+      internalID: 6303883261452889955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_19
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 548
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da8e2cb2faa417a0800000000000000
+      internalID: -6407308410325398831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_20
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 435
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efaa4fbe48751c7c0800000000000000
+      internalID: -4052861961250755842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_21
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 455
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9790e1368490d73b0800000000000000
+      internalID: -5513240162326410887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_22
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 441
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c9f9246879f3e70800000000000000
+      internalID: 9097156375210859671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_23
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 433
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869061e99775c3280800000000000000
+      internalID: -9062272170321376920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_24
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 415
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348555e928483bed0800000000000000
+      internalID: -2399428479921334205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_25
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 364
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce75d7f82786f560800000000000000
+      internalID: 7347208452127948493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_26
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 389
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5054d8a09043c5a90800000000000000
+      internalID: -7323921680574888699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_27
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 369
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29a85dbdbfc5f7f0800000000000000
+      internalID: -579328563214767827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_28
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 386
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04a0cef7c5a314b0800000000000000
+      internalID: -5470846843933907954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_29
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 345
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c132946fa1a5790800000000000000
+      internalID: -7540684980987159530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_30
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 345
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d72f7ef02393d140800000000000000
+      internalID: 4743296602469246930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_31
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 347
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfbc822be041a340800000000000000
+      internalID: 4873247650432729008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_32
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 304
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9673181b46f0f40800000000000000
+      internalID: 5696882767186848172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_33
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 300
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef09430dbca0690e0800000000000000
+      internalID: -2263609892219350786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_34
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 294
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8c94670470c4120800000000000000
+      internalID: 2399300674925480172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_35
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 248
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d5ba5a5f4c5d970800000000000000
+      internalID: 8779139607954152765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_36
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 190
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288b9e056d6022340800000000000000
+      internalID: 4837436467299596418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_37
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 136
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3252d7736acec60800000000000000
+      internalID: 7848831007852930037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_38
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 114
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c76139b77b48ea0800000000000000
+      internalID: -5871366272807699416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Termite_39
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 88
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e79c53a55955950800000000000000
+      internalID: 6437215457077984904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Termite_0: -4589794299821207317
+      Termite_1: 4486631661261791110
+      Termite_10: 4729819706124165742
+      Termite_11: -6872955212215217481
+      Termite_12: 7527652348631961163
+      Termite_13: -592374947530864236
+      Termite_14: -7332820116090885911
+      Termite_15: -5239440828929796160
+      Termite_16: 9211082513479339680
+      Termite_17: 5112378528341847098
+      Termite_18: 6303883261452889955
+      Termite_19: -6407308410325398831
+      Termite_2: -485255226199195796
+      Termite_20: -4052861961250755842
+      Termite_21: -5513240162326410887
+      Termite_22: 9097156375210859671
+      Termite_23: -9062272170321376920
+      Termite_24: -2399428479921334205
+      Termite_25: 7347208452127948493
+      Termite_26: -7323921680574888699
+      Termite_27: -579328563214767827
+      Termite_28: -5470846843933907954
+      Termite_29: -7540684980987159530
+      Termite_3: -5157455046597612051
+      Termite_30: 4743296602469246930
+      Termite_31: 4873247650432729008
+      Termite_32: 5696882767186848172
+      Termite_33: -2263609892219350786
+      Termite_34: 2399300674925480172
+      Termite_35: 8779139607954152765
+      Termite_36: 4837436467299596418
+      Termite_37: 7848831007852930037
+      Termite_38: -5871366272807699416
+      Termite_39: 6437215457077984904
+      Termite_4: -5218989102355365517
+      Termite_5: 4764053796710204775
+      Termite_6: 7077497754795347812
+      Termite_7: -2685319113708599916
+      Termite_8: -9142081986837431420
+      Termite_9: -7223952590037173416
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

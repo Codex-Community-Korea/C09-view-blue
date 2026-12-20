@@ -11,7 +11,7 @@ public class SupplementTests
         {
             var history=MatchHistory.Load(key);
             string interrupted=history.Begin();
-            var match=new Expansion(17);
+            var match=new Expansion(17,difficulty:Difficulty.Normal);
             history.Record(interrupted,17,match);
             Assert.AreEqual(0,history.completed);
             string id=history.Begin();
@@ -23,6 +23,7 @@ public class SupplementTests
             Assert.AreEqual(1,history.completed);
             Assert.AreEqual(1,history.recent.Count);
             Assert.AreEqual(match.Rank(1),history.recent[0].rank);
+            Assert.AreEqual(Difficulty.Normal,history.recent[0].difficulty);
             Assert.AreEqual(60,new Expansion(17).Stats(1).Ink);
         }
         finally { UnityEngine.PlayerPrefs.DeleteKey(key); UnityEngine.PlayerPrefs.Save(); }
@@ -35,19 +36,52 @@ public class SupplementTests
         {
             var g=new Expansion(seed);
             seen[g.Template]=true;
+            Assert.GreaterOrEqual(g.Playable,2*240*144);
             Assert.Less(g.Playable,Width*Height-500);
+            Assert.That(g.Obstacles.Count,Is.InRange(2,4));
+            foreach (var obstacle in g.Obstacles)
+            {
+                var center=obstacle.center;
+                Assert.AreEqual(-1,g.Owner(center));
+                Assert.AreEqual(-1,g.Owner(new Cell(center.X+obstacle.radius-1,center.Y)));
+                Assert.GreaterOrEqual(g.Owner(new Cell(center.X+obstacle.radius+1,center.Y)),0);
+            }
             for (int id=1;id<=6;id++)
             {
                 Cell p=g.StartCell(id);
                 Assert.AreEqual(1,g.Available(id));
                 Assert.AreEqual(280,g.Price(id,Upgrade.Ant));
-                for (int j=1;j<id;j++) Assert.GreaterOrEqual(Cell.Distance(p,g.StartCell(j)),48);
+                for (int j=1;j<id;j++) Assert.GreaterOrEqual(Cell.Distance(p,g.StartCell(j)),72);
                 for (int x=-13;x<13;x++)
                 for (int y=-13;y<13;y++)
                     if (g.Owner(new Cell(p.X+x,p.Y+y))<0) Assert.Fail("Blocked spawn");
             }
         }
         Assert.True(seen[1] && seen[2] && seen[3]);
+    }
+
+    [Test] public void T12_DifficultyChangesOpeningPaceWithoutChangingStartingResources()
+    {
+        int previous=0;
+        var baseline=new Expansion(1);
+        foreach (var level in new[]{Difficulty.Easy,Difficulty.Normal,Difficulty.Hard})
+        {
+            var g=new Expansion(1,difficulty:level);
+            Assert.AreEqual(level,g.Level);
+            for (int id=1;id<=6;id++)
+            {
+                Assert.AreEqual(baseline.StartCell(id),g.StartCell(id));
+                Assert.AreEqual(baseline.Profile(id),g.Profile(id));
+                Assert.AreEqual(baseline.Stats(id).Ink,g.Stats(id).Ink);
+                Assert.AreEqual(baseline.Limit(id),g.Limit(id));
+                Assert.AreEqual(baseline.Speed(id),g.Speed(id));
+            }
+            int launches=0;
+            g.Launched+=t=>launches++;
+            for (int tick=0;tick<900;tick++) { g.Think(1); g.Tick(); }
+            Assert.Greater(launches,previous);
+            previous=launches;
+        }
     }
 
     static void Block(int[] map,int x,int y,int id)

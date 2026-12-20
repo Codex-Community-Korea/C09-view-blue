@@ -68,9 +68,16 @@ namespace Anty
 
         double LaunchSpeed(int id,double distance)
         {
+            double value=ProjectedSpeed(id,distance);
+            colonies[id].Charged=false;
+            return value;
+        }
+
+        public double ProjectedSpeed(int id,double distance)
+        {
             var c = colonies[id];
             double multiplier = c.Charged ? 1.5 : 1;
-            c.Charged = false;
+
             if (distance <= Limit(id)*.45 && Stacks(id,Card.Sprint)>0) multiplier += .25;
             if (distance >= Limit(id)*.75 && Stacks(id,Card.Marathon)>0) multiplier += .35;
             return Speed(id)*multiplier;
