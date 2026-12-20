@@ -6,6 +6,7 @@ public sealed class AntyAudio : MonoBehaviour
     public enum Cue { Pen, Send, Capture, Hit, Loss, Buy, Offer, Pick, Win, Out }
     const int Hz = 22050;
     AudioSource music, effects;
+    AudioClip fallback;
     readonly AudioClip[] clips = new AudioClip[10];
     readonly float[] last = new float[10];
     public float Music { get => music.volume; set => music.volume = value; }
@@ -17,16 +18,21 @@ public sealed class AntyAudio : MonoBehaviour
         effects = gameObject.AddComponent<AudioSource>();
         Music = .2f;
         Effects = .48f;
-        int[] melody = { 62,69,74,76,78,76,74,69,59,66,71,74,78,74,71,66,
-                         55,62,67,71,74,71,67,62,57,64,69,73,76,73,69,64 };
-        var loop = new float[Hz*12];
-        for (int i=0;i<melody.Length;i++)
+        music.clip=Resources.Load<AudioClip>("Music/InkTrilogy");
+        if (!music.clip)
         {
-            int at = i*loop.Length/32;
-            Note(loop,at,melody[i],.7f,i%4==0?.35f:.18f);
-            if (i%8==0) Note(loop,at,melody[i]-12,2,.38f);
+            int[] melody = { 62,69,74,76,78,76,74,69,59,66,71,74,78,74,71,66,
+                             55,62,67,71,74,71,67,62,57,64,69,73,76,73,69,64 };
+            var loop = new float[Hz*12];
+            for (int i=0;i<melody.Length;i++)
+            {
+                int at = i*loop.Length/32;
+                Note(loop,at,melody[i],.7f,i%4==0?.35f:.18f);
+                if (i%8==0) Note(loop,at,melody[i]-12,2,.38f);
+            }
+            fallback=Clip("Paper waltz",loop);
+            music.clip=fallback;
         }
-        music.clip = Clip("Paper waltz",loop);
         music.loop = true;
         int[] keys = {88,69,74,42,50,81,78,83,86,55};
         for (int i=0;i<keys.Length;i++)
@@ -67,7 +73,7 @@ public sealed class AntyAudio : MonoBehaviour
 
     void OnDestroy()
     {
-        if (music) Destroy(music.clip);
+        if (fallback) Destroy(fallback);
         foreach (var clip in clips) Destroy(clip);
     }
 }

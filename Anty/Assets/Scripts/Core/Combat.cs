@@ -115,7 +115,6 @@ namespace Anty
                     if (defender.Protected)
                     {
                         defender.Protected = false;
-
                     }
                     else
                     {
@@ -125,9 +124,8 @@ namespace Anty
                     continue;
                 }
                 victims.Add(e.Target);
-                if (kind == Kind.Collision) victims.Add(e.Actor);
+                victims.Add(e.Actor);
             }
-
         }
 
         void Kill(Trip trip)

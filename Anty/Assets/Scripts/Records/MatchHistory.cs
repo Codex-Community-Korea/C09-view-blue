@@ -7,6 +7,7 @@ using UnityEngine;
 public sealed class MatchHistory
 {
     const string Key="Anty.history.v1";
+    [NonSerialized] string storageKey=Key;
     [Serializable]
     public sealed class Entry
     {
@@ -21,26 +22,27 @@ public sealed class MatchHistory
     public string current;
     [NonSerialized] public bool failed;
 
-    public static MatchHistory Load()
+    public static MatchHistory Load(string key=Key)
     {
         try
         {
-            string raw=PlayerPrefs.GetString(Key,"");
-            if (raw.Length==0) return new MatchHistory();
+            string raw=PlayerPrefs.GetString(key,"");
+            if (raw.Length==0) return new MatchHistory {storageKey=key};
             var h=JsonUtility.FromJson<MatchHistory>(raw);
+            if (h!=null) h.storageKey=key;
             if (h!=null && h.version==1 && h.recent!=null && h.cards?.Length==18 &&
                 h.upgrades?.Length==3 && h.completed>=0 && h.started>=h.completed &&
                 h.recent.Count<=30 && !h.recent.Exists(e=>e==null)) return h;
         }
         catch (Exception ex) { Debug.LogWarning(ex.Message); }
-        return new MatchHistory();
+        return new MatchHistory {storageKey=key};
     }
 
     public void Save()
     {
         try
         {
-            PlayerPrefs.SetString(Key,JsonUtility.ToJson(this));
+            PlayerPrefs.SetString(storageKey,JsonUtility.ToJson(this));
             PlayerPrefs.Save();
             failed=false;
         }

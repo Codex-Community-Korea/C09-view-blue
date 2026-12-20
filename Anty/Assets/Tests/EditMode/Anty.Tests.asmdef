@@ -1,1 +1,1 @@
-{"name":"Anty.Tests","references":["Anty.Core"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}
+{"name":"Anty.Tests","references":["Anty.Core","Anty.Records"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}

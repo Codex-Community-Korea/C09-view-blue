@@ -43,9 +43,9 @@ public sealed class ExpansionBoard : MonoBehaviour
 
     void Pan(Mouse mouse)
     {
-        if (game.Draft.Count==0)
-            magnification=Mathf.Clamp(magnification*Mathf.Pow(1.14f,Mathf.Sign(mouse.scroll.y.ReadValue())*
-                (mouse.scroll.y.ReadValue()==0 ? 0 : 1)),1,2.86f);
+        float wheel=mouse.scroll.y.ReadValue();
+        if (game.Draft.Count==0 && wheel!=0)
+            magnification=Mathf.Clamp(magnification*Mathf.Pow(1.14f,Mathf.Sign(wheel)),1,2.86f);
         Vector2 delta=pointer-Board.center;
         Vector2 edge=Board.size*.5f-Vector2.one*(24/Zoom);
         Vector2 motion=new(Mathf.Sign(delta.x)*Mathf.Max(0,Mathf.Abs(delta.x)-edge.x),
@@ -136,6 +136,7 @@ public sealed class ExpansionBoard : MonoBehaviour
         ClampFocus();
         Hint(0,"내 파란 땅을 눌러 밖으로 선을 그리고 다시 돌아오세요.");
         watching=false;
+        confirming=false;
         endTick=0;
         page=Page.Match;
         Paint();
@@ -231,6 +232,7 @@ public sealed class ExpansionBoard : MonoBehaviour
         Cell cell=new(Mathf.FloorToInt(focus.x+offset.x),Mathf.FloorToInt(focus.y-offset.y));
         if (mouse.leftButton.wasPressedThisFrame)
         {
+            confirming=false;
             game.Begin(cell);
             if (game.Draft.Count>0) sound.Play(Cue.Pen);
             else Feedback(game.Idle==0 ? "대기 개미가 없어요" : "파란 영토에서 시작하세요",Cue.Hit);
@@ -379,10 +381,10 @@ public sealed class ExpansionBoard : MonoBehaviour
 
     void Match()
     {
-        Text(new Rect(20,10,245,48),$"흰개미지옥    {Clock(game.Ticks)}",32,Paper);
-        Text(new Rect(275,10,400,48),$"생존 {game.Alive}/6    영토 {game.Area}  ({100f*game.Area/game.Playable:0.0}%)",26,Paper);
+        Text(new Rect(20,10,280,48),$"흰개미지옥   {Clock(game.Ticks)}",27,Paper);
+        Text(new Rect(305,10,375,48),$"생존 {game.Alive}/6   영토 {game.Area} ({100f*game.Area/game.Playable:0.0}%)",23,Paper);
         Text(new Rect(680,10,300,48),$"다음 증강  {30-game.Ticks/30%30}초",26,Gold);
-        Text(new Rect(1000,10,270,48),$"잉크 {(int)Me.Ink}   +{game.Rate(1):0.0}/초",28,Gold);
+        Text(new Rect(1000,10,270,48),$"잉크 {(int)Me.Ink}  +{game.Rate(1):0.0}/초",22,Gold);
         GUI.BeginGroup(Board);
         Vector2 size=Board.size/Scale;
         GUI.DrawTextureWithTexCoords(new Rect(Vector2.zero,Board.size),paper,
@@ -404,7 +406,17 @@ public sealed class ExpansionBoard : MonoBehaviour
             if (Button(new Rect(1000,225,255,60),"메뉴",Paper,Navy)) page=Page.Menu;
             return;
         }
-        Text(new Rect(1000,70,260,45),$"파랑  1    대기 {game.Idle}/{game.Ants(1)}",27,Paper);
+        Text(new Rect(1000,70,260,45),$"파랑  1    대기 {game.Idle}/{game.Ants(1)}",25,Paper);
+        if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",Navy,Paper,19))
+        {
+            if (confirming)
+            {
+                history.Save();
+                page=Page.Menu;
+                return;
+            }
+            confirming=true;
+        }
         if (Me.Deadline>0)
         {
             Text(new Rect(1000,120,265,42),$"증강 선택   {(Me.Deadline-game.Ticks+29)/30}초",27,Gold);
@@ -437,7 +449,7 @@ public sealed class ExpansionBoard : MonoBehaviour
                 if (Me.Count((Card)i)>0)
                 {
                     int col=row%2;
-                    Text(new Rect(1000+col*133,516+row/2*24,133,24),$"{Names[i]} ×{Me.Count((Card)i)}",17,Colors[i/6]);
+                Text(new Rect(1000+col*133,510+row/2*17,133,17),$"{Names[i]} ×{Me.Count((Card)i)}",15,Colors[i/6]);
                     row++;
                 }
         }
