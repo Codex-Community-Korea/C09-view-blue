@@ -7,6 +7,24 @@ namespace Anty
     {
         const double Epsilon = 1e-8;
         double now;
+        public enum Hit { Death, Cut, Shield }
+        public event Action<Hit,double,double> Impact;
+        double contactTime;
+
+        // The cutting ant is at the crossing. Its victim may already be far away.
+        void Report(Hit hit, Trip trip)
+        {
+            if (Impact==null) return;
+            var times=trip.Times;
+            int i=Array.BinarySearch(times,contactTime);
+            if (i<0) i=~i;
+            i=Math.Min(i,times.Length-1);
+            int prev=Math.Max(0,i-1);
+            Cell a=trip.Path[prev], b=trip.Path[i];
+            double t=times[i]==times[prev] ? 0 : Math.Clamp((contactTime-times[prev])/(times[i]-times[prev]),0,1);
+            Impact(hit,a.X+(b.X-a.X)*t,a.Y+(b.Y-a.Y)*t);
+        }
+
         enum Kind { Collision, Trail, Arrival }
         readonly struct Contact
         {
@@ -82,6 +100,7 @@ namespace Anty
                 double first = double.PositiveInfinity;
                 foreach (var e in events) first = Math.Min(first,e.Time);
                 if (first > now + Epsilon) break;
+                contactTime=first;
                 arrivals.Clear();
                 raids.Clear();
                 victims.Clear();
@@ -120,11 +139,13 @@ namespace Anty
                     if (defender.Protected)
                     {
                         defender.Protected = false;
+                        Report(Hit.Shield,e.Actor);
                     }
                     else
                     {
                         victims.Add(e.Target);
                         colonies[e.Actor.Player].kills++;
+                        Report(Hit.Cut,e.Actor);
                     }
                     continue;
                 }
@@ -138,6 +159,7 @@ namespace Anty
             if (!trips.Remove(trip)) return;
             ants[trip.Player]--;
             colonies[trip.Player].deaths++;
+            Report(Hit.Death,trip);
         }
     }
 }

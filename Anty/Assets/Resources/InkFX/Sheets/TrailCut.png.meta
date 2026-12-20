@@ -1,0 +1,1329 @@
+fileFormatVersion: 2
+guid: 3e07545cdf985a94d9c271b5ce31f2c0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7914894243388100895
+    second: TrailCut_0
+  - first:
+      213: 5803365314074365426
+    second: TrailCut_1
+  - first:
+      213: 6463084787175317868
+    second: TrailCut_2
+  - first:
+      213: 97494981770990152
+    second: TrailCut_3
+  - first:
+      213: -7179817135861948188
+    second: TrailCut_4
+  - first:
+      213: -4757031071064510928
+    second: TrailCut_5
+  - first:
+      213: -9135640252329798100
+    second: TrailCut_6
+  - first:
+      213: 8983786735146331146
+    second: TrailCut_7
+  - first:
+      213: -2735801581036588333
+    second: TrailCut_8
+  - first:
+      213: -8703060556596293152
+    second: TrailCut_9
+  - first:
+      213: -2077223707481088811
+    second: TrailCut_10
+  - first:
+      213: 7286603830956965713
+    second: TrailCut_11
+  - first:
+      213: 7853146317150371425
+    second: TrailCut_12
+  - first:
+      213: -1074886372414479625
+    second: TrailCut_13
+  - first:
+      213: 1575134766476796959
+    second: TrailCut_14
+  - first:
+      213: -7409908780994565720
+    second: TrailCut_15
+  - first:
+      213: -1922630621435687104
+    second: TrailCut_16
+  - first:
+      213: -4459752531269160342
+    second: TrailCut_17
+  - first:
+      213: 6335582664820361591
+    second: TrailCut_18
+  - first:
+      213: 779048563508600978
+    second: TrailCut_19
+  - first:
+      213: -6400798821164271942
+    second: TrailCut_20
+  - first:
+      213: -6594632301565211249
+    second: TrailCut_21
+  - first:
+      213: 6582486845284340416
+    second: TrailCut_22
+  - first:
+      213: -8018434259754955946
+    second: TrailCut_23
+  - first:
+      213: 5389471985858667717
+    second: TrailCut_24
+  - first:
+      213: -4390232981709674056
+    second: TrailCut_25
+  - first:
+      213: 1690678788525516266
+    second: TrailCut_26
+  - first:
+      213: 8697831531613828377
+    second: TrailCut_27
+  - first:
+      213: 6460915823277460767
+    second: TrailCut_28
+  - first:
+      213: 4534466269051105914
+    second: TrailCut_29
+  - first:
+      213: 3218336998868927675
+    second: TrailCut_30
+  - first:
+      213: 6700363635416986901
+    second: TrailCut_31
+  - first:
+      213: -5029407509804352191
+    second: TrailCut_32
+  - first:
+      213: -4390832493797496675
+    second: TrailCut_33
+  - first:
+      213: -531534232037105085
+    second: TrailCut_34
+  - first:
+      213: 4349545437490381129
+    second: TrailCut_35
+  - first:
+      213: 4742763685746378060
+    second: TrailCut_36
+  - first:
+      213: -7921977640160942465
+    second: TrailCut_37
+  - first:
+      213: -4270871584414468274
+    second: TrailCut_38
+  - first:
+      213: -199075749024287641
+    second: TrailCut_39
+  - first:
+      213: -2472391743287394675
+    second: TrailCut_40
+  - first:
+      213: -9103400631475497065
+    second: TrailCut_41
+  - first:
+      213: 6688938070314116876
+    second: TrailCut_42
+  - first:
+      213: 7435517379768660807
+    second: TrailCut_43
+  - first:
+      213: -71378171379647853
+    second: TrailCut_44
+  - first:
+      213: 7666257572543563871
+    second: TrailCut_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TrailCut_0
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 689
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee611cde95a82290800000000000000
+      internalID: -7914894243388100895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_1
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 595
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fdc93f6102b98050800000000000000
+      internalID: 5803365314074365426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_2
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 579
+        width: 92
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61e0dcfe5d71b950800000000000000
+      internalID: 6463084787175317868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_3
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 566
+        width: 125
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842d7db5b2f5a5100800000000000000
+      internalID: 97494981770990152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_4
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 553
+        width: 143
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0afa0fa5a2c5c90800000000000000
+      internalID: -7179817135861948188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_5
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 584
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e24b7d171abfdb0800000000000000
+      internalID: -4757031071064510928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_6
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 574
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c265f1cd79fa73180800000000000000
+      internalID: -9135640252329798100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_7
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 572
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c634eff62dcac70800000000000000
+      internalID: 8983786735146331146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_8
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 569
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2bc5af4fa780ad0800000000000000
+      internalID: -2735801581036588333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_9
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 554
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e15d59d884883780800000000000000
+      internalID: -8703060556596293152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_10
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 553
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dcd19c2b083c23e0800000000000000
+      internalID: -2077223707481088811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_11
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 306
+        width: 129
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15fb03304973f1560800000000000000
+      internalID: 7286603830956965713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_12
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 427
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e3aeab7fafbfc60800000000000000
+      internalID: 7853146317150371425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_13
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 310
+        width: 151
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2a35e0a8c3511f0800000000000000
+      internalID: -1074886372414479625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_14
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 316
+        width: 144
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14a73589b00cd510800000000000000
+      internalID: 1575134766476796959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_15
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 323
+        width: 139
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a965ca1937ba2990800000000000000
+      internalID: -7409908780994565720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_16
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 345
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f8907e2a17155e0800000000000000
+      internalID: -1922630621435687104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_17
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 342
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a627d8b93b6cb12c0800000000000000
+      internalID: -4459752531269160342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_18
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 342
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7798db5cdd28ce750800000000000000
+      internalID: 6335582664820361591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_19
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 337
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29065ba7a8cbfca00800000000000000
+      internalID: 779048563508600978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_20
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 323
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6b3c1926bcb27a0800000000000000
+      internalID: -6400798821164271942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_21
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 332
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d83e09cd82b74a0800000000000000
+      internalID: -6594632301565211249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_22
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 338
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2dad709e0b95b50800000000000000
+      internalID: 6582486845284340416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_23
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 331
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65bcb74368cc8b090800000000000000
+      internalID: -8018434259754955946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_24
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 319
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4660c67304bca40800000000000000
+      internalID: 5389471985858667717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_25
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 325
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9adf31d52c213c0800000000000000
+      internalID: -4390232981709674056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_26
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 323
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5e95b866f767710800000000000000
+      internalID: 1690678788525516266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_27
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 329
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915b806e1b7e4b870800000000000000
+      internalID: 8697831531613828377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_28
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 313
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d472ab5b8c9a950800000000000000
+      internalID: 6460915823277460767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_29
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 303
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7238cc0c09adee30800000000000000
+      internalID: 4534466269051105914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_30
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 311
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb44411f274d9ac20800000000000000
+      internalID: 3218336998868927675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_31
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 317
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51579f2f9397cfc50800000000000000
+      internalID: 6700363635416986901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_32
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 317
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14dfd6b4484f33ab0800000000000000
+      internalID: -5029407509804352191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_33
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 305
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9825fa4c11a013c0800000000000000
+      internalID: -4390832493797496675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_34
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 73
+        width: 134
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 342e771ae6c9f98f0800000000000000
+      internalID: -531534232037105085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_35
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 97
+        width: 95
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9410900d780bc5c30800000000000000
+      internalID: 4349545437490381129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_36
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 103
+        width: 89
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c450986a17ea1d140800000000000000
+      internalID: 4742763685746378060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_37
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 109
+        width: 86
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f76ae970f4b7f0290800000000000000
+      internalID: -7921977640160942465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_38
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 76
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e477aa90ce0dab4c0800000000000000
+      internalID: -4270871584414468274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_39
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 80
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764330839adbc3df0800000000000000
+      internalID: -199075749024287641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_40
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 76
+        width: 32
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8efebb0fcc40bdd0800000000000000
+      internalID: -2472391743287394675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_41
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 80
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79716d88b593aa180800000000000000
+      internalID: -9103400631475497065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_42
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 71
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07e8a54cb1e3dc50800000000000000
+      internalID: 6688938070314116876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_43
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 75
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743ba5e69a3403760800000000000000
+      internalID: 7435517379768660807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_44
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 80
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39af23a6ee9620ff0800000000000000
+      internalID: -71378171379647853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrailCut_45
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 66
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f588b1805a4046a60800000000000000
+      internalID: 7666257572543563871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TrailCut_0: -7914894243388100895
+      TrailCut_1: 5803365314074365426
+      TrailCut_10: -2077223707481088811
+      TrailCut_11: 7286603830956965713
+      TrailCut_12: 7853146317150371425
+      TrailCut_13: -1074886372414479625
+      TrailCut_14: 1575134766476796959
+      TrailCut_15: -7409908780994565720
+      TrailCut_16: -1922630621435687104
+      TrailCut_17: -4459752531269160342
+      TrailCut_18: 6335582664820361591
+      TrailCut_19: 779048563508600978
+      TrailCut_2: 6463084787175317868
+      TrailCut_20: -6400798821164271942
+      TrailCut_21: -6594632301565211249
+      TrailCut_22: 6582486845284340416
+      TrailCut_23: -8018434259754955946
+      TrailCut_24: 5389471985858667717
+      TrailCut_25: -4390232981709674056
+      TrailCut_26: 1690678788525516266
+      TrailCut_27: 8697831531613828377
+      TrailCut_28: 6460915823277460767
+      TrailCut_29: 4534466269051105914
+      TrailCut_3: 97494981770990152
+      TrailCut_30: 3218336998868927675
+      TrailCut_31: 6700363635416986901
+      TrailCut_32: -5029407509804352191
+      TrailCut_33: -4390832493797496675
+      TrailCut_34: -531534232037105085
+      TrailCut_35: 4349545437490381129
+      TrailCut_36: 4742763685746378060
+      TrailCut_37: -7921977640160942465
+      TrailCut_38: -4270871584414468274
+      TrailCut_39: -199075749024287641
+      TrailCut_4: -7179817135861948188
+      TrailCut_40: -2472391743287394675
+      TrailCut_41: -9103400631475497065
+      TrailCut_42: 6688938070314116876
+      TrailCut_43: 7435517379768660807
+      TrailCut_44: -71378171379647853
+      TrailCut_45: 7666257572543563871
+      TrailCut_5: -4757031071064510928
+      TrailCut_6: -9135640252329798100
+      TrailCut_7: 8983786735146331146
+      TrailCut_8: -2735801581036588333
+      TrailCut_9: -8703060556596293152
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

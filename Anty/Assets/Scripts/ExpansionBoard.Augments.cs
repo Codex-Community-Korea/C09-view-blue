@@ -124,25 +124,25 @@ public sealed partial class ExpansionBoard
         int count=OwnedTypes(),n=0;
         if (count==0)
         {
-            Text(new Rect(155,350,960,80),"획득한 증강이 없습니다",24,Navy,true);
+            Text(new Rect(635,450,560,80),"획득한 증강이 없습니다",24,Navy,true);
             return;
         }
-        int columns=Mathf.Min(count,6);
+        int columns=count<=4 ? count : 3;
         int rows=(count+columns-1)/columns;
-        float width=rows==1 ? 155 : 160;
+        float width=rows==1 ? 140 : 184;
         for (int i=0;i<cardIcons.Length;i++)
         {
             int copies=Me.Count((Card)i);
             if (copies==0) continue;
-            float x=640-columns*width/2+n%columns*width;
-            float y=305+n/columns*(220f/rows);
+            float x=915-columns*width/2+n%columns*width;
+            float y=380+n/columns*(220f/rows);
             n++;
             if (rows==1)
             {
-                CardArt(i,new Rect(x+7,y,140,210),Names[i]);
+                CardArt(i,new Rect(x+3,y+7,134,201),Names[i]);
                 if (copies>1)
                 {
-                    Rect badge=new(x+108,y+30,38,24);
+                    Rect badge=new(x+99,y+30,38,24);
                     Fill(badge,Navy);
                     Text(badge,$"×{copies}",18,Gold,true);
                 }
@@ -151,8 +151,8 @@ public sealed partial class ExpansionBoard
             {
                 float h=220f/rows-6;
                 Fill(new Rect(x,y,width-6,h),Color.Lerp(Paper,Lettering(i/6),.08f));
-                Icon(cardIcons[i],new Vector2(x+30,y+h/2),58);
-                Text(new Rect(x+60,y,width-66,h),$"{Names[i]}\n{Tiers[i/6]} ×{copies}",16,Lettering(i/6));
+                Icon(cardIcons[i],new Vector2(x+25,y+h/2),Mathf.Min(50,h+6));
+                Text(new Rect(x+52,y,width-57,h),rows>4 ? $"{Names[i]} ×{copies}" : $"{Names[i]}\n{Tiers[i/6]} ×{copies}",17,Lettering(i/6));
             }
         }
     }

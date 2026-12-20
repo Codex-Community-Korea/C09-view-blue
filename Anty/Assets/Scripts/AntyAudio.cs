@@ -13,6 +13,11 @@ public sealed class AntyAudio : MonoBehaviour
     float fade, outgoing;
     int selected = -1;
     public float Music { get; set; } = .22f;
+    public bool Muted
+    {
+        get => effects.mute;
+        set => current.mute=previous.mute=effects.mute=value;
+    }
     public float Effects { get => effects.volume; set => effects.volume = value; }
 
     void Awake()

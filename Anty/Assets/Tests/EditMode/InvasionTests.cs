@@ -214,12 +214,24 @@ public class InvasionTests
     {
         Setup(2,2,48,1);
         if (shield) g.Grant(1,Card.Shield);
+        var hits=new System.Collections.Generic.List<(Hit kind,double x,double y)>();
+        g.Impact+=(kind,x,y)=>hits.Add((kind,x,y));
         Send();
         Tick(25);
         Expand(3,40,60,-12,3);
         Tick(13);
+        Assert.AreEqual(shield?1:2,hits.Count);
+        Assert.AreEqual(shield?Hit.Shield:Hit.Cut,hits[0].kind);
+        Assert.AreEqual(40,hits[0].x,1e-6);
+        Assert.AreEqual(50,hits[0].y,1e-6);
         Assert.AreEqual(shield?2:1,g.Ants(1));
         Tick(12);
+        Assert.AreEqual(shield?3:2,hits.Count);
+        Assert.AreEqual(Hit.Cut,hits[^2].kind);
+        Assert.AreEqual(shield?43:40,hits[^2].x,1e-6);
+        Assert.AreEqual(Hit.Death,hits[^1].kind);
+        Assert.Greater(hits[^1].x,hits[^2].x);
+        Assert.AreEqual(50,hits[^1].y,1e-6);
         Assert.AreEqual(1,g.Ants(1));
         Assert.AreEqual(1,g.Stats(3).Kills);
         Assert.False(g.Stats(1).Protected);

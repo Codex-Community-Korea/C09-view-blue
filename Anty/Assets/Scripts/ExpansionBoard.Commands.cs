@@ -15,7 +15,6 @@ public sealed partial class ExpansionBoard
     readonly string[] directions={"오른쪽","우하단","아래","좌하단","왼쪽","좌상단","위","우상단"};
     readonly Cell[] coins=new Cell[3];
     int coinCount, coinSecond;
-    float shieldBreak;
     bool Drawing => game.Draft.Count>0;
     bool Targeting => !watching && !radial && !Drawing && game.SiteOwner(hoverBase)>1;
 
@@ -25,7 +24,7 @@ public sealed partial class ExpansionBoard
     {
         radial=false;
         hoverBase=coinCount=coinSecond=0;
-        shieldBreak=0;
+        BindEffects();
         System.Array.Clear(capturedUntil,0,capturedUntil.Length);
         System.Array.Clear(boughtUntil,0,boughtUntil.Length);
         System.Array.Clear(affordable,0,3);
@@ -39,8 +38,10 @@ public sealed partial class ExpansionBoard
         };
         game.SiteCaptured+=(site,old,owner)=>
         {
-            launchPulse[site]=Time.time+.38f;
-            capturedUntil[site]=owner==1 ? Time.time+1.6f : 0;
+            if (site==old) Fall(site);
+            float reveal=Mathf.Max(Time.time,fallingUntil[site]);
+            launchPulse[site]=reveal+.38f;
+            capturedUntil[site]=owner==1 ? reveal+1.6f : 0;
             if (owner==1) Feedback("전초기지 확보 · 주변 영토 획득",Cue.Capture);
             else if (old==1 && site!=1) Feedback("전초기지를 빼앗겼어요",Cue.Warning);
         };
@@ -155,7 +156,7 @@ public sealed partial class ExpansionBoard
         for (int id=1;id<=6;id++)
         {
             int owner=game.SiteOwner(id);
-            if (owner==0) continue;
+            if (DrawFall(id) || owner==0) continue;
             bool post=game.IsOutpost(id);
             Vector2 p=Center(game.StartCell(id));
             if (!new Rect(Vector2.zero,Board.size).Contains(p)) continue;
@@ -187,8 +188,6 @@ public sealed partial class ExpansionBoard
                 Text(new Rect(warning.x+27,warning.y,53,25),"무방비",16,Gold,true);
             }
             if (game.Stats(owner).Protected) Icon(shield,new Vector2(count.xMax+16,count.center.y),34);
-            if (owner==1 && Time.time<shieldBreak)
-                Text(new Rect(p.x+27,y,125,25),"방어막 파열",19,Ink[2]);
         }
     }
 
@@ -285,21 +284,26 @@ public sealed partial class ExpansionBoard
                 Cell cell=new(index%Width,index/Width);
                 Vector2 p=Center(cell);
                 if (game.Owner(cell)!=1 || !new Rect(10,35,Board.width-20,Board.height-45).Contains(p) ||
-                    Vector2.Distance(p,Center(game.StartCell(1)))<28 ||
                     Vector2.Distance(p+Board.position,pointer)<54) continue;
                 bool busy=false;
+                for (int site=1;site<=6;site++)
+                {
+                    float clearance=capturedUntil[site]>Time.time ? NestSize*1.2f : Mathf.Min(28,4*Scale);
+                    if (game.SiteOwner(site)==1 && Vector2.Distance(p,Center(game.StartCell(site)))<clearance)
+                    { busy=true; break; }
+                }
+                if (busy) continue;
                 foreach (var t in game.Trips)
                     foreach (var c in t.Path) if (Cell.Distance(c,cell)<3) { busy=true; break; }
                 if (!busy) coins[coinCount++]=cell;
             }
         }
-        float age=(game.Ticks%30)/15f;
-        if (age>=1) return;
+        int frame=game.Ticks%30*Rates[(int)Fx.CoinPop]/30;
+        if (frame>=Frames) return;
         for (int i=0;i<coinCount;i++)
         {
             if (game.Owner(coins[i])!=1) continue;
-            Vector2 p=Center(coins[i])-Vector2.up*(16*Mathf.Sin(age*Mathf.PI));
-            Icon(coin,p,28);
+            Icon(frames[(int)Fx.CoinPop,frame],Center(coins[i]),82);
         }
     }
 }

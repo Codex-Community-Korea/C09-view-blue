@@ -4,6 +4,32 @@ using UnityEngine;
 public class InkCoreTests
 {
     [Test]
+    public void T13_EffectsHaveTwelveCenteredFrames()
+    {
+        foreach (string effect in new[]{"InkBurst","TrailCut","ShieldBreak","CoinPop","NestFall"})
+            for (int i=0;i<12;i++) CheckArt($"InkFX/Frames/{effect}/{i:00}",256,256);
+    }
+
+    [Test]
+    public void T13_ResultsAndMenuArtHaveExpectedProportions()
+    {
+        foreach (string name in new[]{"Victory","Defeat","Draw","Trophy"})
+            CheckArt("InkResults/Results/"+name,768,512);
+        CheckArt("InkResults/Panel/Results",1024,1024);
+        foreach (string name in new[]{"Play","Replay","Home","Spectate","Help","Stats","Medal",
+            "Settings","SoundOn","Mute","Back","Close"})
+            CheckArt("InkResults/Menu/"+name,256,256);
+    }
+
+    static void CheckArt(string path,int width,int height)
+    {
+        var sprite=Resources.Load<Sprite>(path);
+        Assert.IsNotNull(sprite,path);
+        Assert.AreEqual(new Rect(0,0,width,height),sprite.rect,path);
+        Assert.AreEqual(new Vector2(width/2,height/2),sprite.pivot,path);
+    }
+
+    [Test]
     public void T13_InkUIHasCompleteButtonsPanelsAndAlignedWheelLayers()
     {
         string[] paths={"Buttons/Normal","Buttons/Pressed","Buttons/Highlight","Buttons/Confirm",

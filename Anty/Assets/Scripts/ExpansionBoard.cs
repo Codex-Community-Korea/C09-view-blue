@@ -14,7 +14,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Navy, Blue, new Color32(199,55,46,255), new Color32(18,130,99,255),
         new Color32(224,132,23,255), new Color32(114,65,164,255), new Color32(197,54,127,255)
     };
-    enum Page { Menu, Help, Records, Match, Result }
+    enum Page { Menu, Help, Settings, Records, Match, Result }
     Page page;
     Difficulty difficulty=Difficulty.Normal;
     static readonly Difficulty[] Levels={Difficulty.Easy,Difficulty.Normal,Difficulty.Hard};
@@ -39,7 +39,8 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     float magnification=1.45f;
     float Scale => 4*magnification;
     Vector2 focus;
-    Vector2 Center(Cell c) => Board.size*.5f + new Vector2(c.X+.5f-focus.x,focus.y-c.Y-.5f)*Scale;
+    Vector2 Center(Cell c) => Center(c.X,c.Y);
+    Vector2 Center(float x,float y) => Board.size*.5f + new Vector2(x+.5f-focus.x,focus.y-y-.5f)*Scale;
     void ClampFocus()
     {
         Vector2 half=Board.size/(2*Scale);
@@ -91,6 +92,8 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     {
         GUI.DrawTexture(new Rect(95,45,1090,630),note);
         Text(new Rect(145,70,960,74),"내 경기 기록",52,Blue);
+        GUI.DrawTexture(new Rect(865,58,176,95),trophy,ScaleMode.ScaleToFit);
+        Text(new Rect(1024,82,115,50),$"{history.wins}승",28,Blue);
         int total=Mathf.Max(1,history.completed);
         Text(new Rect(145,150,1020,39),$"시작 {history.started}   결과 {history.completed}   승 {history.wins}   패 {history.completed-history.wins-history.draws}   무 {history.draws}   승률 {100f*history.wins/total:0.#}%    평균 {history.ranks/(float)total:0.#}위    최고 {history.best}위",24,Navy);
         Text(new Rect(145,190,1020,38),$"평균 생존 {history.seconds/total}초    최대 영토 {history.peak}    처치 {history.kills}    손실 {history.losses}    강화 Q {history.upgrades[0]} / W {history.upgrades[1]} / E {history.upgrades[2]}",23,Navy);
@@ -104,7 +107,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             var e=history.recent[i+historyPage*6];
             Text(new Rect(145,282+i*40,1010,37),$"{e.date}    {LevelName(e.difficulty)}    {e.outcome} {e.rank}위    {e.seconds}초    최대 {e.peak}    처치 {e.kills} / 손실 {e.losses}    MAP0{e.map}   {e.seed}",21,Navy);
         }
-        if (Button(new Rect(145,540,165,58),"메뉴",Face.Normal)) page=Page.Menu;
+        if (Button(new Rect(145,540,165,58),"메뉴",Face.Normal,23,Glyph.Home)) page=Page.Menu;
         if (historyPage>0 && Button(new Rect(330,540,130,58),"이전",Face.Confirm)) historyPage--;
         if ((historyPage+1)*6<history.recent.Count && Button(new Rect(470,540,130,58),"다음",Face.Confirm)) historyPage++;
         if (Button(new Rect(820,540,295,58),confirming?"한 번 더 눌러 삭제":"기록 초기화",Face.Cancel))
@@ -131,6 +134,8 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         LoadInk();
         LoadAugments();
         LoadUI();
+        LoadEffects();
+        LoadResults();
     }
 
     void OnApplicationFocus(bool focused) { if (!focused) StopDrawing(); }
@@ -193,11 +198,10 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         {
             sound.SetTheme(AntyAudio.Theme.Title);
             if (page==Page.Menu) SelectDifficulty(k,Mouse.current);
-            if (k?.enterKey.wasPressedThisFrame==true) StartMatch();
+            if (page!=Page.Settings && k?.enterKey.wasPressedThisFrame==true) StartMatch();
             else if (k?.escapeKey.wasPressedThisFrame==true) page=Page.Menu;
             return;
         }
-        bool protectedBefore=Me.Protected;
         int previous=game.Area, losses=Me.Losses, kills=Me.Kills, deadline=Me.Deadline;
         elapsed+=Time.deltaTime;
         while (elapsed>=1f/30 && !game.Finished)
@@ -218,7 +222,10 @@ public sealed partial class ExpansionBoard : MonoBehaviour
                 finalArea=game.Area;
                 endTick=game.Ticks;
             }
+            StopDrawing();
             page=Page.Result;
+            showResultsAt=Time.time+.5f;
+            for (int site=1;site<=6;site++) showResultsAt=Mathf.Max(showResultsAt,fallingUntil[site]);
             if (Me.Losses>losses) sound.Play(Cue.Loss);
             sound.Play(game.Winner==1 ? Cue.Win : Cue.Out);
             return;
@@ -233,7 +240,6 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         }
         if (watching) return;
         UpdateOffers();
-        if (protectedBefore && !Me.Protected) shieldBreak=Time.time+1;
         Guide();
         if (deadline==0 && Me.Deadline!=0) { dealtAt=Time.time; sound.Play(Cue.Offer); }
         if (deadline>0 && Me.Deadline==0) Feedback("증강 자동 선택",Cue.Pick);
@@ -301,8 +307,9 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Fill(new Rect(0,0,Screen.width,Screen.height),Navy);
         GUI.matrix=Matrix4x4.TRS(Margin,Quaternion.identity,new Vector3(Zoom,Zoom,1));
         if (page==Page.Menu || page==Page.Help) Menu();
+        else if (page==Page.Settings) Settings();
         else if (page==Page.Records) Records();
-        else if (page==Page.Result) Results();
+        else if (page==Page.Result && Time.time>=showResultsAt) Results();
         else Match();
         GUI.matrix=Matrix4x4.identity;
     }
@@ -333,14 +340,12 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             var r=LevelRect(i);
             if (Button(r,LevelName(level),selected ? Face.Highlight : Face.Normal,24)) difficulty=level;
         }
-        if (Button(new Rect(600,524,546,60),"게임 시작    Enter",Face.Confirm,33)) StartMatch();
-        if (Button(new Rect(600,602,269,46),"조작 방법",Face.Normal,24)) page=Page.Help;
-        if (Button(new Rect(877,602,269,46),"경기 기록",Face.Normal,24))
+        if (Button(new Rect(600,524,546,60),"게임 시작    Enter",Face.Confirm,33,Glyph.Play)) StartMatch();
+        if (Button(new Rect(600,602,269,46),"조작 방법",Face.Normal,24,Glyph.Help)) page=Page.Help;
+        if (Button(new Rect(877,602,269,46),"경기 기록",Face.Normal,24,Glyph.Stats))
         { page=Page.Records; historyPage=0; confirming=false; }
-        Text(new Rect(608,656,102,42),"배경 음악",21,Navy);
-        sound.Music=GUI.HorizontalSlider(new Rect(708,670,145,26),sound.Music,0,1);
-        Text(new Rect(892,656,86,42),"효과음",21,Navy);
-        sound.Effects=GUI.HorizontalSlider(new Rect(984,670,145,26),sound.Effects,0,1);
+        if (Button(new Rect(600,653,269,46),"소리 설정",Face.Normal,22,Glyph.Settings)) page=Page.Settings;
+        MuteButton(new Rect(877,653,269,46));
     }
 
     void Menu()
@@ -362,8 +367,8 @@ public sealed partial class ExpansionBoard : MonoBehaviour
                 "06   확장 개미만 적의 실선을 끊습니다. 침공선도 노출됩니다. 몸이 부딪히면 둘 다 죽습니다."
             };
             for (int i=0;i<help.Length;i++) Text(new Rect(190,255+i*44,980,40),help[i],24,Navy);
-            if (Button(new Rect(190,545,250,65),"시작",Face.Confirm)) StartMatch();
-            if (Button(new Rect(455,545,220,65),"뒤로",Face.Normal)) page=Page.Menu;
+            if (Button(new Rect(190,545,250,65),"시작",Face.Confirm,25,Glyph.Play)) StartMatch();
+            if (Button(new Rect(455,545,220,65),"뒤로",Face.Normal,23,Glyph.Back)) page=Page.Menu;
         }
     }
 
@@ -394,21 +399,23 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         if (Event.current.type==EventType.Repaint) DrawPaths();
         GUI.BeginGroup(Board);
         DrawBases();
+        DrawImpacts();
         GUI.EndGroup();
         if (Event.current.type==EventType.Repaint) DrawAnts();
         for (int site=1;site<=6;site++)
-            if (capturedUntil[site]>Time.time) CaptureEffect(site,Center(game.StartCell(site)));
+            if (capturedUntil[site]>Time.time && fallingUntil[site]<=Time.time) CaptureEffect(site,Center(game.StartCell(site)));
         Roster();
+        if (page==Page.Result) return;
         if (watching)
         {
             Text(new Rect(1000,114,260,36),"관전 중",34,Paper);
-            if (Button(new Rect(1000,150,255,60),"다시 시작",Face.Highlight)) StartMatch();
-            if (Button(new Rect(1000,225,255,60),"메뉴",Face.Normal)) page=Page.Menu;
+            if (Button(new Rect(1000,150,255,60),"다시 시작",Face.Highlight,23,Glyph.Replay)) StartMatch();
+            if (Button(new Rect(1000,225,255,60),"메뉴",Face.Normal,23,Glyph.Home)) page=Page.Menu;
             return;
         }
         bool enabled=GUI.enabled;
         GUI.enabled=enabled && !radial;
-        if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",confirming ? Face.Cancel : Face.Normal,18))
+        if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",confirming ? Face.Cancel : Face.Normal,18,Glyph.Home))
         {
             if (confirming)
             {
@@ -529,27 +536,5 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     void PaintPreview(Cell cell)
     {
         if (game.Owner(cell)>=0) Dot(Center(cell),Scale,new Color(.1f,.4f,.9f,.16f));
-    }
-
-    void Results()
-    {
-        GUI.DrawTexture(new Rect(90,40,1100,636),feature);
-        string title=game.Winner==1?"최후의 군체":game.Alive==0 && game.Rank(1)==1?"무승부":game.Cause(1) switch
-        {
-            Defeat.Occupied=>"본진 점령당함", Defeat.Invaded=>"본진 함락",
-            Defeat.NoAnts=>"개미 전멸", _=>"영토 부족"
-        };
-        if (termite) GUI.DrawTexture(new Rect(955,65,132,132),termite);
-        Text(new Rect(155,85,980,100),$"{title}    /    {game.Rank(1)}위",66,Blue);
-        Text(new Rect(155,188,990,62),$"생존 시간 {Clock(endTick)}     최대 영토 {Me.Peak}     최종 영토 {finalArea}     처치 {Me.Kills}     손실 {Me.Losses}",29,Navy);
-        Text(new Rect(155,260,985,42),$"획득 증강    /    {LevelName(game.Level)}    /    MAP0{game.Template}    /    시드 {matchSeed}     /     {(game.Finished ? game.Winner==0 ? "공동 탈락" : $"승자 {TeamColors[game.Winner]}" : "경기 진행 중")}",24,Blue);
-        DrawFinalHand();
-        if (Button(new Rect(155,545,280,68),"다시 시작",Face.Confirm,29)) StartMatch();
-        else if (Button(new Rect(460,545,240,68),"메뉴",Face.Normal)) page=Page.Menu;
-        else if (!game.Finished && Button(new Rect(725,545,245,68),"관전",Face.Highlight))
-        {
-            watching=true;
-            page=Page.Match;
-        }
     }
 }

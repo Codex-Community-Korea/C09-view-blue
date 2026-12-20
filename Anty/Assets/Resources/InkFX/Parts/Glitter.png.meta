@@ -1,0 +1,731 @@
+fileFormatVersion: 2
+guid: 5ac21f1543dc18e458046df20b01094e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3350401446001213910
+    second: Glitter_0
+  - first:
+      213: 3917345293381545671
+    second: Glitter_1
+  - first:
+      213: 6991624741427336095
+    second: Glitter_2
+  - first:
+      213: -3757987599149286953
+    second: Glitter_3
+  - first:
+      213: 799926632996125024
+    second: Glitter_4
+  - first:
+      213: -6727013668573420899
+    second: Glitter_5
+  - first:
+      213: 3781228355273145420
+    second: Glitter_6
+  - first:
+      213: 821353223066427394
+    second: Glitter_7
+  - first:
+      213: -6473714428802434842
+    second: Glitter_8
+  - first:
+      213: 6052448450064388595
+    second: Glitter_9
+  - first:
+      213: -2461873245390370029
+    second: Glitter_10
+  - first:
+      213: 5052730563866944983
+    second: Glitter_11
+  - first:
+      213: 6163645851701554477
+    second: Glitter_12
+  - first:
+      213: 8354125614939180821
+    second: Glitter_13
+  - first:
+      213: -3813274276272863266
+    second: Glitter_14
+  - first:
+      213: 9192896149339646486
+    second: Glitter_15
+  - first:
+      213: -2322612864273424099
+    second: Glitter_16
+  - first:
+      213: -4010626311235081073
+    second: Glitter_17
+  - first:
+      213: -2028927105037351133
+    second: Glitter_18
+  - first:
+      213: -980776777279392120
+    second: Glitter_19
+  - first:
+      213: 4743703683420450018
+    second: Glitter_20
+  - first:
+      213: -3183620042282374596
+    second: Glitter_21
+  - first:
+      213: -4641193676590356106
+    second: Glitter_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glitter_0
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 275
+        width: 114
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e7424d2abf081d0800000000000000
+      internalID: -3350401446001213910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_1
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 418
+        width: 85
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce2e821ac43d5630800000000000000
+      internalID: 3917345293381545671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_2
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 380
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93db9bb8ad370160800000000000000
+      internalID: 6991624741427336095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_3
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 330
+        width: 50
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d932627032f8dbc0800000000000000
+      internalID: -3757987599149286953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_4
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 226
+        width: 85
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069bb16d809e91b00800000000000000
+      internalID: 799926632996125024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_5
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 376
+        width: 26
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92eb7da5b8d4a2a0800000000000000
+      internalID: -6727013668573420899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_6
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 390
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4cb0b2c72f997430800000000000000
+      internalID: 3781228355273145420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_7
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 374
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2002ff79768066b00800000000000000
+      internalID: 821353223066427394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_8
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 274
+        width: 17
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8f8e5b60fb826a0800000000000000
+      internalID: -6473714428802434842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_9
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 87
+        width: 124
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1937f4ccd9ef350800000000000000
+      internalID: 6052448450064388595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_10
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 134
+        width: 113
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b087ea35ba5ddd0800000000000000
+      internalID: -2461873245390370029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_11
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 184
+        width: 54
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d56c056da7ee1640800000000000000
+      internalID: 5052730563866944983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_12
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 52
+        width: 121
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d2bf7ee3ba98550800000000000000
+      internalID: 6163645851701554477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_13
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 141
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f01771cf0dfe370800000000000000
+      internalID: 8354125614939180821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_14
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 156
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed70f93df37841bc0800000000000000
+      internalID: -3813274276272863266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_15
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 181
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a227e775ab39f70800000000000000
+      internalID: 9192896149339646486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_16
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 171
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d11ea3ad7eb64cfd0800000000000000
+      internalID: -2322612864273424099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_17
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 169
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c6fff7e946758c0800000000000000
+      internalID: -4010626311235081073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_18
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 170
+        width: 24
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32746153c8dc7d3e0800000000000000
+      internalID: -2028927105037351133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_19
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 182
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8863f4aa7b49362f0800000000000000
+      internalID: -980776777279392120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_20
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 137
+        width: 9
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ececf9ed5505d140800000000000000
+      internalID: 4743703683420450018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_21
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 107
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3ae1f7607281d3d0800000000000000
+      internalID: -3183620042282374596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glitter_22
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 65
+        width: 59
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679ea05f0fa279fb0800000000000000
+      internalID: -4641193676590356106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glitter_0: -3350401446001213910
+      Glitter_1: 3917345293381545671
+      Glitter_10: -2461873245390370029
+      Glitter_11: 5052730563866944983
+      Glitter_12: 6163645851701554477
+      Glitter_13: 8354125614939180821
+      Glitter_14: -3813274276272863266
+      Glitter_15: 9192896149339646486
+      Glitter_16: -2322612864273424099
+      Glitter_17: -4010626311235081073
+      Glitter_18: -2028927105037351133
+      Glitter_19: -980776777279392120
+      Glitter_2: 6991624741427336095
+      Glitter_20: 4743703683420450018
+      Glitter_21: -3183620042282374596
+      Glitter_22: -4641193676590356106
+      Glitter_3: -3757987599149286953
+      Glitter_4: 799926632996125024
+      Glitter_5: -6727013668573420899
+      Glitter_6: 3781228355273145420
+      Glitter_7: 821353223066427394
+      Glitter_8: -6473714428802434842
+      Glitter_9: 6052448450064388595
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

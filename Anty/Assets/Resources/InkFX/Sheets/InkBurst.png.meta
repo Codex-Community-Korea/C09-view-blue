@@ -1,0 +1,3955 @@
+fileFormatVersion: 2
+guid: 7d70e4352911de945a8a058d74c3bad2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1228484599828373591
+    second: InkBurst_0
+  - first:
+      213: 5762976211944889901
+    second: InkBurst_1
+  - first:
+      213: -706419210576024891
+    second: InkBurst_2
+  - first:
+      213: -8432083355632331450
+    second: InkBurst_3
+  - first:
+      213: 7337734664408751107
+    second: InkBurst_4
+  - first:
+      213: 467720806955635020
+    second: InkBurst_5
+  - first:
+      213: 2229893350622672902
+    second: InkBurst_6
+  - first:
+      213: 2183015053396940668
+    second: InkBurst_7
+  - first:
+      213: 63422010666688385
+    second: InkBurst_8
+  - first:
+      213: -7729925501598116337
+    second: InkBurst_9
+  - first:
+      213: 3468251449066860638
+    second: InkBurst_10
+  - first:
+      213: 1851186481771755596
+    second: InkBurst_11
+  - first:
+      213: 148105517529248921
+    second: InkBurst_12
+  - first:
+      213: -123184293162546180
+    second: InkBurst_13
+  - first:
+      213: 6048260367667285891
+    second: InkBurst_14
+  - first:
+      213: -826889044848255596
+    second: InkBurst_15
+  - first:
+      213: -2424305718227639061
+    second: InkBurst_16
+  - first:
+      213: -5429685621238390296
+    second: InkBurst_17
+  - first:
+      213: 3866085018932891844
+    second: InkBurst_18
+  - first:
+      213: 6760270982261378107
+    second: InkBurst_19
+  - first:
+      213: 186153876280636606
+    second: InkBurst_20
+  - first:
+      213: 671046109219027799
+    second: InkBurst_21
+  - first:
+      213: -7100734441614015130
+    second: InkBurst_22
+  - first:
+      213: 4342515783423593608
+    second: InkBurst_23
+  - first:
+      213: 4287867458913716698
+    second: InkBurst_24
+  - first:
+      213: 4260724116892535502
+    second: InkBurst_25
+  - first:
+      213: 2786038870665892339
+    second: InkBurst_26
+  - first:
+      213: 5025384444004862334
+    second: InkBurst_27
+  - first:
+      213: 3948277523312295260
+    second: InkBurst_28
+  - first:
+      213: 1358024442281994862
+    second: InkBurst_29
+  - first:
+      213: -5699372126919611447
+    second: InkBurst_30
+  - first:
+      213: 2042145518283335011
+    second: InkBurst_31
+  - first:
+      213: -8347568315789981178
+    second: InkBurst_32
+  - first:
+      213: -7169702219293733077
+    second: InkBurst_33
+  - first:
+      213: 588402088758244956
+    second: InkBurst_34
+  - first:
+      213: 1236146022981687342
+    second: InkBurst_35
+  - first:
+      213: 9078757201711798342
+    second: InkBurst_36
+  - first:
+      213: 2373381410379531019
+    second: InkBurst_37
+  - first:
+      213: 7240638552227791142
+    second: InkBurst_38
+  - first:
+      213: -5656404583319610280
+    second: InkBurst_39
+  - first:
+      213: -4059212703860127805
+    second: InkBurst_40
+  - first:
+      213: 4135695784136729855
+    second: InkBurst_41
+  - first:
+      213: -4629022347517531827
+    second: InkBurst_42
+  - first:
+      213: 1690336919060394059
+    second: InkBurst_43
+  - first:
+      213: 1857338295860403561
+    second: InkBurst_44
+  - first:
+      213: -3961314227984355031
+    second: InkBurst_45
+  - first:
+      213: 3349078633739243184
+    second: InkBurst_46
+  - first:
+      213: -4702210207558164137
+    second: InkBurst_47
+  - first:
+      213: -2568522244742648268
+    second: InkBurst_48
+  - first:
+      213: -7789954137560522878
+    second: InkBurst_49
+  - first:
+      213: 5338761628164586494
+    second: InkBurst_50
+  - first:
+      213: -3046140591030927437
+    second: InkBurst_51
+  - first:
+      213: -5462280978871984534
+    second: InkBurst_52
+  - first:
+      213: -1671864040502175674
+    second: InkBurst_53
+  - first:
+      213: 5111919336300236919
+    second: InkBurst_54
+  - first:
+      213: 5486621989838515899
+    second: InkBurst_55
+  - first:
+      213: 3537818300328132333
+    second: InkBurst_56
+  - first:
+      213: -5803376776823294583
+    second: InkBurst_57
+  - first:
+      213: -5854875541353908683
+    second: InkBurst_58
+  - first:
+      213: -7450796739735426685
+    second: InkBurst_59
+  - first:
+      213: 9186292757266879715
+    second: InkBurst_60
+  - first:
+      213: 5033370210027391515
+    second: InkBurst_61
+  - first:
+      213: 3967915365941546775
+    second: InkBurst_62
+  - first:
+      213: 3423332726521870681
+    second: InkBurst_63
+  - first:
+      213: -3725599751560607051
+    second: InkBurst_64
+  - first:
+      213: 6676545350004795023
+    second: InkBurst_65
+  - first:
+      213: 6690999417506525389
+    second: InkBurst_66
+  - first:
+      213: 7121095922174035133
+    second: InkBurst_67
+  - first:
+      213: 9054712271694319575
+    second: InkBurst_68
+  - first:
+      213: -60491769068317796
+    second: InkBurst_69
+  - first:
+      213: 8180826160561772277
+    second: InkBurst_70
+  - first:
+      213: -4325413240096719003
+    second: InkBurst_71
+  - first:
+      213: 1899107086209068988
+    second: InkBurst_72
+  - first:
+      213: -3960837844598954922
+    second: InkBurst_73
+  - first:
+      213: -6738914351219832456
+    second: InkBurst_74
+  - first:
+      213: 4260328295058588249
+    second: InkBurst_75
+  - first:
+      213: 8739980867911943133
+    second: InkBurst_76
+  - first:
+      213: -2157777806462684218
+    second: InkBurst_77
+  - first:
+      213: 8331314480754154447
+    second: InkBurst_78
+  - first:
+      213: -5494067328372006853
+    second: InkBurst_79
+  - first:
+      213: -8389307112558616966
+    second: InkBurst_80
+  - first:
+      213: -866287723096058518
+    second: InkBurst_81
+  - first:
+      213: -5040435107881149185
+    second: InkBurst_82
+  - first:
+      213: 6234083030317016456
+    second: InkBurst_83
+  - first:
+      213: -6164663016637413910
+    second: InkBurst_84
+  - first:
+      213: 4502551253648967905
+    second: InkBurst_85
+  - first:
+      213: 4389380158845947231
+    second: InkBurst_86
+  - first:
+      213: 7662950783071525499
+    second: InkBurst_87
+  - first:
+      213: -5119119502993090640
+    second: InkBurst_88
+  - first:
+      213: 5551028552714997430
+    second: InkBurst_89
+  - first:
+      213: -453548454624945872
+    second: InkBurst_90
+  - first:
+      213: 4461444125560074452
+    second: InkBurst_91
+  - first:
+      213: 4887913566010067068
+    second: InkBurst_92
+  - first:
+      213: -5672094226825417960
+    second: InkBurst_93
+  - first:
+      213: -8773990978560341278
+    second: InkBurst_94
+  - first:
+      213: -5580276307389942590
+    second: InkBurst_95
+  - first:
+      213: -980304129649701656
+    second: InkBurst_96
+  - first:
+      213: 2895430009680303562
+    second: InkBurst_97
+  - first:
+      213: 7856421179965980457
+    second: InkBurst_98
+  - first:
+      213: 8539216633130511537
+    second: InkBurst_99
+  - first:
+      213: 1256276205868242642
+    second: InkBurst_100
+  - first:
+      213: 1857006202618902714
+    second: InkBurst_101
+  - first:
+      213: 4778095858848933885
+    second: InkBurst_102
+  - first:
+      213: -9047095665191811196
+    second: InkBurst_103
+  - first:
+      213: -459679510325503184
+    second: InkBurst_104
+  - first:
+      213: 4741378039927623064
+    second: InkBurst_105
+  - first:
+      213: 8538538357465379738
+    second: InkBurst_106
+  - first:
+      213: 3667875391860716597
+    second: InkBurst_107
+  - first:
+      213: -335547797047198190
+    second: InkBurst_108
+  - first:
+      213: -4476262264821492309
+    second: InkBurst_109
+  - first:
+      213: 6097366001170339759
+    second: InkBurst_110
+  - first:
+      213: 4373695652491145764
+    second: InkBurst_111
+  - first:
+      213: 5379349316602981221
+    second: InkBurst_112
+  - first:
+      213: -7432407090308744005
+    second: InkBurst_113
+  - first:
+      213: 1704765060592422054
+    second: InkBurst_114
+  - first:
+      213: 2048649101031278446
+    second: InkBurst_115
+  - first:
+      213: 6166223902717868516
+    second: InkBurst_116
+  - first:
+      213: -4256707827249549648
+    second: InkBurst_117
+  - first:
+      213: -2914034268290040227
+    second: InkBurst_118
+  - first:
+      213: 4379872536895650549
+    second: InkBurst_119
+  - first:
+      213: 5274991480725767864
+    second: InkBurst_120
+  - first:
+      213: 506988325287039649
+    second: InkBurst_121
+  - first:
+      213: 3165363981407223976
+    second: InkBurst_122
+  - first:
+      213: 3880726312887970860
+    second: InkBurst_123
+  - first:
+      213: -8231912015652901932
+    second: InkBurst_124
+  - first:
+      213: -414593522352318132
+    second: InkBurst_125
+  - first:
+      213: -2412354348557775056
+    second: InkBurst_126
+  - first:
+      213: -7309658307950333474
+    second: InkBurst_127
+  - first:
+      213: 7760078166511291011
+    second: InkBurst_128
+  - first:
+      213: -3425169140902766351
+    second: InkBurst_129
+  - first:
+      213: 3460518531719610451
+    second: InkBurst_130
+  - first:
+      213: 3815899827438126062
+    second: InkBurst_131
+  - first:
+      213: -9063293776770017212
+    second: InkBurst_132
+  - first:
+      213: -7793375649010430079
+    second: InkBurst_133
+  - first:
+      213: 8447346844600694667
+    second: InkBurst_134
+  - first:
+      213: -2017555437136582133
+    second: InkBurst_135
+  - first:
+      213: 8693055806509851309
+    second: InkBurst_136
+  - first:
+      213: -3459245396128495051
+    second: InkBurst_137
+  - first:
+      213: -390962866951310575
+    second: InkBurst_138
+  - first:
+      213: -302828668857698477
+    second: InkBurst_139
+  - first:
+      213: 269900608452350253
+    second: InkBurst_140
+  - first:
+      213: -5470932115755237758
+    second: InkBurst_141
+  - first:
+      213: -8744775783816518157
+    second: InkBurst_142
+  - first:
+      213: 8442218699119147327
+    second: InkBurst_143
+  - first:
+      213: 320649105567506563
+    second: InkBurst_144
+  - first:
+      213: -2363851043018555012
+    second: InkBurst_145
+  - first:
+      213: -5091086730294449707
+    second: InkBurst_146
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: InkBurst_0
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 682
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af1137e3cb83fee0800000000000000
+      internalID: -1228484599828373591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_1
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 699
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e500ac4543aff40800000000000000
+      internalID: 5762976211944889901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_2
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 681
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5caaa13887b4236f0800000000000000
+      internalID: -706419210576024891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_3
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 670
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6451d07fcd83bfa80800000000000000
+      internalID: -8432083355632331450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_4
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 685
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c5720ecced4d560800000000000000
+      internalID: 7337734664408751107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_5
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 682
+        width: 25
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4156a8889dad7600800000000000000
+      internalID: 467720806955635020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_6
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 635
+        width: 34
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608beda103c22fe10800000000000000
+      internalID: 2229893350622672902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_7
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 675
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c771e0dff90ab4e10800000000000000
+      internalID: 2183015053396940668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_8
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 606
+        width: 72
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f9ab09bf151e000800000000000000
+      internalID: 63422010666688385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_9
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 659
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06d20116b9c9b490800000000000000
+      internalID: -7729925501598116337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_10
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 658
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e503d5d3154b12030800000000000000
+      internalID: 3468251449066860638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_11
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 665
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48b2031c4cb0b910800000000000000
+      internalID: 1851186481771755596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_12
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 671
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9943b99fe2d2e0200800000000000000
+      internalID: 148105517529248921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_13
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 673
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb832cb98c5a4ef0800000000000000
+      internalID: -123184293162546180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_14
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 639
+        width: 29
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38fc1e362ccbfe350800000000000000
+      internalID: 6048260367667285891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_15
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 665
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d58257bcc4684f0800000000000000
+      internalID: -826889044848255596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_16
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 643
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4e7163bc22b5ed0800000000000000
+      internalID: -2424305718227639061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_17
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 624
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e12a08f1b1e5a4b0800000000000000
+      internalID: -5429685621238390296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_18
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 621
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c054f067d717a530800000000000000
+      internalID: 3866085018932891844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_19
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 651
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c021314ae41dd50800000000000000
+      internalID: 6760270982261378107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_20
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 633
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4f445d6f9559200800000000000000
+      internalID: 186153876280636606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_21
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 646
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b78e781e8005900800000000000000
+      internalID: 671046109219027799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_22
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 603
+        width: 103
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665073b85af157d90800000000000000
+      internalID: -7100734441614015130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_23
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 647
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c8d7ee817b34c30800000000000000
+      internalID: 4342515783423593608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_24
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 657
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad9428c5cb0918b30800000000000000
+      internalID: 4287867458913716698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_25
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 591
+        width: 82
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecac1519202212b30800000000000000
+      internalID: 4260724116892535502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_26
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 643
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f19870879ff9a620800000000000000
+      internalID: 2786038870665892339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_27
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 651
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e790fa4b680cdb540800000000000000
+      internalID: 5025384444004862334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_28
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 624
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d30b31d791bc630800000000000000
+      internalID: 3948277523312295260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_29
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 634
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a248ef80ca8d210800000000000000
+      internalID: 1358024442281994862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_30
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 625
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cba1344f33c7e0b0800000000000000
+      internalID: -5699372126919611447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_31
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 615
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3652fe47788275c10800000000000000
+      internalID: 2042145518283335011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_32
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 614
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a480718da772c80800000000000000
+      internalID: -8347568315789981178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_33
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 603
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2fcaa971d9108c90800000000000000
+      internalID: -7169702219293733077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_34
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 596
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c56788d059c6a2800800000000000000
+      internalID: 588402088758244956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_35
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 606
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28d55e224ca72110800000000000000
+      internalID: 1236146022981687342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_36
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 592
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6481d0ad2993efd70800000000000000
+      internalID: 9078757201711798342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_37
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 596
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03003a61d1ffe020800000000000000
+      internalID: 2373381410379531019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_38
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 594
+        width: 36
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6214984966aeb7460800000000000000
+      internalID: 7240638552227791142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_39
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 593
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cd759100a6081b0800000000000000
+      internalID: -5656404583319610280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_40
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 581
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c70aae6d87caa7c0800000000000000
+      internalID: -4059212703860127805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_41
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 580
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4ec806761f46930800000000000000
+      internalID: 4135695784136729855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_42
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 584
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d496fd653b862cfb0800000000000000
+      internalID: -4629022347517531827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_43
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 416
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40b25bd878457710800000000000000
+      internalID: 1690336919060394059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_44
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 440
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d1d78e65796c910800000000000000
+      internalID: 1857338295860403561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_45
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 418
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921ba4592b59609c0800000000000000
+      internalID: -3961314227984355031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_46
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 416
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bec0e0f5415a7e20800000000000000
+      internalID: 3349078633739243184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_47
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 438
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751a747cab46ebeb0800000000000000
+      internalID: -4702210207558164137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_48
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 416
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43eec6480a6ca5cd0800000000000000
+      internalID: -2568522244742648268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_49
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 420
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fde1e1cf584e390800000000000000
+      internalID: -7789954137560522878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_50
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 416
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb7c333a67171a40800000000000000
+      internalID: 5338761628164586494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_51
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 435
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bff3b7854fe9b5d0800000000000000
+      internalID: -3046140591030927437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_52
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 412
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6e56fed3641234b0800000000000000
+      internalID: -5462280978871984534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_53
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 432
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6485e1953885cc8e0800000000000000
+      internalID: -1671864040502175674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_54
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 425
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77050a06d8f21f640800000000000000
+      internalID: 5111919336300236919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_55
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 382
+        width: 31
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbeeb2161a5642c40800000000000000
+      internalID: 5486621989838515899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_56
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 419
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee3feefffad81130800000000000000
+      internalID: 3537818300328132333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_57
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 417
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98532bfa193467fa0800000000000000
+      internalID: -5803376776823294583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_58
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 413
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5363a7137bd4fbea0800000000000000
+      internalID: -5854875541353908683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_59
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 388
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3896e6a57d3799890800000000000000
+      internalID: -7450796739735426685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_60
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 423
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4d2a777944c7f70800000000000000
+      internalID: 9186292757266879715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_61
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 393
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a47bfb98f1ad540800000000000000
+      internalID: 5033370210027391515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_62
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 416
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f82cd900ed01730800000000000000
+      internalID: 3967915365941546775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_63
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 408
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9593e482afe128f20800000000000000
+      internalID: 3423332726521870681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_64
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 325
+        width: 79
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba42f8d3c20c4cc0800000000000000
+      internalID: -3725599751560607051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_65
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 383
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8662d93f9ad7ac50800000000000000
+      internalID: 6676545350004795023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_66
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 385
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc072d015843bdc50800000000000000
+      internalID: 6690999417506525389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_67
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 391
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db48aa4130733d260800000000000000
+      internalID: 7121095922174035133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_68
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 374
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dfc5b156dcc8ad70800000000000000
+      internalID: 9054712271694319575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_69
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 337
+        width: 76
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9319d87e07192ff0800000000000000
+      internalID: -60491769068317796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_70
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 382
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6d1859c02288170800000000000000
+      internalID: 8180826160561772277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_71
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 383
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f734d339b09f3c0800000000000000
+      internalID: -4325413240096719003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_72
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 388
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf2bef35dbfa5a10800000000000000
+      internalID: 1899107086209068988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_73
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 338
+        width: 72
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65461cb37f64809c0800000000000000
+      internalID: -3960837844598954922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_74
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 382
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87982c31a119a72a0800000000000000
+      internalID: -6738914351219832456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_75
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 381
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952438d130abf1b30800000000000000
+      internalID: 4260328295058588249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_76
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 384
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd30a9ffa46aa4970800000000000000
+      internalID: 8739980867911943133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_77
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 340
+        width: 69
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3f19574880e02e0800000000000000
+      internalID: -2157777806462684218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_78
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 382
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb5b690166ce9370800000000000000
+      internalID: 8331314480754154447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_79
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 387
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30ae48afd621c3b0800000000000000
+      internalID: -5494067328372006853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_80
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 363
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7e194c21a1339b80800000000000000
+      internalID: -8389307112558616966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_81
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 367
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65d397d7e35af3f0800000000000000
+      internalID: -866287723096058518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_82
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 371
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc165989f6cc0ab0800000000000000
+      internalID: -5040435107881149185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_83
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 374
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885265a8c79e38650800000000000000
+      internalID: 6234083030317016456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_84
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 358
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5c65de5a7b27aa0800000000000000
+      internalID: -6164663016637413910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_85
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 354
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e88cb872864c7e30800000000000000
+      internalID: 4502551253648967905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_86
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 341
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d0920aff53aec30800000000000000
+      internalID: 4389380158845947231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_87
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 352
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a974c1325485a60800000000000000
+      internalID: 7662950783071525499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_88
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 359
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7925d2feb35f8b0800000000000000
+      internalID: -5119119502993090640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_89
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 343
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bec0aede07390d40800000000000000
+      internalID: 5551028552714997430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_90
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 354
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03917a1651ca4b9f0800000000000000
+      internalID: -453548454624945872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_91
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 347
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0f2416bcb3aed30800000000000000
+      internalID: 4461444125560074452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_92
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 356
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78c7d2bd7b55d340800000000000000
+      internalID: 4887913566010067068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_93
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 349
+        width: 33
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81be68d4a5ca841b0800000000000000
+      internalID: -5672094226825417960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_94
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 339
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eacd6c01b58c3680800000000000000
+      internalID: -8773990978560341278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_95
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 325
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c47e759340ee82b0800000000000000
+      internalID: -5580276307389942590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_96
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 339
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec816486924562f0800000000000000
+      internalID: -980304129649701656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_97
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 345
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5100fc042ae2820800000000000000
+      internalID: 2895430009680303562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_98
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 325
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f3ab5207d970d60800000000000000
+      internalID: 7856421179965980457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_99
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 342
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bce9ddf844618670800000000000000
+      internalID: 8539216633130511537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_100
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 343
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d65d8e9d803f6110800000000000000
+      internalID: 1256276205868242642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_101
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 346
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8fbcc6d4965c910800000000000000
+      internalID: 1857006202618902714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_102
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 326
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7a4714ed43f4240800000000000000
+      internalID: 4778095858848933885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_103
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 328
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48704431d62427280800000000000000
+      internalID: -9047095665191811196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_104
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 331
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03bd58cbbe3ee99f0800000000000000
+      internalID: -459679510325503184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_105
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 333
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d49b7d432ccc140800000000000000
+      internalID: 4741378039927623064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_106
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 335
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9375c1a56bfe7670800000000000000
+      internalID: 8538538357465379738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_107
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 337
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53431445c39e6e230800000000000000
+      internalID: 3667875391860716597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_108
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 168
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e36df6e05e75bf0800000000000000
+      internalID: -335547797047198190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_109
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 174
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba554d7bf2f11e1c0800000000000000
+      internalID: -4476262264821492309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_110
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 167
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa75d45a2123e9450800000000000000
+      internalID: 6097366001170339759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_111
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 166
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 422b76ae50d72bc30800000000000000
+      internalID: 4373695652491145764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_112
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 126
+        width: 87
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b6cd2d3b947aa40800000000000000
+      internalID: 5379349316602981221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_113
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 165
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc7d044129cad890800000000000000
+      internalID: -7432407090308744005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_114
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 163
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6accb165aca88a710800000000000000
+      internalID: 1704765060592422054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_115
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 116
+        width: 70
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e678460d0834e6c10800000000000000
+      internalID: 2048649101031278446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_116
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 149
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9750f28f3d29550800000000000000
+      internalID: 6166223902717868516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_117
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 160
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be6a2cb8c22de4c0800000000000000
+      internalID: -4256707827249549648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_118
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 158
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5eb14fa5454f87d0800000000000000
+      internalID: -2914034268290040227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_119
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 155
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa7723edde68cc30800000000000000
+      internalID: 4379872536895650549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_120
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 85
+        width: 65
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b60fd9bdc8843940800000000000000
+      internalID: 5274991480725767864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_121
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 122
+        width: 35
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2110a123f290700800000000000000
+      internalID: 506988325287039649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_122
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 95
+        width: 26
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a0089035c1adeb20800000000000000
+      internalID: 3165363981407223976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_123
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 86
+        width: 61
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ce236450c1bd530800000000000000
+      internalID: 3880726312887970860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_124
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 121
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db2db4e2af52cd80800000000000000
+      internalID: -8231912015652901932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_125
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 130
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49130653611f3af0800000000000000
+      internalID: -414593522352318132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_126
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 88
+        width: 57
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f48dd4088958ed0800000000000000
+      internalID: -2412354348557775056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_127
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 126
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed133254f70ee8a90800000000000000
+      internalID: -7309658307950333474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_128
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 119
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a8b205af551bb60800000000000000
+      internalID: 7760078166511291011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_129
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 90
+        width: 54
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f85cdc40da5770d0800000000000000
+      internalID: -3425169140902766351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_130
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 130
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350cdcd154b360030800000000000000
+      internalID: 3460518531719610451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_131
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 126
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee38ce0fcacc4f430800000000000000
+      internalID: 3815899827438126062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_132
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 118
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4485d945456b83280800000000000000
+      internalID: -9063293776770017212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_133
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 91
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18fcd87632e58d390800000000000000
+      internalID: -7793375649010430079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_134
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 105
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87f0fef2310b3570800000000000000
+      internalID: 8447346844600694667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_135
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 107
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ae0d6f4043004e0800000000000000
+      internalID: -2017555437136582133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_136
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 109
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2aaafb230f3a870800000000000000
+      internalID: 8693055806509851309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_137
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 111
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a0bdcd3aa4effc0800000000000000
+      internalID: -3459245396128495051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_138
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 92
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113bffa0855039af0800000000000000
+      internalID: -390962866951310575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_139
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 94
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 357beec1ee22ccbf0800000000000000
+      internalID: -302828668857698477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_140
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 97
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21d6736c21eeb300800000000000000
+      internalID: 269900608452350253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_141
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 99
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ef12a1a385314b0800000000000000
+      internalID: -5470932115755237758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_142
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 90
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5ad25a1c054a680800000000000000
+      internalID: -8744775783816518157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_143
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 71
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3938259d29c82570800000000000000
+      internalID: 8442218699119147327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_144
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 72
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380e5e2a9ac237400800000000000000
+      internalID: 320649105567506563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_145
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 73
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7141f6200ae13fd0800000000000000
+      internalID: -2363851043018555012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkBurst_146
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 75
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d92810b793d859b0800000000000000
+      internalID: -5091086730294449707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      InkBurst_0: -1228484599828373591
+      InkBurst_1: 5762976211944889901
+      InkBurst_10: 3468251449066860638
+      InkBurst_100: 1256276205868242642
+      InkBurst_101: 1857006202618902714
+      InkBurst_102: 4778095858848933885
+      InkBurst_103: -9047095665191811196
+      InkBurst_104: -459679510325503184
+      InkBurst_105: 4741378039927623064
+      InkBurst_106: 8538538357465379738
+      InkBurst_107: 3667875391860716597
+      InkBurst_108: -335547797047198190
+      InkBurst_109: -4476262264821492309
+      InkBurst_11: 1851186481771755596
+      InkBurst_110: 6097366001170339759
+      InkBurst_111: 4373695652491145764
+      InkBurst_112: 5379349316602981221
+      InkBurst_113: -7432407090308744005
+      InkBurst_114: 1704765060592422054
+      InkBurst_115: 2048649101031278446
+      InkBurst_116: 6166223902717868516
+      InkBurst_117: -4256707827249549648
+      InkBurst_118: -2914034268290040227
+      InkBurst_119: 4379872536895650549
+      InkBurst_12: 148105517529248921
+      InkBurst_120: 5274991480725767864
+      InkBurst_121: 506988325287039649
+      InkBurst_122: 3165363981407223976
+      InkBurst_123: 3880726312887970860
+      InkBurst_124: -8231912015652901932
+      InkBurst_125: -414593522352318132
+      InkBurst_126: -2412354348557775056
+      InkBurst_127: -7309658307950333474
+      InkBurst_128: 7760078166511291011
+      InkBurst_129: -3425169140902766351
+      InkBurst_13: -123184293162546180
+      InkBurst_130: 3460518531719610451
+      InkBurst_131: 3815899827438126062
+      InkBurst_132: -9063293776770017212
+      InkBurst_133: -7793375649010430079
+      InkBurst_134: 8447346844600694667
+      InkBurst_135: -2017555437136582133
+      InkBurst_136: 8693055806509851309
+      InkBurst_137: -3459245396128495051
+      InkBurst_138: -390962866951310575
+      InkBurst_139: -302828668857698477
+      InkBurst_14: 6048260367667285891
+      InkBurst_140: 269900608452350253
+      InkBurst_141: -5470932115755237758
+      InkBurst_142: -8744775783816518157
+      InkBurst_143: 8442218699119147327
+      InkBurst_144: 320649105567506563
+      InkBurst_145: -2363851043018555012
+      InkBurst_146: -5091086730294449707
+      InkBurst_15: -826889044848255596
+      InkBurst_16: -2424305718227639061
+      InkBurst_17: -5429685621238390296
+      InkBurst_18: 3866085018932891844
+      InkBurst_19: 6760270982261378107
+      InkBurst_2: -706419210576024891
+      InkBurst_20: 186153876280636606
+      InkBurst_21: 671046109219027799
+      InkBurst_22: -7100734441614015130
+      InkBurst_23: 4342515783423593608
+      InkBurst_24: 4287867458913716698
+      InkBurst_25: 4260724116892535502
+      InkBurst_26: 2786038870665892339
+      InkBurst_27: 5025384444004862334
+      InkBurst_28: 3948277523312295260
+      InkBurst_29: 1358024442281994862
+      InkBurst_3: -8432083355632331450
+      InkBurst_30: -5699372126919611447
+      InkBurst_31: 2042145518283335011
+      InkBurst_32: -8347568315789981178
+      InkBurst_33: -7169702219293733077
+      InkBurst_34: 588402088758244956
+      InkBurst_35: 1236146022981687342
+      InkBurst_36: 9078757201711798342
+      InkBurst_37: 2373381410379531019
+      InkBurst_38: 7240638552227791142
+      InkBurst_39: -5656404583319610280
+      InkBurst_4: 7337734664408751107
+      InkBurst_40: -4059212703860127805
+      InkBurst_41: 4135695784136729855
+      InkBurst_42: -4629022347517531827
+      InkBurst_43: 1690336919060394059
+      InkBurst_44: 1857338295860403561
+      InkBurst_45: -3961314227984355031
+      InkBurst_46: 3349078633739243184
+      InkBurst_47: -4702210207558164137
+      InkBurst_48: -2568522244742648268
+      InkBurst_49: -7789954137560522878
+      InkBurst_5: 467720806955635020
+      InkBurst_50: 5338761628164586494
+      InkBurst_51: -3046140591030927437
+      InkBurst_52: -5462280978871984534
+      InkBurst_53: -1671864040502175674
+      InkBurst_54: 5111919336300236919
+      InkBurst_55: 5486621989838515899
+      InkBurst_56: 3537818300328132333
+      InkBurst_57: -5803376776823294583
+      InkBurst_58: -5854875541353908683
+      InkBurst_59: -7450796739735426685
+      InkBurst_6: 2229893350622672902
+      InkBurst_60: 9186292757266879715
+      InkBurst_61: 5033370210027391515
+      InkBurst_62: 3967915365941546775
+      InkBurst_63: 3423332726521870681
+      InkBurst_64: -3725599751560607051
+      InkBurst_65: 6676545350004795023
+      InkBurst_66: 6690999417506525389
+      InkBurst_67: 7121095922174035133
+      InkBurst_68: 9054712271694319575
+      InkBurst_69: -60491769068317796
+      InkBurst_7: 2183015053396940668
+      InkBurst_70: 8180826160561772277
+      InkBurst_71: -4325413240096719003
+      InkBurst_72: 1899107086209068988
+      InkBurst_73: -3960837844598954922
+      InkBurst_74: -6738914351219832456
+      InkBurst_75: 4260328295058588249
+      InkBurst_76: 8739980867911943133
+      InkBurst_77: -2157777806462684218
+      InkBurst_78: 8331314480754154447
+      InkBurst_79: -5494067328372006853
+      InkBurst_8: 63422010666688385
+      InkBurst_80: -8389307112558616966
+      InkBurst_81: -866287723096058518
+      InkBurst_82: -5040435107881149185
+      InkBurst_83: 6234083030317016456
+      InkBurst_84: -6164663016637413910
+      InkBurst_85: 4502551253648967905
+      InkBurst_86: 4389380158845947231
+      InkBurst_87: 7662950783071525499
+      InkBurst_88: -5119119502993090640
+      InkBurst_89: 5551028552714997430
+      InkBurst_9: -7729925501598116337
+      InkBurst_90: -453548454624945872
+      InkBurst_91: 4461444125560074452
+      InkBurst_92: 4887913566010067068
+      InkBurst_93: -5672094226825417960
+      InkBurst_94: -8773990978560341278
+      InkBurst_95: -5580276307389942590
+      InkBurst_96: -980304129649701656
+      InkBurst_97: 2895430009680303562
+      InkBurst_98: 7856421179965980457
+      InkBurst_99: 8539216633130511537
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

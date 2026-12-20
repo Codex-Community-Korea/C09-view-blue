@@ -1,0 +1,2057 @@
+fileFormatVersion: 2
+guid: 3e9e7668e1186db4f9f63031015d956b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5325031098866256513
+    second: ShieldBreak_0
+  - first:
+      213: -57340421085897111
+    second: ShieldBreak_1
+  - first:
+      213: -7890848625153892035
+    second: ShieldBreak_2
+  - first:
+      213: -4957296257823499242
+    second: ShieldBreak_3
+  - first:
+      213: -8909212147416714358
+    second: ShieldBreak_4
+  - first:
+      213: 1234407929257360863
+    second: ShieldBreak_5
+  - first:
+      213: -1098394288455314219
+    second: ShieldBreak_6
+  - first:
+      213: 2332087972194899920
+    second: ShieldBreak_7
+  - first:
+      213: -6311416598072137691
+    second: ShieldBreak_8
+  - first:
+      213: 3170232967769236014
+    second: ShieldBreak_9
+  - first:
+      213: 7516105721272537595
+    second: ShieldBreak_10
+  - first:
+      213: 2149832002435872428
+    second: ShieldBreak_11
+  - first:
+      213: -297046969203785945
+    second: ShieldBreak_12
+  - first:
+      213: -1488743185559789319
+    second: ShieldBreak_13
+  - first:
+      213: -7243749992116979535
+    second: ShieldBreak_14
+  - first:
+      213: -5772311974525722213
+    second: ShieldBreak_15
+  - first:
+      213: -4382458695454010496
+    second: ShieldBreak_16
+  - first:
+      213: -4886591904610589097
+    second: ShieldBreak_17
+  - first:
+      213: -3232028895230456190
+    second: ShieldBreak_18
+  - first:
+      213: 8627837923049489792
+    second: ShieldBreak_19
+  - first:
+      213: 6771412808400371226
+    second: ShieldBreak_20
+  - first:
+      213: -4823056435883053401
+    second: ShieldBreak_21
+  - first:
+      213: -5124098337074939263
+    second: ShieldBreak_22
+  - first:
+      213: -7041560979399683755
+    second: ShieldBreak_23
+  - first:
+      213: -7479491045089771355
+    second: ShieldBreak_24
+  - first:
+      213: -87246970078373584
+    second: ShieldBreak_25
+  - first:
+      213: -3889119220411710763
+    second: ShieldBreak_26
+  - first:
+      213: -6832072563900379317
+    second: ShieldBreak_27
+  - first:
+      213: -3679391137607906105
+    second: ShieldBreak_28
+  - first:
+      213: 8554077719519716330
+    second: ShieldBreak_29
+  - first:
+      213: 2605497330010947572
+    second: ShieldBreak_30
+  - first:
+      213: -7831305892503213924
+    second: ShieldBreak_31
+  - first:
+      213: -7291541581320089934
+    second: ShieldBreak_32
+  - first:
+      213: -8525302946499670278
+    second: ShieldBreak_33
+  - first:
+      213: 8441964648416660543
+    second: ShieldBreak_34
+  - first:
+      213: 2163169790367201047
+    second: ShieldBreak_35
+  - first:
+      213: -4877805632129331239
+    second: ShieldBreak_36
+  - first:
+      213: 5382021589654168228
+    second: ShieldBreak_37
+  - first:
+      213: -1331195417887590412
+    second: ShieldBreak_38
+  - first:
+      213: 7923854273628054238
+    second: ShieldBreak_39
+  - first:
+      213: -383369073675361745
+    second: ShieldBreak_40
+  - first:
+      213: -880976835486058549
+    second: ShieldBreak_41
+  - first:
+      213: -2243155830971642292
+    second: ShieldBreak_42
+  - first:
+      213: 3587633615101513537
+    second: ShieldBreak_43
+  - first:
+      213: 7904004216320432974
+    second: ShieldBreak_44
+  - first:
+      213: -2017120919012044580
+    second: ShieldBreak_45
+  - first:
+      213: 8502873452770988659
+    second: ShieldBreak_46
+  - first:
+      213: -1070277745947120399
+    second: ShieldBreak_47
+  - first:
+      213: -288569665220366085
+    second: ShieldBreak_48
+  - first:
+      213: -691283208572651678
+    second: ShieldBreak_49
+  - first:
+      213: -8337531194912331810
+    second: ShieldBreak_50
+  - first:
+      213: 7077990304171988027
+    second: ShieldBreak_51
+  - first:
+      213: 1334176051279385299
+    second: ShieldBreak_52
+  - first:
+      213: 2588052033332055182
+    second: ShieldBreak_53
+  - first:
+      213: 5051817090115490921
+    second: ShieldBreak_54
+  - first:
+      213: -5455805342428470022
+    second: ShieldBreak_55
+  - first:
+      213: 7595168720294517089
+    second: ShieldBreak_56
+  - first:
+      213: 6101425424053760810
+    second: ShieldBreak_57
+  - first:
+      213: -3773761500321877749
+    second: ShieldBreak_58
+  - first:
+      213: -6075222086589660142
+    second: ShieldBreak_59
+  - first:
+      213: 4676206190674887004
+    second: ShieldBreak_60
+  - first:
+      213: 715474227731264531
+    second: ShieldBreak_61
+  - first:
+      213: -6379985733229916893
+    second: ShieldBreak_62
+  - first:
+      213: 3311538528126429310
+    second: ShieldBreak_63
+  - first:
+      213: -8017912862334163922
+    second: ShieldBreak_64
+  - first:
+      213: -4920821636030917312
+    second: ShieldBreak_65
+  - first:
+      213: -511501924998270738
+    second: ShieldBreak_66
+  - first:
+      213: 835710894581892932
+    second: ShieldBreak_67
+  - first:
+      213: -8542117786745120023
+    second: ShieldBreak_68
+  - first:
+      213: -6953312208672401563
+    second: ShieldBreak_69
+  - first:
+      213: -4617475578838455331
+    second: ShieldBreak_70
+  - first:
+      213: 3896018988933916130
+    second: ShieldBreak_71
+  - first:
+      213: -615219282831968563
+    second: ShieldBreak_72
+  - first:
+      213: -5901560623962431310
+    second: ShieldBreak_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShieldBreak_0
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 572
+        width: 141
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ac4d9329f46e940800000000000000
+      internalID: 5325031098866256513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_1
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 712
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e57e9d039443ff0800000000000000
+      internalID: -57340421085897111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_2
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 707
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31a251abf21e7290800000000000000
+      internalID: -7890848625153892035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_3
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 585
+        width: 125
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c9e028155243bb0800000000000000
+      internalID: -4957296257823499242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_4
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 667
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83b1a441ce1c5480800000000000000
+      internalID: -8909212147416714358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_5
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 678
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd7f43b87f712110800000000000000
+      internalID: 1234407929257360863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_6
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 691
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d49d45d638b1c0f0800000000000000
+      internalID: -1098394288455314219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_7
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 623
+        width: 75
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d753af97ad3d5020800000000000000
+      internalID: 2332087972194899920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_8
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 666
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528e76a1b085968a0800000000000000
+      internalID: -6311416598072137691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_9
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 615
+        width: 81
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e222e1b661eeefb20800000000000000
+      internalID: 3170232967769236014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_10
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 616
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf11bbad4529e4860800000000000000
+      internalID: 7516105721272537595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_11
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 630
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6f4ffd0dcb5dd10800000000000000
+      internalID: 2149832002435872428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_12
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 601
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f7007fa5da0ebf0800000000000000
+      internalID: -297046969203785945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_13
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 603
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0eceed5fbe65be0800000000000000
+      internalID: -1488743185559789319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_14
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 603
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b8f02ed2c7097b90800000000000000
+      internalID: -7243749992116979535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_15
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 604
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9129a997d0a4efa0800000000000000
+      internalID: -5772311974525722213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_16
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 605
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08354a629016e23c0800000000000000
+      internalID: -4382458695454010496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_17
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 586
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756e2639d865f2cb0800000000000000
+      internalID: -4886591904610589097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_18
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 592
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e8df308d68523d0800000000000000
+      internalID: -3232028895230456190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_19
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 601
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0854207f0ec3cb770800000000000000
+      internalID: 8627837923049489792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_20
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 587
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1efb30a214e8fd50800000000000000
+      internalID: 6771412808400371226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_21
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 595
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae6787a9bf011db0800000000000000
+      internalID: -4823056435883053401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_22
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 587
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a7a7806bb83e8b0800000000000000
+      internalID: -5124098337074939263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_23
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 588
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55151a6d899574e90800000000000000
+      internalID: -7041560979399683755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_24
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 576
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a085b4c582833890800000000000000
+      internalID: -7479491045089771355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_25
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 571
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039dfbcc7590acef0800000000000000
+      internalID: -87246970078373584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_26
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 581
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2473aaca2170ac0800000000000000
+      internalID: -3889119220411710763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_27
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 570
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f8605733a9f21a0800000000000000
+      internalID: -6832072563900379317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_28
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 575
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc092d214d20fcc0800000000000000
+      internalID: -3679391137607906105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_29
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 569
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae36e0d4d5036b670800000000000000
+      internalID: 8554077719519716330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_30
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 404
+        width: 47
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fff7826406982420800000000000000
+      internalID: 2605497330010947572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_31
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 458
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c982ce568cc915390800000000000000
+      internalID: -7831305892503213924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_32
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 457
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be0d64609d3fca90800000000000000
+      internalID: -7291541581320089934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_33
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 408
+        width: 45
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afecb4f932a00b980800000000000000
+      internalID: -8525302946499670278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_34
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 457
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cc74bce12e72570800000000000000
+      internalID: 8441964648416660543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_35
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 458
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71771bf967f150e10800000000000000
+      internalID: 2163169790367201047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_36
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 445
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df088d0f9d8e4cb0800000000000000
+      internalID: -4877805632129331239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_37
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 413
+        width: 45
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a2e1d0ee18c0ba40800000000000000
+      internalID: 5382021589654168228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_38
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 457
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7be2602d4a68de0800000000000000
+      internalID: -1331195417887590412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_39
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 457
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed2af8fba7f27fd60800000000000000
+      internalID: 7923854273628054238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_40
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 431
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22a5b1dbdffdaaf0800000000000000
+      internalID: -383369073675361745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_41
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 449
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc771895c3426c3f0800000000000000
+      internalID: -880976835486058549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_42
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 416
+        width: 41
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ec61f08a5bed0e0800000000000000
+      internalID: -2243155830971642292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_43
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 435
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f406cc3c5d9c130800000000000000
+      internalID: 3587633615101513537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_44
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 433
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b18f025f9a0bd60800000000000000
+      internalID: 7904004216320432974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_45
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 316
+        width: 102
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd01749163fb104e0800000000000000
+      internalID: -2017120919012044580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_46
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 431
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372938aea56400670800000000000000
+      internalID: 8502873452770988659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_47
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 433
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fce0d58f0c9521f0800000000000000
+      internalID: -1070277745947120399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_48
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 356
+        width: 55
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0369b1b6bcefbf0800000000000000
+      internalID: -288569665220366085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_49
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 357
+        width: 55
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267b5d995911866f0800000000000000
+      internalID: -691283208572651678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_50
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 380
+        width: 50
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed723876d832b4c80800000000000000
+      internalID: -8337531194912331810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_51
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 358
+        width: 45
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3494db4ea21a3260800000000000000
+      internalID: 7077990304171988027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_52
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 359
+        width: 43
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d25754cc02f38210800000000000000
+      internalID: 1334176051279385299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_53
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 392
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c0cfabc9b9ae320800000000000000
+      internalID: 2588052033332055182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_54
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 389
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964d496b0e8ab1640800000000000000
+      internalID: 5051817090115490921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_55
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 386
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af46fd872f51944b0800000000000000
+      internalID: -5455805342428470022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_56
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 341
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169105ec5b5776960800000000000000
+      internalID: 7595168720294517089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_57
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 335
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23f240b81e9ca450800000000000000
+      internalID: 6101425424053760810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_58
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 323
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01f442e8e7e0abc0800000000000000
+      internalID: -3773761500321877749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_59
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 328
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214473d33b970bba0800000000000000
+      internalID: -6075222086589660142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_60
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 317
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51c8ab31c835e040800000000000000
+      internalID: 4676206190674887004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_61
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 188
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3147ed5f400ede900800000000000000
+      internalID: 715474227731264531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_62
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 200
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d45ca37ccb577a0800000000000000
+      internalID: -6379985733229916893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_63
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 172
+        width: 35
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78eefcfeb2f4fd20800000000000000
+      internalID: 3311538528126429310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_64
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 187
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2469808bb6aab090800000000000000
+      internalID: -8017912862334163922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_65
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 167
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045125d2bcab5bbb0800000000000000
+      internalID: -4920821636030917312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_66
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 162
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0bc8295b7c6e8f0800000000000000
+      internalID: -511501924998270738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_67
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 127
+        width: 40
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4474a7e71aa099b00800000000000000
+      internalID: 835710894581892932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_68
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 126
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ead28b812d447980800000000000000
+      internalID: -8542117786745120023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_69
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 154
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567d1bde26fd08f90800000000000000
+      internalID: -6953312208672401563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_70
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 128
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddbea4cec6e6befb0800000000000000
+      internalID: -4617475578838455331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_71
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 126
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e52591e0a0711630800000000000000
+      internalID: 3896018988933916130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_72
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 128
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc674d3625d4677f0800000000000000
+      internalID: -615219282831968563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldBreak_73
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 121
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0694c51e1791ea0800000000000000
+      internalID: -5901560623962431310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShieldBreak_0: 5325031098866256513
+      ShieldBreak_1: -57340421085897111
+      ShieldBreak_10: 7516105721272537595
+      ShieldBreak_11: 2149832002435872428
+      ShieldBreak_12: -297046969203785945
+      ShieldBreak_13: -1488743185559789319
+      ShieldBreak_14: -7243749992116979535
+      ShieldBreak_15: -5772311974525722213
+      ShieldBreak_16: -4382458695454010496
+      ShieldBreak_17: -4886591904610589097
+      ShieldBreak_18: -3232028895230456190
+      ShieldBreak_19: 8627837923049489792
+      ShieldBreak_2: -7890848625153892035
+      ShieldBreak_20: 6771412808400371226
+      ShieldBreak_21: -4823056435883053401
+      ShieldBreak_22: -5124098337074939263
+      ShieldBreak_23: -7041560979399683755
+      ShieldBreak_24: -7479491045089771355
+      ShieldBreak_25: -87246970078373584
+      ShieldBreak_26: -3889119220411710763
+      ShieldBreak_27: -6832072563900379317
+      ShieldBreak_28: -3679391137607906105
+      ShieldBreak_29: 8554077719519716330
+      ShieldBreak_3: -4957296257823499242
+      ShieldBreak_30: 2605497330010947572
+      ShieldBreak_31: -7831305892503213924
+      ShieldBreak_32: -7291541581320089934
+      ShieldBreak_33: -8525302946499670278
+      ShieldBreak_34: 8441964648416660543
+      ShieldBreak_35: 2163169790367201047
+      ShieldBreak_36: -4877805632129331239
+      ShieldBreak_37: 5382021589654168228
+      ShieldBreak_38: -1331195417887590412
+      ShieldBreak_39: 7923854273628054238
+      ShieldBreak_4: -8909212147416714358
+      ShieldBreak_40: -383369073675361745
+      ShieldBreak_41: -880976835486058549
+      ShieldBreak_42: -2243155830971642292
+      ShieldBreak_43: 3587633615101513537
+      ShieldBreak_44: 7904004216320432974
+      ShieldBreak_45: -2017120919012044580
+      ShieldBreak_46: 8502873452770988659
+      ShieldBreak_47: -1070277745947120399
+      ShieldBreak_48: -288569665220366085
+      ShieldBreak_49: -691283208572651678
+      ShieldBreak_5: 1234407929257360863
+      ShieldBreak_50: -8337531194912331810
+      ShieldBreak_51: 7077990304171988027
+      ShieldBreak_52: 1334176051279385299
+      ShieldBreak_53: 2588052033332055182
+      ShieldBreak_54: 5051817090115490921
+      ShieldBreak_55: -5455805342428470022
+      ShieldBreak_56: 7595168720294517089
+      ShieldBreak_57: 6101425424053760810
+      ShieldBreak_58: -3773761500321877749
+      ShieldBreak_59: -6075222086589660142
+      ShieldBreak_6: -1098394288455314219
+      ShieldBreak_60: 4676206190674887004
+      ShieldBreak_61: 715474227731264531
+      ShieldBreak_62: -6379985733229916893
+      ShieldBreak_63: 3311538528126429310
+      ShieldBreak_64: -8017912862334163922
+      ShieldBreak_65: -4920821636030917312
+      ShieldBreak_66: -511501924998270738
+      ShieldBreak_67: 835710894581892932
+      ShieldBreak_68: -8542117786745120023
+      ShieldBreak_69: -6953312208672401563
+      ShieldBreak_7: 2332087972194899920
+      ShieldBreak_70: -4617475578838455331
+      ShieldBreak_71: 3896018988933916130
+      ShieldBreak_72: -615219282831968563
+      ShieldBreak_73: -5901560623962431310
+      ShieldBreak_8: -6311416598072137691
+      ShieldBreak_9: 3170232967769236014
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

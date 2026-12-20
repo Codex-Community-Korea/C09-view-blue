@@ -25,7 +25,7 @@ public sealed partial class ExpansionBoard
             wedges[i]=Resources.Load<Texture2D>("InkUI/Radial/"+"QWE"[i]);
     }
 
-    bool Button(Rect r,string label,Face face=Face.Normal,int size=23)
+    bool Button(Rect r,string label,Face face=Face.Normal,int size=23,Glyph glyph=Glyph.None)
     {
         bool hover=GUI.enabled && r.Contains(Event.current.mousePosition);
         bool disabled=face==Face.Disabled;
@@ -50,6 +50,14 @@ public sealed partial class ExpansionBoard
         {
             Rect text=r;
             text.y-=r.height*(face==Face.Pressed ? .01f : .055f);
+            if (glyph!=Glyph.None)
+            {
+                float diameter=r.height*.87f;
+                type.fontSize=size;
+                float width=type.CalcSize(new GUIContent(label)).x;
+                Icon(symbols[(int)glyph],text.center-Vector2.right*(width*.5f+3),diameter);
+                text.x+=diameter*.5f;
+            }
             Text(text,label,size,Navy,true);
         }
         bool enabled=GUI.enabled;

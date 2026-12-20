@@ -1,0 +1,1511 @@
+fileFormatVersion: 2
+guid: 6aad74f060c8d3949aefc5e65424dcc9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 570627104168334074
+    second: CoinPop_0
+  - first:
+      213: -7647656418113272884
+    second: CoinPop_1
+  - first:
+      213: 5157353172277162426
+    second: CoinPop_2
+  - first:
+      213: 5015078162271034439
+    second: CoinPop_3
+  - first:
+      213: -6536695749492830365
+    second: CoinPop_4
+  - first:
+      213: 4931383654488706650
+    second: CoinPop_5
+  - first:
+      213: -2259942438286636024
+    second: CoinPop_6
+  - first:
+      213: -404060403773233936
+    second: CoinPop_7
+  - first:
+      213: 404334044207627390
+    second: CoinPop_8
+  - first:
+      213: -9158579184304144394
+    second: CoinPop_9
+  - first:
+      213: -6646614458089492051
+    second: CoinPop_10
+  - first:
+      213: 7600869112819913933
+    second: CoinPop_11
+  - first:
+      213: -6293701691175367897
+    second: CoinPop_12
+  - first:
+      213: -285480731445093822
+    second: CoinPop_13
+  - first:
+      213: -3661002630655590269
+    second: CoinPop_14
+  - first:
+      213: -4889242316747074003
+    second: CoinPop_15
+  - first:
+      213: 5397776679402116192
+    second: CoinPop_16
+  - first:
+      213: -478941420638012489
+    second: CoinPop_17
+  - first:
+      213: 1245092679356318957
+    second: CoinPop_18
+  - first:
+      213: -7979799113059413802
+    second: CoinPop_19
+  - first:
+      213: 7916384173709593382
+    second: CoinPop_20
+  - first:
+      213: 3560970918672425982
+    second: CoinPop_21
+  - first:
+      213: -356743460045330834
+    second: CoinPop_22
+  - first:
+      213: -6573537891672277778
+    second: CoinPop_23
+  - first:
+      213: -5266755777870134472
+    second: CoinPop_24
+  - first:
+      213: -3662062098524097921
+    second: CoinPop_25
+  - first:
+      213: -6017788383247043740
+    second: CoinPop_26
+  - first:
+      213: 4516921383207928399
+    second: CoinPop_27
+  - first:
+      213: 17518880921538178
+    second: CoinPop_28
+  - first:
+      213: 3273143341245734108
+    second: CoinPop_29
+  - first:
+      213: -6520227814411509236
+    second: CoinPop_30
+  - first:
+      213: -5226984881108587514
+    second: CoinPop_31
+  - first:
+      213: -3381089685953490567
+    second: CoinPop_32
+  - first:
+      213: 949201861503691480
+    second: CoinPop_33
+  - first:
+      213: -5376553148929332186
+    second: CoinPop_34
+  - first:
+      213: 7644170550678432862
+    second: CoinPop_35
+  - first:
+      213: 8791834984645295193
+    second: CoinPop_36
+  - first:
+      213: 8226863960642894020
+    second: CoinPop_37
+  - first:
+      213: -6097381136209182100
+    second: CoinPop_38
+  - first:
+      213: -7173366345781952113
+    second: CoinPop_39
+  - first:
+      213: 3398568602577991093
+    second: CoinPop_40
+  - first:
+      213: 670134628344232148
+    second: CoinPop_41
+  - first:
+      213: 9140200415426436452
+    second: CoinPop_42
+  - first:
+      213: 3331702905936204361
+    second: CoinPop_43
+  - first:
+      213: 1603206377530458922
+    second: CoinPop_44
+  - first:
+      213: -6018678058642546162
+    second: CoinPop_45
+  - first:
+      213: 1260876882664886244
+    second: CoinPop_46
+  - first:
+      213: -5593256384174142957
+    second: CoinPop_47
+  - first:
+      213: -8317689162901448459
+    second: CoinPop_48
+  - first:
+      213: 3896073478944367565
+    second: CoinPop_49
+  - first:
+      213: 7825491570395358211
+    second: CoinPop_50
+  - first:
+      213: 2932568284672879362
+    second: CoinPop_51
+  - first:
+      213: -5337986186103827916
+    second: CoinPop_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CoinPop_0
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 617
+        width: 77
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af2d923f3564be700800000000000000
+      internalID: 570627104168334074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_1
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 688
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc34f1ab1011ed590800000000000000
+      internalID: -7647656418113272884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_2
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 598
+        width: 77
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab170d6a269929740800000000000000
+      internalID: 5157353172277162426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_3
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 669
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74cdbfe7403299540800000000000000
+      internalID: 5015078162271034439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_4
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 582
+        width: 64
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f8ca649ddf845a0800000000000000
+      internalID: -6536695749492830365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_5
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 650
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e87f06e4bcf6440800000000000000
+      internalID: 4931383654488706650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_6
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 642
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c4819735213a0e0800000000000000
+      internalID: -2259942438286636024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_7
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 631
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4ab4d143d746af0800000000000000
+      internalID: -404060403773233936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_8
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 568
+        width: 47
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cb793cbab7c9500800000000000000
+      internalID: 404334044207627390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_9
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 613
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ffb34091c036e080800000000000000
+      internalID: -9158579184304144394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_10
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 590
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1b99a9d5b72c3a0800000000000000
+      internalID: -6646614458089492051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_11
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 448
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc49edddf26bb7960800000000000000
+      internalID: 7600869112819913933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_12
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 394
+        width: 77
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b873748a748a8a0800000000000000
+      internalID: -6293701691175367897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_13
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 458
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a1ffb89c4c90cf0800000000000000
+      internalID: -285480731445093822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_14
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 397
+        width: 77
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380c0061181813dc0800000000000000
+      internalID: -3661002630655590269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_15
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 468
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d269b79640ce52cb0800000000000000
+      internalID: -4889242316747074003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_16
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 376
+        width: 77
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06496a09a41c8ea40800000000000000
+      internalID: 5397776679402116192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_17
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 438
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb76a2c0557a59f0800000000000000
+      internalID: -478941420638012489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_18
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 387
+        width: 77
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de40971f135774110800000000000000
+      internalID: 1245092679356318957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_19
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 410
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0dd174cfe024190800000000000000
+      internalID: -7979799113059413802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_20
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 401
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b0c739675acdd60800000000000000
+      internalID: 7916384173709593382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_21
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 413
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef367f60f2c1b6130800000000000000
+      internalID: 3560970918672425982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_22
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 402
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66ed0496b79c0bf0800000000000000
+      internalID: -356743460045330834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_23
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 420
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecbd499d1a16c4a0800000000000000
+      internalID: -6573537891672277778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_24
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 403
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83380554689b8e6b0800000000000000
+      internalID: -5266755777870134472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_25
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 396
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72bc008cedbd2dc0800000000000000
+      internalID: -3662062098524097921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_26
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 408
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463761b59558c7ca0800000000000000
+      internalID: -6017788383247043740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_27
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 389
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42897cf0145fae30800000000000000
+      internalID: 4516921383207928399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_28
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 140
+        width: 83
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ec032545d3e3000800000000000000
+      internalID: 17518880921538178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_29
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 212
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc13e9e68a8c6d20800000000000000
+      internalID: 3273143341245734108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_30
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 208
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c026163395f7385a0800000000000000
+      internalID: -6520227814411509236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_31
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 156
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c6f23c1f40677b0800000000000000
+      internalID: -5226984881108587514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_32
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 152
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971510b28d4f311d0800000000000000
+      internalID: -3381089685953490567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_33
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 164
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da211f501e3c2d00800000000000000
+      internalID: 949201861503691480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_34
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 154
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c2f02b565a265b0800000000000000
+      internalID: -5376553148929332186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_35
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 160
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ca0b38d9c851a60800000000000000
+      internalID: 7644170550678432862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_36
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 137
+        width: 73
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c72af565fd20a70800000000000000
+      internalID: 8791834984645295193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_37
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 128
+        width: 81
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c835953f21bb2270800000000000000
+      internalID: 8226863960642894020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_38
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 115
+        width: 72
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6285147920c16ba0800000000000000
+      internalID: -6097381136209182100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_39
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 150
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81cceb8055137c90800000000000000
+      internalID: -7173366345781952113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_40
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 151
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5f47d33242a2f20800000000000000
+      internalID: 3398568602577991093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_41
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 144
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8752ad4ebcc4900800000000000000
+      internalID: 670134628344232148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_42
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 147
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46dde59d9d388de70800000000000000
+      internalID: 9140200415426436452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_43
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 142
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942d67d04269c3e20800000000000000
+      internalID: 3331702905936204361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_44
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 145
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23085ac4bbbf3610800000000000000
+      internalID: 1603206377530458922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_45
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 137
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e026c29a13c597ca0800000000000000
+      internalID: -6018678058642546162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_46
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 152
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef0eb828d88f7110800000000000000
+      internalID: 1260876882664886244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_47
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 134
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a4d93f3f2c062b0800000000000000
+      internalID: -5593256384174142957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_48
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 129
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f8942d76c1a19c80800000000000000
+      internalID: -8317689162901448459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_49
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 132
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3ac43df22a11630800000000000000
+      internalID: 3896073478944367565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_50
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 124
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304aa3e3f1bb99c60800000000000000
+      internalID: 7825491570395358211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_51
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 140
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20be087415392b820800000000000000
+      internalID: 2932568284672879362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CoinPop_52
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 121
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432d65978d9abe5b0800000000000000
+      internalID: -5337986186103827916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CoinPop_0: 570627104168334074
+      CoinPop_1: -7647656418113272884
+      CoinPop_10: -6646614458089492051
+      CoinPop_11: 7600869112819913933
+      CoinPop_12: -6293701691175367897
+      CoinPop_13: -285480731445093822
+      CoinPop_14: -3661002630655590269
+      CoinPop_15: -4889242316747074003
+      CoinPop_16: 5397776679402116192
+      CoinPop_17: -478941420638012489
+      CoinPop_18: 1245092679356318957
+      CoinPop_19: -7979799113059413802
+      CoinPop_2: 5157353172277162426
+      CoinPop_20: 7916384173709593382
+      CoinPop_21: 3560970918672425982
+      CoinPop_22: -356743460045330834
+      CoinPop_23: -6573537891672277778
+      CoinPop_24: -5266755777870134472
+      CoinPop_25: -3662062098524097921
+      CoinPop_26: -6017788383247043740
+      CoinPop_27: 4516921383207928399
+      CoinPop_28: 17518880921538178
+      CoinPop_29: 3273143341245734108
+      CoinPop_3: 5015078162271034439
+      CoinPop_30: -6520227814411509236
+      CoinPop_31: -5226984881108587514
+      CoinPop_32: -3381089685953490567
+      CoinPop_33: 949201861503691480
+      CoinPop_34: -5376553148929332186
+      CoinPop_35: 7644170550678432862
+      CoinPop_36: 8791834984645295193
+      CoinPop_37: 8226863960642894020
+      CoinPop_38: -6097381136209182100
+      CoinPop_39: -7173366345781952113
+      CoinPop_4: -6536695749492830365
+      CoinPop_40: 3398568602577991093
+      CoinPop_41: 670134628344232148
+      CoinPop_42: 9140200415426436452
+      CoinPop_43: 3331702905936204361
+      CoinPop_44: 1603206377530458922
+      CoinPop_45: -6018678058642546162
+      CoinPop_46: 1260876882664886244
+      CoinPop_47: -5593256384174142957
+      CoinPop_48: -8317689162901448459
+      CoinPop_49: 3896073478944367565
+      CoinPop_5: 4931383654488706650
+      CoinPop_50: 7825491570395358211
+      CoinPop_51: 2932568284672879362
+      CoinPop_52: -5337986186103827916
+      CoinPop_6: -2259942438286636024
+      CoinPop_7: -404060403773233936
+      CoinPop_8: 404334044207627390
+      CoinPop_9: -9158579184304144394
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
