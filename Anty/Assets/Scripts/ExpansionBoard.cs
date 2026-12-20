@@ -14,7 +14,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Navy, Blue, new Color32(199,55,46,255), new Color32(18,130,99,255),
         new Color32(224,132,23,255), new Color32(114,65,164,255), new Color32(197,54,127,255)
     };
-    enum Page { Menu, Help, Settings, Records, Match, Result }
+    enum Page { Menu, Help, Settings, Records, Match, Result, Multiplayer }
     Page page;
     Difficulty difficulty=Difficulty.Normal;
     static readonly Difficulty[] Levels={Difficulty.Easy,Difficulty.Normal,Difficulty.Hard};
@@ -24,7 +24,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     };
     static readonly string[] TeamColors={"","파랑","빨강","초록","주황","보라","분홍"};
     Expansion game;
-    Colony Me => game.Stats(1);
+    Colony Me => game.Stats(localSeat);
     Texture2D paper;
     Texture2D titleArt, termite;
     readonly Color32[] pixels = new Color32[Width*Height];
@@ -75,12 +75,12 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     void Guide()
     {
         if (Me.Deadline>0) Hint(5,"15초 안에 1 · 2 · 3으로 증강 선택! R은 금화를 써서 다시 뽑습니다.");
-        else if (Me.Losses>0 || game.Area<50) Hint(6,"본진 함락, 개미 전멸, 24칸 미만이면 탈락합니다.");
-        else if (game.Idle<game.Ants(1)) Hint(1,"돌아오면 내 땅이 됩니다. 지나간 실선을 적에게 들키지 마세요.");
+        else if (Me.Losses>0 || MyArea<50) Hint(6,"본진 함락, 개미 전멸, 24칸 미만이면 탈락합니다.");
+        else if (MyIdle<game.Ants(localSeat)) Hint(1,"돌아오면 내 땅이 됩니다. 지나간 실선을 적에게 들키지 마세요.");
         else if (Me.Ink>=70) Hint(3,"금화로 강화하세요. Q는 개미, W는 속도, E는 길이입니다.");
         if ((history.hints&16)==0)
             foreach (var trip in game.Trips)
-                if (trip.Player!=1 && trip.Progress>1 && new Rect(Vector2.zero,Board.size).Contains(Center(trip.Path[0])))
+                if (trip.Player!=localSeat && trip.Progress>1 && new Rect(Vector2.zero,Board.size).Contains(Center(trip.Path[0])))
                 { Hint(4,"적의 실선을 끊으면 처치 보상 25 금화를 받습니다."); break; }
     }
     MatchHistory history;
@@ -140,25 +140,40 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void OnApplicationFocus(bool focused) { if (!focused) StopDrawing(); }
 
+    bool suspended;
+    void OnApplicationPause(bool paused)
+    {
+        if (page!=Page.Match || paused==suspended) return;
+        suspended=paused;
+        if (paused) StopDrawing();
+        sound.Play(paused ? Cue.Pause : Cue.Resume);
+    }
+
     void StartMatch()
     {
-        matchSeed=seed==0 ? System.Environment.TickCount : seed;
-        game=new Expansion(matchSeed,speed,maxLength,difficulty);
+        matchSeed=Online ? room.Seed : seed==0 ? System.Environment.TickCount : seed;
+        game=Online ? new Expansion(matchSeed,room.Speed,room.Limit,room.Level)
+            : new Expansion(matchSeed,speed,maxLength,difficulty);
         elapsed=flash=0;
         BindCommands();
-        matchId=history.Begin();
+        matchId=Online ? null : history.Begin();
         magnification=1.45f;
-        Cell home=game.StartCell(1);
+        Cell home=game.StartCell(localSeat);
         focus=new Vector2(home.X,home.Y);
         ClampFocus();
-        Hint(0,"파란 땅에서 선을 그려 복귀하세요. 마지막 개미가 나가면 본진이 무방비가 됩니다.");
+        if (Online)
+        {
+            notice=$"내 색상은 {TeamColors[localSeat]}입니다. 내 땅에서 선을 그려 복귀하세요.";
+            flash=Time.time+4;
+        }
+        else Hint(0,"파란 땅에서 선을 그려 복귀하세요. 마지막 개미가 나가면 본진이 무방비가 됩니다.");
         watching=false;
         confirming=false;
         endTick=0;
         page=Page.Match;
-        sound.SetTheme(AntyAudio.Theme.March);
+        suspended=false;
+        sound.StartMatch();
         Paint();
-        sound.Play(Cue.Click);
     }
 
     void Feedback(string message,Cue cue)
@@ -170,72 +185,109 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Purchase(Upgrade item)
     {
-        if (game.Buy(1,item))
+        if (Online) { room.Submit(Order.Buy,(int)item); return; }
+        Bought(item,game.Buy(1,item));
+    }
+
+    void Bought(Upgrade item,bool success)
+    {
+        if (success)
         {
             boughtUntil[(int)item]=Time.time+.4f;
             affordableUntil[(int)item]=0;
             Feedback(keys[(int)item]+" 강화 완료",Cue.Upgrade);
         }
-        else Feedback("금화가 부족해요",Cue.Cancel);
+        else Feedback("금화가 부족해요",Cue.NoGold);
     }
 
     void Pick(int slot)
     {
+        if (Online) { room.Submit(Order.Choose,slot); return; }
         Card card=Me.Option(slot);
-        if (game.Choose(1,slot)) Feedback(Names[(int)card],Cue.Augment);
+        if (!game.Choose(1,slot)) return;
+        Chosen(card);
+    }
+
+    void Chosen(Card card)
+    {
+        sound.Countdown(0,0);
+        Feedback(Names[(int)card],Cue.Augment);
     }
 
     void Roll()
     {
-        if (game.Reroll(1)) { dealtAt=Time.time; sound.Play(Cue.AugmentOffer); }
-        else Feedback("금화가 부족해요",Cue.Cancel);
+        if (Online) { room.Submit(Order.Reroll); return; }
+        if (game.Reroll(1)) Deal(true);
+        else Feedback("금화가 부족해요",Cue.NoGold);
+    }
+
+    void Deal(bool rerolled)
+    {
+        dealtAt=Time.time;
+        int tier=0;
+        for (int i=0;i<3;i++) tier=Mathf.Max(tier,(int)Me.Option(i)/6);
+        if (rerolled) sound.Play(Cue.Reroll,tier==0 ? 1 : .45f);
+        if (tier>0) sound.Play(tier==2 ? Cue.Legendary : Cue.Rare);
+        else if (!rerolled) sound.Play(Cue.AugmentOffer);
     }
 
     void Update()
     {
         sound.Battlefield(0,false,false);
         var k=Keyboard.current;
+        if (UpdateRoom(k)) return;
         if (page!=Page.Match)
         {
             if (page==Page.Result)
             {
                 if (Time.time<showResultsAt) return;
-                sound.Finish(game.Winner==1 ? AntyAudio.Result.Victory : IsDraw ? AntyAudio.Result.Draw : AntyAudio.Result.Defeat);
+                sound.Finish(game.Winner==localSeat ? AntyAudio.Result.Victory : IsDraw ? AntyAudio.Result.Draw : AntyAudio.Result.Defeat);
             }
             else sound.SetTheme(AntyAudio.Theme.Title);
             if (page==Page.Menu) SelectDifficulty(k,Mouse.current);
+            if (Online)
+            {
+                if (k?.escapeKey.wasPressedThisFrame==true) LeaveRoom();
+                return;
+            }
             if (page!=Page.Settings && k?.enterKey.wasPressedThisFrame==true) StartMatch();
             else if (page!=Page.Menu && k?.escapeKey.wasPressedThisFrame==true)
             { sound.Play(Cue.Back); page=Page.Menu; }
             return;
         }
-        int previous=game.Area, losses=Me.Losses, kills=Me.Kills, deadline=Me.Deadline;
-        elapsed+=Time.deltaTime;
-        while (elapsed>=1f/30 && !game.Finished)
+        if (suspended) return;
+        int previous=MyArea, losses=Me.Losses, kills=Me.Kills, deadline=Me.Deadline;
+        int idle=MyIdle, ants=game.Ants(localSeat);
+        bool threatened=game.Threat(localSeat)!=null;
+        siteChanged=repelled=false;
+        AdvanceMatch();
+        if (Online && !watching && game.Ants(localSeat)==0)
         {
-            game.Think();
-            game.Tick();
-            elapsed-=1f/30;
-            if (!watching && (game.Finished || game.Ants(1)==0)) break;
+            watching=true;
+            endTick=game.Ticks;
+            finalArea=MyArea;
+            sound.Countdown(0,0);
+            StopDrawing();
         }
         if (revision!=game.Revision) Paint();
-        sound.SetTheme(game.Alive<=2 || game.Ticks>=5400 ? AntyAudio.Theme.Final :
-            game.Ticks>=1800 ? AntyAudio.Theme.Rush : AntyAudio.Theme.March);
-        if (game.Finished || (!watching && game.Ants(1)==0))
+        if (game.Finished || (!watching && game.Ants(localSeat)==0))
         {
             if (!watching)
             {
-                history.Record(matchId,matchSeed,game);
-                finalArea=game.Area;
+                if (!Online) history.Record(matchId,matchSeed,game);
+                finalArea=MyArea;
                 endTick=game.Ticks;
             }
             StopDrawing();
+            sound.StopMatch();
             page=Page.Result;
             showResultsAt=Time.time+.5f;
             for (int site=1;site<=6;site++) showResultsAt=Mathf.Max(showResultsAt,fallingUntil[site]);
             if (Me.Losses>losses) sound.Play(Cue.AntLost);
             return;
         }
+        bool incoming=game.Threat(localSeat)!=null;
+        sound.MatchMusic(game.Ticks/30f+elapsed,game.Alive,watching,!watching && incoming && MyIdle==0);
         var mouse=Mouse.current;
         if (mouse!=null && Application.isFocused)
         {
@@ -245,15 +297,19 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             if (!radial && Board.Contains(pointer)) Pan(mouse);
         }
         if (watching) return;
-        bool marching=game.Idle<game.Ants(1), incoming=game.Threat(1)!=null;
+        bool marching=MyIdle<game.Ants(localSeat);
         sound.Battlefield(0,marching,incoming);
+        sound.Countdown(Me.Deadline,game.Ticks);
         UpdateOffers();
         Guide();
-        if (deadline==0 && Me.Deadline!=0) { dealtAt=Time.time; sound.Play(Cue.AugmentOffer); }
+        if (deadline==0 && Me.Deadline!=0) Deal(false);
         if (deadline>0 && Me.Deadline==0) Feedback("증강 자동 선택",Cue.Augment);
-        if (Me.Losses>losses) Feedback("개미를 잃었어요!",Cue.AntLost);
+        if (repelled && !siteChanged) Feedback("침공 저지 · 방어 개미 교환",Cue.RaidStopped);
+        else if (Me.Losses>losses) Feedback("개미를 잃었어요!",Cue.AntLost);
         else if (Me.Kills>kills) Feedback("흔적 끊기 성공!",Cue.Cut);
-        else if (game.Area>previous) sound.Play(Cue.Claim);
+        else if (!siteChanged && idle==0 && MyIdle>0 && game.Ants(localSeat)==ants && (threatened || MyArea<=previous))
+            sound.Play(Cue.Return);
+        else if (!siteChanged && MyArea>previous) sound.Play(Cue.Claim);
         if (Me.Kills>kills) sound.Coin(.68f);
         if (!Application.isFocused || HandleWheel(k)) return;
         if (k!=null)
@@ -322,6 +378,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Fill(new Rect(0,0,Screen.width,Screen.height),Navy);
         GUI.matrix=Matrix4x4.TRS(Margin,Quaternion.identity,new Vector3(Zoom,Zoom,1));
         if (page==Page.Menu || page==Page.Help) Menu();
+        else if (page==Page.Multiplayer) MultiplayerMenu();
         else if (page==Page.Settings) Settings();
         else if (page==Page.Records) Records();
         else if (page==Page.Result && Time.time>=showResultsAt) Results();
@@ -356,7 +413,9 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             var r=LevelRect(i);
             if (Button(r,LevelName(level),selected ? Face.Highlight : Face.Normal,24)) difficulty=level;
         }
-        if (Button(new Rect(600,524,546,60),"게임 시작    Enter",Face.Confirm,33,Glyph.Play)) StartMatch();
+        if (Button(new Rect(600,524,269,60),"혼자 하기  Enter",Face.Confirm,25,Glyph.Play)) StartMatch();
+        if (Button(new Rect(877,524,269,60),"멀티플레이",Face.Highlight,26,Glyph.Spectate))
+        { page=Page.Multiplayer; roomError=""; }
         if (Button(new Rect(600,602,269,46),"조작 방법",Face.Normal,24,Glyph.Help)) page=Page.Help;
         if (Button(new Rect(877,602,269,46),"경기 기록",Face.Normal,24,Glyph.Stats))
         { page=Page.Records; historyPage=0; confirming=false; }
@@ -375,7 +434,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Text(new Rect(710,545,450,65),"휠 확대·축소   /   가장자리 이동",22,Blue);
         {
             string[] help={
-                "01   파란 땅에서 드래그하고 돌아오면 개미가 출발합니다. 놓거나 Esc로 취소하세요.",
+                "01   내 땅에서 드래그하고 돌아오면 개미가 출발합니다. 놓거나 Esc로 취소하세요.",
                 "02   적 거점을 좌클릭하면 가장 가까운 본진이나 전초기지에서 자동으로 침공합니다.",
                 "03   본진 함락 시 반경 12셀의 적 땅과 전초기지를 얻습니다. 모든 거점이 개미를 공유합니다.",
                 "04   Space를 누르고 방향을 골라 놓거나 Q 개미, W 속도, E 길이로 강화하세요.",
@@ -397,18 +456,19 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Match()
     {
-        Text(new Rect(20,10,280,48),$"흰개미지옥   {Clock(game.Ticks)}",27,Paper);
+        string heading=Online ? "내 색상 "+TeamColors[localSeat] : "흰개미지옥";
+        Text(new Rect(20,10,196,48),$"{heading}   {Clock(game.Ticks)}",Online?21:27,Paper);
         Text(new Rect(213,10,90,48),LevelName(game.Level),20,Gold,true);
-        Text(new Rect(305,10,375,48),$"생존 {game.Alive}/6   영토 {game.Area} ({100f*game.Area/game.Playable:0.0}%)",23,Paper);
+        Text(new Rect(305,10,375,48),$"생존 {game.Alive}/6   영토 {MyArea} ({100f*MyArea/game.Playable:0.0}%)",23,Paper);
         Text(new Rect(680,10,300,48),$"다음 증강  {30-game.Ticks/30%30}초",26,Gold);
         Icon(coin,new Vector2(1020,33),46);
-        Text(new Rect(1046,10,228,48),$"금화 {(int)Me.Ink}  +{game.Rate(1):0.0}/초",22,Gold);
+        Text(new Rect(1046,10,228,48),$"금화 {(int)Me.Ink}  +{game.Rate(localSeat):0.0}/초",22,Gold);
         GUI.BeginGroup(Board);
         if (Event.current.type==EventType.Repaint)
         {
             DrawMap();
             foreach (var trip in game.Trips)
-                if (!trip.IsRaid && trip.Player==1) Preview(trip);
+                if (!trip.IsRaid && trip.Player==localSeat) Preview(trip);
             Production();
         }
         GUI.EndGroup();
@@ -425,17 +485,24 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         if (watching)
         {
             Text(new Rect(1000,114,260,36),"관전 중",34,Paper);
+            if (Online)
+            {
+                ExitOnline();
+                return;
+            }
             if (Button(new Rect(1000,150,255,60),"다시 시작",Face.Highlight,23,Glyph.Replay)) StartMatch();
             if (Button(new Rect(1000,225,255,60),"메뉴",Face.Normal,23,Glyph.Home)) page=Page.Menu;
             return;
         }
         bool enabled=GUI.enabled;
         GUI.enabled=enabled && !radial;
-        if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",confirming ? Face.Cancel : Face.Normal,18,Glyph.Home))
+        if (Online) ExitOnline();
+        else if (Button(new Rect(1000,670,260,36),confirming?"다시 눌러 경기 중단":"메뉴로 돌아가기",confirming ? Face.Cancel : Face.Normal,18,Glyph.Home))
         {
             if (confirming)
             {
                 history.Save();
+                sound.StopMatch();
                 page=Page.Menu;
                 GUI.enabled=enabled;
                 return;
@@ -445,14 +512,14 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         if (Me.Deadline>0) DrawOffers();
         else
         {
-            Text(new Rect(1000,116,265,38),$"대기 {game.Idle}/{game.Ants(1)}   처치 {Me.Kills}   손실 {Me.Losses}",19,Paper);
-            string[] actions={ $"{game.Ants(1)} → {game.Ants(1)+1}",
-                $"{game.Speed(1):0.#} → {game.Speed(1)+1.5:0.#}",
-                $"{game.Limit(1)} → {game.Limit(1)+4}" };
+            Text(new Rect(1000,116,265,38),$"대기 {MyIdle}/{game.Ants(localSeat)}   처치 {Me.Kills}   손실 {Me.Losses}",19,Paper);
+            string[] actions={ $"{game.Ants(localSeat)} → {game.Ants(localSeat)+1}",
+                $"{game.Speed(localSeat):0.#} → {game.Speed(localSeat)+1.5:0.#}",
+                $"{game.Limit(localSeat)} → {game.Limit(localSeat)+4}" };
             for (int i=0;i<3;i++)
             {
                 var item=(Upgrade)i;
-                double price=game.Price(1,item);
+                double price=game.Price(localSeat,item);
                 float pop=Mathf.Sin(Mathf.Clamp01((boughtUntil[i]-Time.time)/.4f)*Mathf.PI);
                 float pulse=Mathf.Clamp01(affordableUntil[i]-Time.time);
                 Rect r=new(1000,173+i*99,260,88);
@@ -505,13 +572,14 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             }
             markers.Add((Board.position+ant,heading,trip.Player));
         }
-        for (int id=2;id<=6;id++)
+        for (int id=1;id<=6;id++)
         {
+            if (id==localSeat) continue;
             var sketch=game.Drawing(id);
             for (int j=1;j<sketch.Count;j+=2)
                 Stroke(Center(sketch[j-1]),Center(sketch[j]),Color.Lerp(Ink[id],Paper,.25f),4,j);
         }
-        if (Targeting && game.Idle>0 && game.RaidPath(hoverBase) is { } line)
+        if (Targeting && MyIdle>0 && game.RaidPath(hoverBase,localSeat) is { } line)
         {
             for (int i=1;i<line.Count;i+=3)
             {
@@ -521,8 +589,8 @@ public sealed partial class ExpansionBoard : MonoBehaviour
                 Stroke(from,to,Gold,3,i);
             }
         }
-        for (int i=1;i<game.Draft.Count;i++)
-            Stroke(Center(game.Draft[i-1]),Center(game.Draft[i]),Blue,Mathf.Max(4,Scale),i);
+        for (int i=1;i<MyDraft.Count;i++)
+            Stroke(Center(MyDraft[i-1]),Center(MyDraft[i]),Ink[localSeat],Mathf.Max(4,Scale),i);
     }
 
     readonly System.Collections.Generic.List<(Vector2 position,float heading,int player)> markers=new();

@@ -4,7 +4,7 @@ using static Anty.Expansion;
 public sealed partial class ExpansionBoard
 {
     readonly Texture2D[] walk=new Texture2D[4], props=new Texture2D[4], upgrades=new Texture2D[3];
-    Texture2D graph, nest, coin, reroll, pen, shield, exposed, target, alert, stroke, gauge, flag;
+    Texture2D playmap, nest, coin, reroll, pen, shield, exposed, target, alert, stroke, gauge, flag;
     readonly RenderTexture[] flags=new RenderTexture[7];
     RenderTexture territory, arc;
     Material inkMaterial;
@@ -14,7 +14,8 @@ public sealed partial class ExpansionBoard
 
     void LoadInk()
     {
-        graph=Art("World/GraphPaper");
+        playmap=Resources.Load<Texture2D>("Playmap");
+        if (!playmap) playmap=Art("World/GraphPaper");
         nest=Art("World/Nest");
         flag=Art("World/Flag");
         props[0]=Art("World/Eraser");
@@ -60,6 +61,7 @@ public sealed partial class ExpansionBoard
 
     void OnDestroy()
     {
+        room?.Dispose();
         Destroy(paper);
         Destroy(inkMaterial);
         Destroy(arc);
@@ -81,8 +83,24 @@ public sealed partial class ExpansionBoard
         Rect view=new(Vector2.zero,Board.size);
         Vector2 size=Board.size/Scale;
         Rect uv=new((focus.x-size.x/2)/Width,(focus.y-size.y/2)/Height,size.x/Width,size.y/Height);
-        float crop=(float)Width*graph.height/(Height*graph.width);
-        GUI.DrawTextureWithTexCoords(view,graph,new Rect((1-crop)*.5f+uv.x*crop,uv.y,uv.width*crop,uv.height));
+        // Keep the candy houses proportional. Fit the plain biscuit centre to the board.
+        const float edge=.22f;
+        float side=edge*Height*playmap.width/(Width*playmap.height);
+        DrawStrip(0,side,0,edge);
+        DrawStrip(side,1-side,edge,1-edge);
+        DrawStrip(1-side,1,1-edge,1);
+
+        void DrawStrip(float left,float right,float u,float end)
+        {
+            // Overlap two screen pixels to cover IMGUI rounding at fractional zoom.
+            float pad=2/(Zoom*Width*Scale);
+            float a=Mathf.Max(uv.xMin,left-pad), b=Mathf.Min(uv.xMax,right+pad);
+            if (a>=b) return;
+            float ratio=(end-u)/(right-left);
+            float x=(a-uv.x)*Width*Scale;
+            GUI.DrawTextureWithTexCoords(new Rect(x,0,(b-a)*Width*Scale,view.height),playmap,
+                new Rect(u+(a-left)*ratio,uv.y,(b-a)*ratio,uv.height));
+        }
         GUI.DrawTextureWithTexCoords(view,territory,uv);
         for (int i=0;i<game.Obstacles.Count;i++)
         {

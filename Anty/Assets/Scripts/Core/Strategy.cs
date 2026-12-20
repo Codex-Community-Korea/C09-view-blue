@@ -105,11 +105,12 @@ namespace Anty
         readonly int[] risk = new int[Width*Height];
 
         // Called once per tick before simulation. AI-only tests also control seat 1.
-        public void Think(int first = 2)
+        public void Think(int first = 2, int humans = 0)
         {
             if (Finished) return;
             for (int id=first;id<=6;id++)
             {
+                if ((humans & (1<<id))!=0) continue;
                 if (Threat(id)!=null && Available(id)<=1) plans[id].points.Clear();
                 AdvanceSketch(id);
                 if (ants[id]==0 || Ticks < decisions[id]) continue;
@@ -172,7 +173,7 @@ namespace Anty
             for (int other=1;other<=6;other++)
                 if (other!=id)
                 {
-                    foreach (var cell in other==1 && drawingPlayer==1 ? draft : plans[other].points)
+                    foreach (var cell in lastHumans==0 && other==1 && drawingPlayer==1 ? draft : plans[other].points)
                         risk[cell.Index]=-2;
                 }
             Style style=profiles[id];

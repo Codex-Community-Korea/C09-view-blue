@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using Anty;
 using Cue = AntyAudio.Cue;
 
@@ -39,6 +39,8 @@ public sealed partial class ExpansionBoard
     {
         bool hover=GUI.enabled && r.Contains(Event.current.mousePosition);
         bool disabled=face==Face.Disabled;
+        if (hover && disabled && Event.current.type==EventType.MouseDown && Event.current.button==0)
+            Feedback("금화가 부족해요",Cue.NoGold);
         if (hover && !disabled)
         {
             HoverSound(r);
@@ -75,8 +77,13 @@ public sealed partial class ExpansionBoard
         GUI.enabled=enabled && !disabled;
         bool clicked=GUI.Button(r,GUIContent.none,GUIStyle.none);
         GUI.enabled=enabled;
-        if (clicked && label.Length>0)
-            sound.Play(glyph is Glyph.Home or Glyph.Close or Glyph.Back ? Cue.Back : Cue.Click);
+        if (clicked && label.Length>0 && glyph is not (Glyph.Play or Glyph.Replay))
+        {
+            if (glyph is Glyph.Home or Glyph.Close or Glyph.Back) sound.Play(Cue.Back);
+            else if (glyph is Glyph.Help or Glyph.Stats or Glyph.Settings || page==Page.Records && face==Face.Confirm)
+                sound.Play(Cue.PageTurn);
+            else sound.Play(Cue.Click);
+        }
         return clicked;
     }
 
@@ -98,7 +105,7 @@ public sealed partial class ExpansionBoard
         {
             var center=radialCenter+wheelIcons[i]*(size/768);
             bool selected=i==selection;
-            double price=game.Price(1,(Upgrade)i);
+            double price=game.Price(localSeat,(Upgrade)i);
             bool canBuy=Me.Ink>=price;
             float iconSize=(selected ? 185 : 164)*size/768;
             Icon(upgrades[i],center-new Vector2(0,14),iconSize);
@@ -107,7 +114,7 @@ public sealed partial class ExpansionBoard
             Icon(coin,new Vector2(priceX-21,center.y+48),24);
             Text(new Rect(priceX-13,center.y+36,54,24),$"{price:0}",18,canBuy ? Navy : Ink[2],true);
         }
-        string hint=selection<0 ? "취소" : Me.Ink>=game.Price(1,(Upgrade)selection) ? "구매" : "부족";
+        string hint=selection<0 ? "취소" : Me.Ink>=game.Price(localSeat,(Upgrade)selection) ? "구매" : "부족";
         Text(Square(radialCenter,70),hint,21,hint=="부족" ? Ink[2] : Navy,true);
     }
 
@@ -134,7 +141,7 @@ public sealed partial class ExpansionBoard
     void CaptureEffect(int site,Vector2 p)
     {
         float remaining=capturedUntil[site]-Time.time;
-        if (remaining<=0 || watching || game.SiteOwner(site)!=1 || !Board.Contains(p+Board.position)) return;
+        if (remaining<=0 || watching || game.SiteOwner(site)!=localSeat || !Board.Contains(p+Board.position)) return;
         float t=Mathf.Clamp01((1.6f-remaining)/.7f);
         if (t<1)
             for (int i=0;i<10;i++)
@@ -144,7 +151,7 @@ public sealed partial class ExpansionBoard
                 offset.y+=40*t*t-28*t;
                 if (Board.Contains(p+offset+Board.position)) Icon(coin,p+offset+Board.position,23*(1-t));
             }
-        if (!radial && !Drawing && game.Threat(1)==null)
+        if (!radial && !Drawing && game.Threat(localSeat)==null)
             Bubble(p+Board.position-Vector2.up*(NestSize+15),"전초기지 확보!","영토 · 생산량 증가",false);
     }
 }

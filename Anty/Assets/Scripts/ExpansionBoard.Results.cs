@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using static Anty.Expansion;
 
 public sealed partial class ExpansionBoard
@@ -37,12 +37,12 @@ public sealed partial class ExpansionBoard
         if (Button(new Rect(648,450,230,65),"닫기",Face.Confirm,24,Glyph.Close)) page=Page.Menu;
     }
 
-    bool IsDraw => game.Alive==0 && game.Rank(1)==1;
+    bool IsDraw => game.Alive==0 && game.Rank(localSeat)==1;
 
     void Results()
     {
-        bool won=game.Winner==1;
-        string title=won?"최후의 군체":IsDraw?"무승부":game.Cause(1) switch
+        bool won=game.Winner==localSeat;
+        string title=won?"최후의 군체":IsDraw?"무승부":game.Cause(localSeat) switch
         {
             Defeat.Occupied=>"본진 점령당함", Defeat.Invaded=>"본진 함락",
             Defeat.NoAnts=>"개미 전멸", _=>"영토 부족"
@@ -51,8 +51,15 @@ public sealed partial class ExpansionBoard
         GUI.DrawTexture(new Rect(20,141,552,368),won?victory:IsDraw?draw:defeat,ScaleMode.ScaleToFit);
         string outcome=game.Finished ? game.Winner==0 ? "공동 탈락" : $"승자  {TeamColors[game.Winner]}" : "경기 진행 중";
         Text(new Rect(20,506,552,50),outcome,28,Gold,true);
-        if (Button(new Rect(63,569,232,70),"다시 시작",Face.Confirm,27,Glyph.Replay)) { StartMatch(); return; }
-        if (Button(new Rect(307,569,222,70),"메뉴",Face.Normal,27,Glyph.Home)) { page=Page.Menu; return; }
+        if (Online)
+        {
+            if (Button(new Rect(144,569,304,70),"방 나가기",Face.Confirm,27,Glyph.Home)) { LeaveRoom(); return; }
+        }
+        else
+        {
+            if (Button(new Rect(63,569,232,70),"다시 시작",Face.Confirm,27,Glyph.Replay)) { StartMatch(); return; }
+            if (Button(new Rect(307,569,222,70),"메뉴",Face.Normal,27,Glyph.Home)) { page=Page.Menu; return; }
+        }
         if (!game.Finished && Button(new Rect(156,644,280,56),"계속 관전",Face.Highlight,24,Glyph.Spectate))
         {
             watching=true;
@@ -63,7 +70,7 @@ public sealed partial class ExpansionBoard
         // Leave the top of the sheet free for the painted clip.
         GUI.DrawTexture(new Rect(570,4,690,690),scoreSheet,ScaleMode.ScaleToFit);
         Icon(symbols[(int)Glyph.Medal],new Vector2(684,138),85);
-        Text(new Rect(735,96,220,84),$"{game.Rank(1)}위",58,Blue);
+        Text(new Rect(735,96,220,84),$"{game.Rank(localSeat)}위",58,Blue);
         Text(new Rect(955,108,238,60),$"생존  {Clock(endTick)}",32,Navy,true);
         Fill(new Rect(645,188,540,2),Blue);
         Text(new Rect(648,204,268,50),$"최대 영토    {Me.Peak}",27,Navy);

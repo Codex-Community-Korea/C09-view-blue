@@ -1,0 +1,7 @@
+{
+    "name": "Anty.Multiplayer",
+    "references": [
+        "Anty.Core", "Unity.Collections", "Unity.Netcode.Runtime", "Unity.Networking.Transport",
+        "Unity.Services.Core", "Unity.Services.Authentication", "Unity.Services.Multiplayer"
+    ]
+}

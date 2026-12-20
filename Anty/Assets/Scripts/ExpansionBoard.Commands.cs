@@ -15,8 +15,10 @@ public sealed partial class ExpansionBoard
     readonly string[] directions={"오른쪽","우하단","아래","좌하단","왼쪽","좌상단","위","우상단"};
     readonly Cell[] coins=new Cell[3];
     int coinCount, coinSecond;
-    bool Drawing => game.Draft.Count>0;
-    bool Targeting => !watching && !radial && !Drawing && game.SiteOwner(hoverBase)>1;
+    bool siteChanged, repelled;
+    bool Drawing => MyDraft.Count>0;
+    bool Targeting => !watching && !radial && !Drawing && !penDown &&
+        game.SiteOwner(hoverBase)>0 && game.SiteOwner(hoverBase)!=localSeat;
 
     string SiteName(int site) => game.IsOutpost(site) ? "전초기지" : "본진";
 
@@ -33,7 +35,9 @@ public sealed partial class ExpansionBoard
         game.Launched+=t=>
         {
             launchPulse[t.IsRaid ? t.Source : t.Player]=Time.time+.38f;
-            if (t.Target==1) sound.Play(Cue.Invasion);
+            if (t.Target==localSeat) sound.Play(Cue.Invasion);
+            if (t.Player==localSeat && !t.IsRaid)
+                sound.Play(MyIdle==1 ? Cue.Deploy : Cue.CloseLoop);
             Trace($"P{t.Player} #{t.Serial} {(t.IsRaid ? "raid" : "expand")} target={t.Target} speed={t.Velocity:F2} eta={t.Arrival:F3}");
         };
         game.SiteCaptured+=(site,old,owner)=>
@@ -41,20 +45,27 @@ public sealed partial class ExpansionBoard
             if (site==old)
             {
                 Fall(site);
-                if (old==1 || owner==1 || watching) sound.Play(Cue.BaseFall);
+                if (old==localSeat || watching) sound.Play(Cue.BaseFall);
             }
             float reveal=Mathf.Max(Time.time,fallingUntil[site]);
             launchPulse[site]=reveal+.38f;
-            capturedUntil[site]=owner==1 ? reveal+1.6f : 0;
-            if (owner==1) Feedback("전초기지 확보 · 주변 영토 획득",Cue.Claim);
-            else if (old==1 && site!=1) Feedback("전초기지를 빼앗겼어요",Cue.BaseHit);
+            capturedUntil[site]=owner==localSeat ? reveal+1.6f : 0;
+            if (owner==localSeat || old==localSeat) siteChanged=true;
+            if (owner==localSeat) Feedback("전초기지 확보 · 주변 영토 획득",site==old ? Cue.Capture : Cue.Claim);
+            else if (old==localSeat && site!=1) Feedback("전초기지를 빼앗겼어요",Cue.BaseHit);
         };
         game.BaseResolved+=(time,id,defense,count,pairs)=>
         {
-            if (pairs>0 && (id==1 || watching)) sound.Play(Cue.BaseHit);
+            if (id==localSeat && pairs>0 && count==pairs && game.Ants(localSeat)>0) repelled=true;
+            else if (pairs>0 && (id==localSeat || watching)) sound.Play(Cue.BaseHit);
             Trace($"P{id} arrival={time:F3} defense={defense} raids={count} exchanges={pairs}");
         };
-        game.Eliminated+=(id,cause)=>Trace($"P{id} eliminated={cause}");
+        game.Eliminated+=(id,cause)=>
+        {
+            if (id!=localSeat && game.Alive>2 && game.Ants(localSeat)>0 && game.SiteOwner(id)!=localSeat)
+                sound.Play(Cue.RivalOut,.7f);
+            Trace($"P{id} eliminated={cause}");
+        };
     }
 
     [System.Diagnostics.Conditional("UNITY_EDITOR")]
@@ -66,7 +77,7 @@ public sealed partial class ExpansionBoard
 
     void StopDrawing()
     {
-        game?.Cancel();
+        EndPen();
         radial=false;
         hoverBase=0;
     }
@@ -75,7 +86,7 @@ public sealed partial class ExpansionBoard
     {
         for (int i=0;i<3;i++)
         {
-            bool now=Me.Ink>=game.Price(1,(Upgrade)i);
+            bool now=Me.Ink>=game.Price(localSeat,(Upgrade)i);
             if (now && !affordable[i]) affordableUntil[i]=Time.time+1;
             affordable[i]=now;
         }
@@ -127,32 +138,34 @@ public sealed partial class ExpansionBoard
             confirming=false;
             if (Targeting)
             {
-                if (game.Invade(hoverBase)) Feedback($"{TeamColors[game.SiteOwner(hoverBase)]} {SiteName(hoverBase)} 침공!",Cue.Invasion);
-                else Feedback(game.Idle==0 ? "대기 개미가 없어요" : "침공 경로가 없어요",Cue.Cancel);
+                if (Online) { room.Submit(Order.Raid,hoverBase); return; }
+                if (game.Invade(hoverBase)) Feedback($"{TeamColors[game.SiteOwner(hoverBase)]} {SiteName(hoverBase)} 침공!",Cue.RaidLaunch);
+                else Feedback(MyIdle==0 ? "대기 개미가 없어요" : "침공 경로가 없어요",MyIdle==0 ? Cue.NoAnt : Cue.InvalidPath);
                 return;
             }
+            if (Online) { NetworkPen(mouse,cell); return; }
             game.Begin(cell);
-            if (game.Draft.Count>0) sound.Play(Cue.PenDown);
-            else Feedback(game.Idle==0 ? "대기 개미가 없어요" : "파란 영토에서 시작하세요",Cue.Cancel);
+            if (MyDraft.Count>0) sound.Play(Cue.PenDown);
+            else Feedback(MyIdle==0 ? "대기 개미가 없어요" : "파란 영토에서 시작하세요",MyIdle==0 ? Cue.NoAnt : Cue.InvalidPath);
         }
+        if (Online) { NetworkPen(mouse,cell); return; }
         if (!mouse.leftButton.isPressed)
         {
             if (Drawing) sound.Play(Cue.Cancel);
             game.Cancel();
             return;
         }
-        int idle=game.Idle;
-        bool drawing=game.Draft.Count>0;
-        double danger=game.Limit(1)*.1;
-        bool safe=game.Remaining>danger;
+        int idle=MyIdle;
+        bool drawing=MyDraft.Count>0;
+        double danger=game.Limit(localSeat)*.1;
+        bool safe=PenLeft>danger;
         game.Drag(cell);
-        if (game.Idle<idle) sound.Play(Cue.CloseLoop);
-        else if (drawing && !Drawing)
+        if (drawing && !Drawing && MyIdle==idle)
         {
             if (game.ExceededLimit) Feedback("경로 취소 · 최대 길이를 넘었어요",Cue.Limit);
-            else Feedback("경로 취소 · 장애물과 교차 확인",Cue.Cancel);
+            else Feedback("경로 취소 · 장애물과 교차 확인",Cue.InvalidPath);
         }
-        else if (Drawing && safe && game.Remaining<=danger) sound.Play(Cue.Danger);
+        else if (Drawing && safe && PenLeft<=danger) sound.Play(Cue.Danger);
     }
 
     int HoveredBase(Cell cell)
@@ -204,7 +217,7 @@ public sealed partial class ExpansionBoard
             var count=new Rect(p.x-w/2,y,w,25);
             Fill(count,Navy);
             Fill(new Rect(count.x,count.yMax-3,count.width,3),ink);
-            Text(count,post ? $"전초기지 {idle}" : owner==1?$"{idle}/{game.Ants(1)}":idle.ToString(),post?16:20,idle==0?Gold:Paper,true);
+            Text(count,post ? $"전초기지 {idle}" : owner==localSeat?$"{idle}/{game.Ants(localSeat)}":idle.ToString(),post?16:20,idle==0?Gold:Paper,true);
             if (idle==0)
             {
                 var warning=new Rect(p.x-41,p.y+size*.32f,82,25);
@@ -232,7 +245,7 @@ public sealed partial class ExpansionBoard
 
     void PenHud()
     {
-        var incoming=game.Threat(1);
+        var incoming=game.Threat(localSeat);
         if (radial)
         {
             DrawWheel();
@@ -240,22 +253,22 @@ public sealed partial class ExpansionBoard
         }
         if (!Board.Contains(pointer) && incoming==null) return;
         Vector2 p=pointer;
-        double remaining=game.Remaining;
-        float ratio=Mathf.Clamp01((float)(remaining/game.Limit(1)));
-        Color ring=ratio<=.1f?Ink[2]:ratio<=.3f?Gold:Blue;
+        double remaining=PenLeft;
+        float ratio=Mathf.Clamp01((float)(remaining/game.Limit(localSeat)));
+        Color ring=ratio<=.1f?Ink[2]:ratio<=.3f?Gold:Ink[localSeat];
         if (Drawing) DrawGauge(p,ratio,ring);
-        string label=$"대기 {game.Idle}";
+        string label=$"대기 {MyIdle}";
         if (Drawing)
         {
             label=$"{(ratio<=.1f?"! ":"")}남은 길이 {remaining:0.#}";
-            if (game.Idle==1) label+="\n출격하면 본진 무방비";
+            if (MyIdle==1) label+="\n출격하면 본진 무방비";
         }
         else if (Targeting)
         {
-            double duration=game.RaidDuration(hoverBase);
-            label=game.Idle==0 ? "대기 개미가 없어요" : double.IsInfinity(duration) ? "침공 경로 없음" :
-                $"{SiteName(game.RaidSource(hoverBase))} → {TeamColors[game.SiteOwner(hoverBase)]} {SiteName(hoverBase)} · {duration:0.0}초";
-            if (game.Idle==1) label+="\n출격하면 본진 무방비";
+            double duration=game.RaidDuration(hoverBase,localSeat);
+            label=MyIdle==0 ? "대기 개미가 없어요" : double.IsInfinity(duration) ? "침공 경로 없음" :
+                $"{SiteName(game.RaidSource(hoverBase,localSeat))} → {TeamColors[game.SiteOwner(hoverBase)]} {SiteName(hoverBase)} · {duration:0.0}초";
+            if (MyIdle==1) label+="\n출격하면 본진 무방비";
         }
         else
         {
@@ -277,7 +290,7 @@ public sealed partial class ExpansionBoard
             var origin=Center(incoming.Path[0])-Center(incoming.Path[^1]);
             int sector=(Mathf.RoundToInt(Mathf.Atan2(origin.y,origin.x)*4/Mathf.PI)+8)%8;
             Bubble(p,$"{SiteName(incoming.Destination)} 침공!",
-                $"{directions[sector]} · 방어 {game.Idle} · {incoming.Arrival-game.Ticks/30.0:0.0}초",true);
+                $"{directions[sector]} · 방어 {MyIdle} · {incoming.Arrival-game.Ticks/30.0:0.0}초",true);
             if (!Drawing) return;
         }
         float w=Targeting?310:label.Length<7?74:256,h=label.Contains("\n")?54:29;
@@ -295,26 +308,26 @@ public sealed partial class ExpansionBoard
 
     void Production()
     {
-        if (watching || game.Area==0) return;
+        if (watching || MyArea==0) return;
         int second=game.Ticks/30;
         if (second!=coinSecond)
         {
             coinSecond=second;
             coinCount=0;
-            int target=Mathf.Clamp(1+game.Area/800,1,3);
-            int baseIndex=game.StartCell(1).Index;
+            int target=Mathf.Clamp(1+MyArea/800,1,3);
+            int baseIndex=game.StartCell(localSeat).Index;
             for (int i=0;i<600 && coinCount<target;i++)
             {
                 int index=(baseIndex+second*71+i*977)%(Width*Height);
                 Cell cell=new(index%Width,index/Width);
                 Vector2 p=Center(cell);
-                if (game.Owner(cell)!=1 || !new Rect(10,35,Board.width-20,Board.height-45).Contains(p) ||
+                if (game.Owner(cell)!=localSeat || !new Rect(10,35,Board.width-20,Board.height-45).Contains(p) ||
                     Vector2.Distance(p+Board.position,pointer)<54) continue;
                 bool busy=false;
                 for (int site=1;site<=6;site++)
                 {
                     float clearance=capturedUntil[site]>Time.time ? NestSize*1.2f : Mathf.Min(28,4*Scale);
-                    if (game.SiteOwner(site)==1 && Vector2.Distance(p,Center(game.StartCell(site)))<clearance)
+                    if (game.SiteOwner(site)==localSeat && Vector2.Distance(p,Center(game.StartCell(site)))<clearance)
                     { busy=true; break; }
                 }
                 if (busy) continue;
@@ -328,7 +341,7 @@ public sealed partial class ExpansionBoard
         if (frame>=Frames) return;
         for (int i=0;i<coinCount;i++)
         {
-            if (game.Owner(coins[i])!=1) continue;
+            if (game.Owner(coins[i])!=localSeat) continue;
             Icon(frames[(int)Fx.CoinPop,frame],Center(coins[i]),82);
         }
     }

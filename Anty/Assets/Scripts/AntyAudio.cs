@@ -7,15 +7,23 @@ public sealed class AntyAudio : MonoBehaviour
         PenDown, CloseLoop, Cancel, Limit, Danger,
         AntLost, Invasion, BaseHit, BaseFall, ShieldBlock,
         AugmentOffer, Coin1, Coin2, Coin3, Hover, Click, Back,
-        Claim, Cut, Upgrade, Augment
+        Claim, Cut, Upgrade, Augment,
+        Deploy, Return, RaidLaunch, NoAnt, InvalidPath,
+        RaidStopped, Capture, RivalOut, LastTwo,
+        NoGold, Reroll, Rare, Legendary,
+        MatchStart, Pause, Resume, PageTurn
     }
     public enum Theme { Title, March, Rush, Final }
     public enum Result { Victory, Defeat, Draw }
-    const string Root="InkAudio/";
+    const string Root="Music/InkAudio/", Final="InkFinal/";
     static readonly string[] Tracks={"InkTrilogy","InkMarch","InkRush","LastStand"};
-    readonly AudioClip[] clips=new AudioClip[(int)Cue.Augment+1];
-    readonly float[] last=new float[(int)Cue.Augment+1];
+    readonly AudioClip[] clips=new AudioClip[(int)Cue.PageTurn+1];
+    readonly float[] last=new float[(int)Cue.PageTurn+1];
     AudioSource current, previous, effects, penSlow, penFast, feet, jingle;
+    AudioSource countdown, heartbeat, room, transition, duel;
+    AudioClip marchToRush, rushToStand;
+    int countingDeadline;
+    bool urgent, duelAnnounced;
     AudioSource[] channels;
     float fade, outgoing, musicGain=1, penGain, fastMix, footGain;
     float penSpeed, lastCoin=-1;
@@ -36,7 +44,7 @@ public sealed class AntyAudio : MonoBehaviour
         source.playOnAwake=false;
         source.loop=loop;
         source.volume=0;
-        if (path!=null) source.clip=Load(Root+path);
+        if (path!=null) source.clip=Load(path);
         return source;
     }
 
@@ -45,29 +53,45 @@ public sealed class AntyAudio : MonoBehaviour
         current=Source(true);
         previous=Source(true);
         effects=Source();
-        penSlow=Source(true,"01_Draw/PenSlow_Loop");
-        penFast=Source(true,"01_Draw/PenFast_Loop");
-        feet=Source(true,"02_Battle/Feet_Loop");
+        penSlow=Source(true,Root+"01_Draw/PenSlow_Loop");
+        penFast=Source(true,Root+"01_Draw/PenFast_Loop");
+        feet=Source(true,Root+"02_Battle/Feet_Loop");
         jingle=Source();
-        channels=new[]{current,previous,effects,penSlow,penFast,feet,jingle};
+        countdown=Source(false,Final+"04_Flow/Countdown10");
+        heartbeat=Source(true,Final+"06_Ambience/Heartbeat_Loop");
+        room=Source(true,Final+"06_Ambience/PaperRoom_Loop");
+        transition=Source();
+        marchToRush=Load(Final+"05_Music/MarchToRush");
+        rushToStand=Load(Final+"05_Music/RushToStand");
+        duel=Source(false,Final+"05_Music/FinalDuel");
+        channels=new[]{current,previous,effects,penSlow,penFast,feet,jingle,countdown,heartbeat,room,transition,duel};
         Effects=.48f;
-        for (int i=0;i<clips.Length;i++)
+        LoadCues(Cue.PenDown,Cue.Danger,Root+"01_Draw/");
+        LoadCues(Cue.AntLost,Cue.ShieldBlock,Root+"02_Battle/");
+        LoadCues(Cue.AugmentOffer,Cue.Coin3,Root+"03_Reward/");
+        LoadCues(Cue.Hover,Cue.Back,Root+"04_UI/");
+        // 05_Original is identical to the four original Music clips.
+        LoadCues(Cue.Claim,Cue.Augment,"Music/");
+        LoadCues(Cue.Deploy,Cue.InvalidPath,Final+"01_Orders/");
+        LoadCues(Cue.RaidStopped,Cue.LastTwo,Final+"02_Battle/");
+        LoadCues(Cue.NoGold,Cue.Legendary,Final+"03_Augments/");
+        LoadCues(Cue.MatchStart,Cue.PageTurn,Final+"04_Flow/");
+        SetTheme(Theme.Title);
+    }
+
+    void LoadCues(Cue first,Cue end,string folder)
+    {
+        for (int i=(int)first;i<=(int)end;i++)
         {
             last[i]=-1;
-            string folder=i<=(int)Cue.Danger ? Root+"01_Draw/" :
-                i<=(int)Cue.ShieldBlock ? Root+"02_Battle/" :
-                i<=(int)Cue.Coin3 ? Root+"03_Reward/" :
-                i<=(int)Cue.Back ? Root+"04_UI/" : "";
-            // 05_Original is identical to the four original Music clips.
             clips[i]=Load(folder+(Cue)i);
         }
-        SetTheme(Theme.Title);
     }
 
     static AudioClip Load(string path)
     {
-        var clip=Resources.Load<AudioClip>("Music/"+path);
-        if (!clip) Debug.LogWarning("Missing audio: Music/"+path);
+        var clip=Resources.Load<AudioClip>(path);
+        if (!clip) Debug.LogWarning("Missing audio: "+path);
         return clip;
     }
 
@@ -82,7 +106,8 @@ public sealed class AntyAudio : MonoBehaviour
         int next=(int)theme;
         if (selected==next) return;
         selected=next;
-        var clip=Load(Tracks[next]);
+        if (theme==Theme.Title) StopMatch();
+        var clip=Load("Music/"+Tracks[next]);
         if (!clip) return;
         (previous,current)=(current,previous);
         outgoing=fade;
@@ -91,6 +116,69 @@ public sealed class AntyAudio : MonoBehaviour
         current.volume=0;
         current.clip=clip;
         current.Play();
+    }
+
+    public void StartMatch()
+    {
+        StopMatch();
+        duelAnnounced=false;
+        SetTheme(Theme.March);
+        Play(Cue.MatchStart);
+    }
+
+    public void StopMatch()
+    {
+        Countdown(0,0);
+        urgent=false;
+        heartbeat.Stop();
+        duel.Stop();
+        transition.Stop();
+        transition.clip=null;
+    }
+
+    public void MatchMusic(float seconds,int alive,bool watching,bool undefendedRaid)
+    {
+        urgent=undefendedRaid;
+        if (alive==2 && !duelAnnounced)
+        {
+            duelAnnounced=true;
+            transition.Stop();
+            if (watching || Music<=0) Play(Cue.LastTwo);
+            else if (duel.clip) { duel.volume=Music; duel.Play(); }
+        }
+        // Anchor both pickups to the same match clock as the theme changes.
+        if (alive>2)
+        {
+            if (seconds>=58.125f && seconds<60) Pickup(marchToRush,seconds-58.125f);
+            if (seconds>=178.5f && seconds<180) Pickup(rushToStand,seconds-178.5f);
+        }
+        SetTheme(alive<=2 || seconds>=180 ? Theme.Final : seconds>=60 ? Theme.Rush : Theme.March);
+    }
+
+    void Pickup(AudioClip clip,float offset)
+    {
+        if (!clip || transition.clip==clip) return;
+        transition.clip=clip;
+        transition.time=offset;
+        transition.volume=Music;
+        transition.Play();
+    }
+
+    // The only hard deadline in a match is the local player's augment choice.
+    public void Countdown(int deadline,int ticks)
+    {
+        int left=deadline-ticks;
+        if (left<=0 || left>300)
+        {
+            if (countingDeadline!=0) countdown.Stop();
+            countingDeadline=0;
+            return;
+        }
+        if (countingDeadline==deadline || !countdown.clip) return;
+        countingDeadline=deadline;
+        countdown.volume=Effects*.42f;
+        countdown.time=(300-left)/30f;
+        countdown.Play();
     }
 
     public void Finish(Result result)
@@ -124,8 +212,9 @@ public sealed class AntyAudio : MonoBehaviour
     {
         float dt=Time.unscaledDeltaTime;
         fade=Mathf.Min(1,fade+dt/1.25f);
-        // A raid warning ducks both sides of the music crossfade by 5 dB.
-        musicGain=Mathf.MoveTowards(musicGain,results ? 0 : warning ? .56234f : 1,dt/.3f);
+        // Use the stronger attenuation when a duel and raid coincide.
+        float gain=results ? 0 : duel.isPlaying ? .398107f : warning ? .56234f : 1;
+        musicGain=Mathf.MoveTowards(musicGain,gain,dt/.3f);
         current.volume=Music*musicGain*fade;
         previous.volume=Music*musicGain*outgoing*(1-fade);
         if (fade>=1 && previous.clip)
@@ -134,6 +223,8 @@ public sealed class AntyAudio : MonoBehaviour
             previous.clip=null;
         }
         if (results && musicGain==0 && current.isPlaying) current.Stop();
+        Loop(room,selected==(int)Theme.Title ? Effects*.16f : 0);
+        Loop(heartbeat,urgent ? Effects*.38f : 0);
 
         penGain=Mathf.MoveTowards(penGain,penSpeed>0 ? 1 : 0,dt/.04f);
         if (penSpeed>0)

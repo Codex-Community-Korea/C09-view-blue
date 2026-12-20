@@ -4,6 +4,25 @@ using UnityEngine;
 public class InkCoreTests
 {
     [Test]
+    public void T13_InkFinalContainsAllMatchCuesAndTimedTracks()
+    {
+        foreach (string path in new[]{
+            "01_Orders/Deploy","01_Orders/Return","01_Orders/RaidLaunch","01_Orders/NoAnt","01_Orders/InvalidPath",
+            "02_Battle/RaidStopped","02_Battle/Capture","02_Battle/RivalOut","02_Battle/LastTwo",
+            "03_Augments/NoGold","03_Augments/Reroll","03_Augments/Rare","03_Augments/Legendary",
+            "04_Flow/MatchStart","04_Flow/Pause","04_Flow/Resume","04_Flow/PageTurn","04_Flow/Countdown10",
+            "05_Music/MarchToRush","05_Music/RushToStand","05_Music/FinalDuel",
+            "06_Ambience/Heartbeat_Loop","06_Ambience/PaperRoom_Loop"})
+        {
+            var clip=Resources.Load<AudioClip>("InkFinal/"+path);
+            Assert.IsNotNull(clip,path);
+            Assert.Greater(clip.length,0,path);
+            if (path.EndsWith("Countdown10")) Assert.AreEqual(10,clip.length,.01,path);
+            if (path.EndsWith("FinalDuel")) Assert.AreEqual(6,clip.length,.01,path);
+        }
+    }
+
+    [Test]
     public void T13_InkAudioCuesLoopsAndJinglesAreAvailable()
     {
         foreach (string path in new[]{
@@ -88,6 +107,10 @@ public class InkCoreTests
     [Test]
     public void T13_BoardTexturesAndShaderAreAvailable()
     {
+        var map=Resources.Load<Texture2D>("Playmap");
+        Assert.IsNotNull(map);
+        Assert.Greater(map.width,map.height);
+        Assert.AreEqual(TextureWrapMode.Clamp,map.wrapMode);
         string[] paths={
             "Units/Walk_00","Units/Walk_01","Units/Walk_02","Units/Walk_03",
             "World/GraphPaper","World/Nest","World/Flag","World/Eraser","World/Pin","World/InkSpot","World/Tear",
