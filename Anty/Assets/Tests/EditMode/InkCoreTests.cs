@@ -4,6 +4,27 @@ using UnityEngine;
 public class InkCoreTests
 {
     [Test]
+    public void T09_T13_EveryAugmentHasArtInItsTier()
+    {
+        string[] tiers={"Common","Rare","Legendary"};
+        var cards=System.Enum.GetValues(typeof(Anty.Card));
+        Assert.AreEqual(18,cards.Length);
+        foreach (string tier in tiers)
+        {
+            var frame=Resources.Load<Sprite>("InkAugments/Cards/"+tier);
+            Assert.IsNotNull(frame,tier);
+            Assert.AreEqual(2*frame.rect.height,3*frame.rect.width,tier);
+        }
+        foreach (Anty.Card card in cards)
+        {
+            int index=(int)card;
+            var icon=Resources.Load<Sprite>($"InkAugments/Icons/{tiers[index/6][0]}{index%6+1:00}");
+            Assert.IsNotNull(icon,card.ToString());
+            Assert.AreEqual(icon.rect.width,icon.rect.height,card.ToString());
+        }
+    }
+
+    [Test]
     public void T13_BoardTexturesAndShaderAreAvailable()
     {
         string[] paths={

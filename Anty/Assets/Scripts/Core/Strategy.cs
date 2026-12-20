@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace Anty
@@ -23,9 +23,6 @@ namespace Anty
             };
         }
         readonly int[] decisions = new int[7];
-        readonly int[] targets = new int[7];
-        readonly double[] drawn = new double[7];
-        readonly RaidLine candidate = new();
         public enum Style { Balanced, Expansionist, Aggressive, Defensive, Economic }
         readonly Style[] profiles={Style.Balanced,Style.Balanced,Style.Expansionist,Style.Aggressive,
             Style.Defensive,Style.Economic,Style.Balanced};
@@ -38,40 +35,18 @@ namespace Anty
         }
         readonly Sketch[] plans={null,new(),new(),new(),new(),new(),new()};
         public IReadOnlyList<Cell> Drawing(int id) => plans[id].points;
-        void DrawAttack(int id)
-        {
-            int target=targets[id];
-            if (target==0) return;
-            if (ants[id]==0 || ants[target]==0 || Available(id)==0 || Threat(id)!=null)
-            {
-                CancelRaid(id);
-                targets[id]=0;
-                return;
-            }
-            Cell a=starts[id], b=starts[target];
-            double fraction=(drawn[id]+=PenSpeed)/Cell.Distance(a,b);
-            if (fraction>=1)
-            {
-                FinishRaid(b,id);
-                targets[id]=0;
-                return;
-            }
-            Cell p=new(a.X+(int)Math.Round((b.X-a.X)*fraction),a.Y+(int)Math.Round((b.Y-a.Y)*fraction));
-            if (!DragRaid(p,id)) targets[id]=0;
-        }
-
         bool PlanAttack(int id)
         {
             if (!hasBases || Threat(id)!=null) return false;
             int best=0;
             double priority=0;
-            for (int enemy=1;enemy<=6;enemy++)
+            for (int site=1;site<=6;site++)
             {
-                if (enemy==id || ants[enemy]==0) continue;
-                double distance=Cell.Distance(starts[id],starts[enemy]);
-                if (distance>Limit(id)) continue;
-                double ready=now+distance/(30*PenSpeed);
-                double eta=ready+distance/RaidSpeed(id,distance);
+                int enemy=SiteOwner(site);
+                if (enemy==0 || enemy==id) continue;
+                double duration=RaidDuration(site,id);
+                if (double.IsInfinity(duration)) continue;
+                double eta=now+duration;
                 int defense=Available(enemy);
                 double danger=0;
                 int committed=0;
@@ -79,26 +54,22 @@ namespace Anty
                 {
                     if (t.Player==id && t.Target==enemy && t.Arrival<=eta) committed++;
                     if (!t.IsRaid && t.Player==enemy && t.Arrival<=eta) defense++;
-                    if (t.Player!=id && !t.IsRaid && t.Arrival>ready)
+                    if (t.Player!=id && !t.IsRaid)
                         danger+=.1;
                 }
                 if (committed>defense || defense>=ants[id]) continue;
                 defense-=committed;
-                candidate.Clear();
-                candidate.cells.Add(starts[id]);
-                candidate.lengths.Add(0);
-                if (!Append(candidate,starts[enemy],Limit(id))) continue;
+                // Longer routes leave the attacker exposed to cuts for longer.
+                danger+=duration*.08;
                 double score=(defense==0 ? .92 : .35)/(1+danger);
                 if (Available(id)==1) score*=.55;
                 if (profiles[id]==Style.Aggressive) score*=1.4;
                 if (profiles[id]==Style.Defensive) score*=.65;
                 if (Ticks>5400) score*=1.5;
-                if (score>priority) { best=enemy; priority=score; }
+                if (IsOutpost(site)) score*=.8;
+                if (score>priority) { best=site; priority=score; }
             }
-            if (best==0 || strategy.NextDouble()>=priority*Aggression || !BeginRaid(starts[id],id)) return false;
-            targets[id]=best;
-            drawn[id]=0;
-            return true;
+            return best!=0 && strategy.NextDouble()<priority*Aggression && Invade(best,id);
         }
         void AdvanceSketch(int id)
         {
@@ -139,13 +110,12 @@ namespace Anty
             if (Finished) return;
             for (int id=first;id<=6;id++)
             {
-                DrawAttack(id);
                 if (Threat(id)!=null && Available(id)<=1) plans[id].points.Clear();
                 AdvanceSketch(id);
                 if (ants[id]==0 || Ticks < decisions[id]) continue;
                 decisions[id] = Ticks+DecisionDelay();
                 Invest(id);
-                if (plans[id].points.Count>0 || targets[id]!=0 || Available(id)==0 ||
+                if (plans[id].points.Count>0 || Available(id)==0 ||
                     ants[id]-Available(id) >= (Ticks<1800 ? 2 : 3)) continue;
                 if (Threat(id)!=null && Available(id)<=1) continue;
                 if (PlanAttack(id)) continue;
@@ -189,6 +159,11 @@ namespace Anty
                     edge.Add(new Cell(x,y));
             }
             if (edge.Count==0) return;
+            // Break long duels by advancing from the front nearest the enemy home.
+            int rival=0;
+            if (hasBases && Alive==2 && Ticks>=9000)
+                for (int other=1;other<=6;other++)
+                    if (other!=id && ants[other]>0) rival=other;
             Array.Clear(risk,0,risk.Length);
             foreach (var trip in trips)
                 for (int i=0;i<trip.Path.Count;i++)
@@ -199,7 +174,6 @@ namespace Anty
                 {
                     foreach (var cell in other==1 && drawingPlayer==1 ? draft : plans[other].points)
                         risk[cell.Index]=-2;
-                    foreach (var cell in RaidDraft(other)) risk[cell.Index]=-2;
                 }
             Style style=profiles[id];
             double neutral=style==Style.Expansionist?1.3:style==Style.Economic?1.2:1;
@@ -214,6 +188,12 @@ namespace Anty
             for (int attempt=0;attempt<96 && candidates<CandidateLimit;attempt++)
             {
                 var p = edge[strategy.Next(edge.Count)];
+                if (rival!=0)
+                    for (int k=0;k<10;k++)
+                    {
+                        var front=edge[strategy.Next(edge.Count)];
+                        if (Cell.Distance(front,starts[rival])<Cell.Distance(p,starts[rival])) p=front;
+                    }
                 int axis = strategy.Next(4);
                 int dx = axis==0 ? 1 : axis==1 ? -1 : 0;
                 int dy = axis==2 ? 1 : axis==3 ? -1 : 0;
@@ -240,6 +220,14 @@ namespace Anty
                     score += risk[cell.Index]*(risk[cell.Index]>0 ? attack : caution)*(fragile ? 2 : 1);
                 }
                 score *= (.85+.3*strategy.NextDouble()) / (depth*2+span);
+                if (rival!=0)
+                {
+                    var goal=starts[rival];
+                    int along=(goal.X-p.X)*dx+(goal.Y-p.Y)*dy;
+                    int across=((goal.Y-p.Y)*dx-(goal.X-p.X)*dy)*side;
+                    if (along>0 && along<=depth && across>=0 && across<=span) score+=10000;
+                    else score+=Cell.Distance(p,goal)-Cell.Distance(At(depth,span/2),goal);
+                }
                 if (score<=best) continue;
                 best=score;
                 start=p; a=At(depth,0); b=At(depth,span); end=At(0,landing);

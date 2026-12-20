@@ -29,7 +29,7 @@ namespace Anty
         void Launch(Trip trip)
         {
             trip.Serial=++sequence;
-            trip.MaxLength=Limit(trip.Player);
+            trip.MaxLength=trip.IsRaid ? double.PositiveInfinity : Limit(trip.Player);
             Launched?.Invoke(trip);
             foreach (var other in trips)
                 if (other.Player != trip.Player) Schedule(trip, other);

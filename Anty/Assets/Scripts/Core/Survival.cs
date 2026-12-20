@@ -27,6 +27,8 @@ namespace Anty
             if (hasBases) Array.Copy(bases,starts,bases.Length);
             Array.Copy(map,owners,owners.Length);
             Array.Copy(counts,ants,ants.Length);
+            for (int site=1;site<=6;site++)
+                if (!hasBases || ants[site]==0) siteOwners[site]=0;
             Array.Clear(areas,0,areas.Length);
             foreach (int id in owners) if (id > 0) areas[id]++;
             CheckSurvival();
@@ -37,7 +39,6 @@ namespace Anty
             Array.Clear(visited,0,visited.Length);
             largest.Clear();
             double closest=double.PositiveInfinity;
-            bool keptHome=false;
             for (int index = 0; index < owners.Length; index++)
             {
                 if (owners[index] != id || visited[index]) continue;
@@ -57,14 +58,12 @@ namespace Anty
                 y=y/component.Count-centerY[id];
                 double distance=x*x+y*y;
                 // Row-major order resolves the remaining exact centroid tie.
-                bool containsHome=hasBases && component.Contains(starts[id].Index);
-                if (containsHome || (!keptHome && (component.Count > largest.Count ||
-                    (component.Count==largest.Count && distance<closest-Epsilon))))
+                if (component.Count > largest.Count ||
+                    (component.Count==largest.Count && distance<closest-Epsilon))
                 {
                     foreach (int n in largest) owners[n] = 0;
                     largest.Clear();
                     largest.AddRange(component);
-                    keptHome=containsHome;
                     closest=distance;
                 }
                 else foreach (int n in component) owners[n] = 0;
@@ -84,7 +83,11 @@ namespace Anty
             for (int i = trips.Count-1; i >= 0; i--)
             {
                 Trip t = trips[i];
-                if (t.IsRaid) continue;
+                if (t.IsRaid)
+                {
+                    if (SiteOwner(t.Destination)!=t.Target) trips.RemoveAt(i);
+                    continue;
+                }
                 if (Owner(t.Path[0]) != t.Player || Owner(t.Path[^1]) != t.Player) Kill(t);
             }
             if (draft.Count > 0 && Owner(draft[0]) != drawingPlayer) Cancel();
@@ -97,12 +100,13 @@ namespace Anty
             {
                 if (ranks[id]!=0 || (defeated[id]==Defeat.None && ants[id]>0 && areas[id]>=24)) continue;
                 if (defeated[id]==Defeat.None) defeated[id]=ants[id]==0 ? Defeat.NoAnts : Defeat.Area;
-                CancelRaid(id);
                 plans[id].points.Clear();
                 plans[id].samples.Clear();
                 eliminated |= 1 << id;
                 Alive--;
                 areas[id] = 0;
+                for (int site=1;site<=6;site++)
+                    if (siteOwners[site]==id) siteOwners[site]=0;
                 for (int i = 0; i < owners.Length; i++)
                     if (owners[i] == id) owners[i] = 0;
                 Revision++;

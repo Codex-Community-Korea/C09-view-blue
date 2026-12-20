@@ -20,6 +20,8 @@ namespace Anty
             public readonly IReadOnlyList<Cell> Path;
             public int Player { get; }
             public int Target { get; }
+            public int Destination { get; }
+            public int Source { get; }
             public bool IsRaid => Target!=0;
             public double Departure => Times[0];
             public double Arrival => Times[^1];
@@ -31,9 +33,11 @@ namespace Anty
             public double Velocity { get; }
             public IReadOnlyList<Cell> Preview { get; internal set; }
             internal readonly double[] Times;
-            internal Trip(int player, List<Cell> path, double start, double speed, double length, int target=0)
+            internal Trip(int player, List<Cell> path, double start, double speed, double length, int target=0, int destination=0, int source=0)
             {
                 Target = target;
+                Destination = destination;
+                Source = source;
                 Player = player;
                 Path = path;
                 Length = length;
@@ -84,7 +88,6 @@ namespace Anty
         public void Begin(Cell c, int player = 1)
         {
             Cancel();
-            if (player>=1 && player<=6) CancelRaid(player);
             if (Finished || player < 1 || player > 6 || Available(player) == 0 || Owner(c) != player) return;
             drawingPlayer = player;
             draft.Add(c);
@@ -209,10 +212,16 @@ namespace Anty
                 trips.Remove(trip);
                 Rasterize(trip.Preview,c => { if (prior[c.Index]>=0) owners[c.Index]=trip.Player; });
             }
+            FinishCapture(false);
+        }
+
+        void FinishCapture(bool raid)
+        {
+            int transferred=TransferSites(raid);
             Array.Clear(centerX,0,7);
             Array.Clear(centerY,0,7);
             Array.Clear(stolenBy,0,7);
-            int affected=0;
+            int affected=transferred;
             for (int n=0;n<owners.Length;n++)
             {
                 int old=prior[n], next=owners[n];
@@ -228,17 +237,20 @@ namespace Anty
             for (int id=1;id<=6;id++)
                 if ((affected & (1<<id))!=0)
                 {
-                    centerX[id]/=areas[id];
-                    centerY[id]/=areas[id];
-                    if (hasBases && Owner(starts[id])!=id) defeated[id]=Defeat.Occupied;
-                    KeepLargest(id);
+                    if (hasBases) KeepAnchored(id);
+                    else
+                    {
+                        centerX[id]/=areas[id];
+                        centerY[id]/=areas[id];
+                        KeepLargest(id);
+                    }
                 }
             Array.Clear(areas,0,7);
             for (int n=0;n<owners.Length;n++)
             {
                 int old=prior[n], next=owners[n];
                 if (next>0) areas[next]++;
-                if (old<=0 || old==next) continue;
+                if (raid || old<=0 || old==next) continue;
                 if (next>0) colonies[next].bonus+=.25*Stacks(next,Card.Invasion);
                 else if (stolenBy[old]>0)
                 {
@@ -247,7 +259,13 @@ namespace Anty
                 }
             }
             RemoveDetached();
-            foreach (var active in trips) if (!active.IsRaid) active.Preview=CloseLoop(active.Path,active.Player);
+            for (int i=trips.Count-1;i>=0;i--)
+            {
+                var active=trips[i];
+                if (active.IsRaid) continue;
+                active.Preview=CloseLoop(active.Path,active.Player);
+                if (active.Preview.Count==0) Kill(active);
+            }
             Revision++;
         }
     }

@@ -11,7 +11,7 @@ public class MatchBenchmark
     {
         var durations = new int[30];
         int inRange=0, stalled=0;
-        TestContext.Out.WriteLine("seed,ticks,alive,winner,kills,losses,peak_area,map,straight_targets_by_seat,early_no_ants,early_area,early_occupied,early_invaded,first_trips,first_falls,raiders,wiped_raiders,warnings,responses,response_ticks,invaded");
+        TestContext.Out.WriteLine("seed,ticks,alive,winner,kills,losses,peak_area,map,reachable_targets_by_seat,early_no_ants,early_area,early_occupied,early_invaded,first_trips,first_falls,raiders,wiped_raiders,warnings,responses,response_ticks,invaded");
         for (int seed=1;seed<=durations.Length;seed++)
         {
             var match = new Expansion(seed);
@@ -20,9 +20,7 @@ public class MatchBenchmark
             for (int b=1;b<=6;b++)
             {
                 if (a==b) continue;
-                match.BeginRaid(match.StartCell(a),a);
-                if (match.DragRaid(match.StartCell(b),a)) reachable[a]++;
-                match.CancelRaid(a);
+                if (match.RaidPath(b,a)!=null) reachable[a]++;
             }
             var early=new int[5];
             var first=new Trip[7];

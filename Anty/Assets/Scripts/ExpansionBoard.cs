@@ -96,7 +96,9 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Text(new Rect(145,190,1020,38),$"평균 생존 {history.seconds/total}초    최대 영토 {history.peak}    처치 {history.kills}    손실 {history.losses}    강화 Q {history.upgrades[0]} / W {history.upgrades[1]} / E {history.upgrades[2]}",23,Navy);
         int favorite=0;
         for (int i=1;i<18;i++) if (history.cards[i]>history.cards[favorite]) favorite=i;
-        Text(new Rect(145,230,970,40),"자주 고른 증강    "+(history.cards[favorite]==0?"없음":Names[favorite]+" ×"+history.cards[favorite]),23,Blue);
+        Text(new Rect(145,230,167,40),"자주 고른 증강",23,Blue);
+        if (history.cards[favorite]>0) Icon(cardIcons[favorite],new Vector2(330,250),47);
+        Text(new Rect(358,230,750,40),history.cards[favorite]==0?"없음":Names[favorite]+" ×"+history.cards[favorite],23,Blue);
         for (int i=0;i<6 && i+historyPage*6<history.recent.Count;i++)
         {
             var e=history.recent[i+historyPage*6];
@@ -127,6 +129,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         font=Resources.Load<Font>("Gaegu-Bold");
         paper=new Texture2D(Width,Height,TextureFormat.RGBA32,false) {filterMode=FilterMode.Point};
         LoadInk();
+        LoadAugments();
     }
 
     void OnApplicationFocus(bool focused) { if (!focused) StopDrawing(); }
@@ -173,7 +176,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
 
     void Roll()
     {
-        if (game.Reroll(1)) sound.Play(Cue.Offer);
+        if (game.Reroll(1)) { dealtAt=Time.time; sound.Play(Cue.Offer); }
         else Feedback("금화가 부족해요",Cue.Invalid);
     }
 
@@ -226,11 +229,11 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         UpdateOffers();
         if (protectedBefore && !Me.Protected) shieldBreak=Time.time+1;
         Guide();
-        if (deadline==0 && Me.Deadline!=0) sound.Play(Cue.Offer);
+        if (deadline==0 && Me.Deadline!=0) { dealtAt=Time.time; sound.Play(Cue.Offer); }
         if (deadline>0 && Me.Deadline==0) Feedback("증강 자동 선택",Cue.Pick);
         if (Me.Losses>losses) Feedback("개미를 잃었어요!",Cue.Loss);
         else if (Me.Kills>kills) Feedback("흔적 끊기 성공!",Cue.Hit);
-        else if (game.Area>previous) sound.Play(Cue.Capture);
+        else if (game.Area>previous && flash<=Time.time) sound.Play(Cue.Capture);
         if (HandleWheel(k)) return;
         if (k!=null)
         {
@@ -359,8 +362,8 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         {
             string[] help={
                 "01   파란 땅에서 드래그하고 돌아오면 개미가 출발합니다. 놓거나 Esc로 취소하세요.",
-                "02   우클릭으로 내 본진에서 적 본진까지 연결하고 놓으세요. 침공은 땅을 얻지 못합니다.",
-                "03   도착 시 대기 개미와 1대1 교환합니다. 방어가 0이거나 본진을 점령당하면 탈락합니다.",
+                "02   적 거점을 좌클릭하면 가장 가까운 본진이나 전초기지에서 자동으로 침공합니다.",
+                "03   본진 함락 시 반경 12셀의 적 땅과 전초기지를 얻습니다. 모든 거점이 개미를 공유합니다.",
                 "04   Space를 누르고 방향을 골라 놓거나 Q 개미, W 속도, E 길이로 강화하세요.",
                 "05   30초마다 1·2·3으로 증강 선택, R로 다시 뽑기. 15초가 지나면 자동 선택됩니다.",
                 "06   확장 개미만 적의 실선을 끊습니다. 침공선도 노출됩니다. 몸이 부딪히면 둘 다 죽습니다."
@@ -376,13 +379,6 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         "쾌속 행군","넓은 획","풍년","침략 보너스","긴급 보급","짧고 굵게",
         "대군체","방탄 잉크","장거리 질주","절단의 대가","반격 태세","사냥의 보상"
     };
-    static readonly string[] Descriptions={
-        "속도 +2","최대 길이 +6","개미 +1","생산량 +10%","개미 가격 ×0.95","흔적 처치 +25 금화",
-        "속도 +5","최대 길이 +15","생산량 +25%","빼앗은 칸당 +0.25","손실당 +50 금화","45% 이하 속도 +25%",
-        "개미 +2","라운드당 흔적 방어 1회","75% 이상 속도 +35%","절단한 칸당 +0.3","손실 후 다음 속도 +50%","처치 시 개미 +1 / 15초"
-    };
-    static readonly string[] Tiers={"일반","희귀","전설"};
-    static readonly Color[] Colors={Paper,new Color32(145,218,242,255),Gold};
     static string Clock(int tick) => $"{tick/1800:00}:{tick/30%60:00}";
 
     void Match()
@@ -428,20 +424,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             }
             confirming=true;
         }
-        if (Me.Deadline>0)
-        {
-            Text(new Rect(1000,120,265,42),$"증강 선택   {(Me.Deadline-game.Ticks+29)/30}초",27,Gold);
-            for (int i=0;i<3;i++)
-            {
-                int card=(int)Me.Option(i),tier=card/6;
-                Rect r=new(1000,174+i*126,260,115);
-                if (Button(r,$"{i+1}    {Tiers[tier]}    {Names[card]}\n{Descriptions[card]}",Colors[tier],Navy,21))
-                    Pick(i);
-                if (termite) GUI.DrawTexture(new Rect(r.x+113,r.y+80,34,34),termite);
-            }
-            if (Button(new Rect(1000,558,260,68),$"      R   다시 뽑기  {Me.RollCost:0} 금화",Gold,Navy,20)) Roll();
-            Icon(reroll,new Vector2(1028,592),48);
-        }
+        if (Me.Deadline>0) DrawOffers();
         else
         {
             Text(new Rect(1000,116,265,38),$"대기 {game.Idle}/{game.Ants(1)}   처치 {Me.Kills}   손실 {Me.Losses}",19,Paper);
@@ -461,15 +444,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
                 Text(new Rect(r.x+203,r.y+8,55,36),$"{price:0}",19,Navy);
                 Text(new Rect(r.x+81,r.y+43,175,36),actions[i],21,Navy);
             }
-            Text(new Rect(1000,475,260,40),Me.Protected?"방어막 충전됨":Me.Charged?"반격 준비됨":"보유 증강",24,Gold);
-            int row=0;
-            for (int i=0;i<18;i++)
-                if (Me.Count((Card)i)>0)
-                {
-                    int col=row%2;
-                Text(new Rect(1000+col*133,510+row/2*17,133,17),$"{Names[i]} ×{Me.Count((Card)i)}",15,Colors[i/6]);
-                    row++;
-                }
+            DrawInventory();
         }
         GUI.enabled=enabled;
         DrawFooter();
@@ -479,7 +454,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
     void DrawFooter()
     {
         Text(new Rect(20,664,960,48),flash>Time.time ? notice :
-            "좌클릭 확장   /   우클릭 본진 침공   /   Space 강화   /   휠 확대·축소   /   Esc 취소",22,Paper);
+            "내 땅 드래그 확장   /   적 거점 좌클릭 침공   /   Space 강화   /   휠 확대·축소   /   Esc 취소",22,Paper);
     }
 
     void DrawPaths()
@@ -517,15 +492,14 @@ public sealed partial class ExpansionBoard : MonoBehaviour
             for (int j=1;j<sketch.Count;j+=2)
                 Stroke(Center(sketch[j-1]),Center(sketch[j]),Color.Lerp(Ink[id],Paper,.25f),4,j);
         }
-        for (int id=1;id<=6;id++)
+        if (Targeting && game.Idle>0 && game.RaidPath(hoverBase) is { } line)
         {
-            var line=game.RaidDraft(id);
-            for (int i=1;i<line.Count;i+=2)
+            for (int i=1;i<line.Count;i+=3)
             {
                 var from=Center(line[i-1]);
                 var to=Center(line[i]);
-                Stroke(from,to,Navy,8,i);
-                Stroke(from,to,Ink[id],5,i);
+                Stroke(from,to,Navy,6,i);
+                Stroke(from,to,Gold,3,i);
             }
         }
         for (int i=1;i<game.Draft.Count;i++)
@@ -573,13 +547,7 @@ public sealed partial class ExpansionBoard : MonoBehaviour
         Text(new Rect(155,85,980,100),$"{title}    /    {game.Rank(1)}위",66,Blue);
         Text(new Rect(155,188,990,62),$"생존 시간 {Clock(endTick)}     최대 영토 {Me.Peak}     최종 영토 {finalArea}     처치 {Me.Kills}     손실 {Me.Losses}",29,Navy);
         Text(new Rect(155,260,985,42),$"획득 증강    /    {LevelName(game.Level)}    /    MAP0{game.Template}    /    시드 {matchSeed}     /     {(game.Finished ? game.Winner==0 ? "공동 탈락" : $"승자 {TeamColors[game.Winner]}" : "경기 진행 중")}",24,Blue);
-        int n=0;
-        for (int i=0;i<18;i++)
-            if (Me.Count((Card)i)>0)
-            {
-                Text(new Rect(155+n%3*320,315+n/3*33,315,33),$"{Names[i]} ×{Me.Count((Card)i)}",23,Navy);
-                n++;
-            }
+        DrawFinalHand();
         if (Button(new Rect(155,545,280,68),"다시 시작",Blue,Color.white,30)) StartMatch();
         else if (Button(new Rect(460,545,240,68),"메뉴",Navy,Paper)) page=Page.Menu;
         else if (!game.Finished && Button(new Rect(725,545,245,68),"관전",Gold,Navy))

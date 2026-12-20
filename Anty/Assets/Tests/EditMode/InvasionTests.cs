@@ -6,7 +6,7 @@ public class InvasionTests
 {
     Expansion g;
     Cell[] homes;
-    void Setup(int attackers=2,int defenders=1,int distance=48,int third=0,bool wall=false)
+    void Setup(int attackers=2,int defenders=1,int distance=48,int third=0,bool wall=false,bool sealedMap=false)
     {
         homes=new[]{default, new Cell(20,50),new Cell(20+distance,50),new Cell(40,65)};
         int[] counts={0,attackers,defenders,third,0,0,0};
@@ -19,6 +19,8 @@ public class InvasionTests
                 map[homes[id].Index+x+y*Width]=id;
         }
         if (wall) map[40+50*Width]=-1;
+        if (sealedMap)
+            for (int y=0;y<Height;y++) map[40+y*Width]=-1;
         g=new Expansion(map,counts,25,homes,76);
     }
 
@@ -29,8 +31,7 @@ public class InvasionTests
 
     void Send(int from=1,int to=2)
     {
-        Assert.True(g.BeginRaid(homes[from],from));
-        Assert.True(g.FinishRaid(homes[to],from));
+        Assert.True(g.Invade(to,from));
     }
 
     void Expand(int id,int x,int y,int depth,int width)
@@ -41,41 +42,90 @@ public class InvasionTests
         g.Drag(new Cell(x+width,y));
     }
 
-    [Test] public void H01_CurvedPathDoesNotLaunchOnReentry()
+    [Test] public void H01_OneClickLaunchesBeyondTheExpansionLimit()
     {
-        Setup();
-        Assert.True(g.BeginRaid(new Cell(21,51)));
-        Assert.True(g.DragRaid(new Cell(20,57)));
-        Assert.True(g.DragRaid(new Cell(23,57)));
-        Assert.True(g.DragRaid(new Cell(23,53)));
+        Setup(1,2,300);
+        Assert.AreEqual(76,g.Limit(1));
+        Assert.AreEqual(15,g.RaidDuration(2),1e-8);
         Assert.IsEmpty(g.Trips);
-        Assert.Greater(g.RaidDraft(1).Count,1);
-        Assert.True(g.FinishRaid(new Cell(69,51)));
+        Send();
         Assert.AreEqual(homes[1],g.Trips[0].Path[0]);
         Assert.AreEqual(homes[2],g.Trips[0].Path[^1]);
-        Assert.Greater(g.Trips[0].Length,48);
-        g.CancelRaid();
-        Assert.AreEqual(1,g.Trips.Count);
+        Assert.AreEqual(300,g.Trips[0].Length);
+        Assert.AreEqual(0,g.Idle);
+        Assert.False(g.Invade(2));
+        Tick(449);
+        Assert.AreEqual(2,g.Available(2));
+        Tick(1);
+        Assert.AreEqual(1,g.Available(2));
     }
 
-    [Test] public void H02_InvalidCommandsSpendNothing()
+    [Test] public void H02_InvalidTargetsSpendNothing()
     {
-        Setup(wall:true);
-        Assert.False(g.BeginRaid(new Cell(14,50)));
-        Assert.True(g.BeginRaid(homes[1]));
-        Assert.False(g.FinishRaid(homes[2]));
-        Assert.True(g.BeginRaid(homes[1]));
-        Assert.False(g.FinishRaid(new Cell(30,52)));
-        Assert.True(g.BeginRaid(homes[1]));
-        Assert.False(g.FinishRaid(homes[1]));
-        Assert.True(g.BeginRaid(homes[1]));
-        Assert.True(g.DragRaid(new Cell(30,50)));
-        Assert.False(g.DragRaid(new Cell(22,50)));
+        Setup();
+        Assert.False(g.Invade(0));
+        Assert.False(g.Invade(1));
+        Assert.False(g.Invade(3));
+        Assert.False(g.Invade(7));
+        Assert.False(g.Invade(2,0));
         Assert.AreEqual(2,g.Idle);
-        Setup(distance:77);
-        Assert.True(g.BeginRaid(homes[1]));
-        Assert.False(g.FinishRaid(homes[2]));
+        Assert.IsEmpty(g.Trips);
+    }
+
+    [Test] public void H02_RouteDetoursAroundWallsWithoutCuttingCorners()
+    {
+        Setup(distance:110,wall:true);
+        var path=g.RaidPath(2);
+        double eta=g.RaidDuration(2);
+        Send();
+        Assert.Greater(g.Trips[0].Length,110);
+        Assert.AreEqual(eta,g.Trips[0].Arrival,1e-8);
+        CollectionAssert.AreEqual(path,g.Trips[0].Path);
+        for (int i=1;i<path.Count;i++)
+        {
+            var a=path[i-1];
+            var b=path[i];
+            Assert.LessOrEqual(Cell.Distance(a,b),1.415);
+            Assert.GreaterOrEqual(g.Owner(b),0);
+            Assert.GreaterOrEqual(g.Owner(new Cell(a.X,b.Y)),0);
+            Assert.GreaterOrEqual(g.Owner(new Cell(b.X,a.Y)),0);
+        }
+    }
+
+    [Test] public void H02_SealedBaseCannotSpendAnAnt()
+    {
+        Setup(sealedMap:true);
+        Assert.IsNull(g.RaidPath(2));
+        Assert.False(g.Invade(2));
         Assert.AreEqual(2,g.Idle);
+    }
+
+    [Test] public void H08_OppositeDirectRaidsCollideBeforeEitherArrival()
+    {
+        Setup(2,2,160);
+        Send();
+        Send(2,1);
+        Tick(120);
+        Assert.IsEmpty(g.Trips);
+        Assert.AreEqual(1,g.Ants(1));
+        Assert.AreEqual(1,g.Ants(2));
+        Assert.False(g.Finished);
+    }
+
+    [Test] public void H02_AllGeneratedBasesAreReachableWithoutLengthUpgrades()
+    {
+        for (int seed=1;seed<=3;seed++)
+        {
+            var match=new Expansion(seed,limit:1);
+            for (int from=1;from<=6;from++)
+            for (int to=1;to<=6;to++)
+            {
+                if (from==to) continue;
+                var path=match.RaidPath(to,from);
+                Assert.AreEqual(match.StartCell(from),path[0]);
+                Assert.AreEqual(match.StartCell(to),path[^1]);
+            }
+        }
     }
 
     [TestCase(48,72)]
@@ -185,6 +235,8 @@ public class InvasionTests
         g.Drag(new Cell(24,53));
         Tick(70);
         Assert.AreEqual(Defeat.Occupied,g.Cause(2));
+        Assert.AreEqual(1,g.SiteOwner(2));
+        Assert.IsTrue(g.IsOutpost(2));
         Assert.AreEqual(1,g.Winner);
     }
 
@@ -243,16 +295,16 @@ public class InvasionTests
 
     [Test] public void H13_SimultaneousUnprotectedBasesFall()
     {
-        Setup(1,1);
-        g.BeginRaid(homes[1]);
-        g.DragRaid(new Cell(44,60));
-        g.FinishRaid(homes[2]);
-        g.BeginRaid(homes[2],2);
-        g.DragRaid(new Cell(44,40),2);
-        g.FinishRaid(homes[1],2);
-        Tick(78);
+        // Four attacks around a square arrive together without head-on collisions.
+        homes=new[]{default,new Cell(20,20),new Cell(68,20),new Cell(68,68),new Cell(20,68)};
+        int[] map=new int[Width*Height];
+        for (int id=1;id<=4;id++)
+        for (int y=-5;y<5;y++)
+        for (int x=-5;x<5;x++) map[homes[id].Index+x+y*Width]=id;
+        g=new Expansion(map,new[]{0,1,1,1,1,0,0},25,homes);
+        for (int id=1;id<=4;id++) Send(id,id%4+1);
+        Tick(72);
         Assert.AreEqual(0,g.Alive);
-        Assert.AreEqual(Defeat.Invaded,g.Cause(1));
-        Assert.AreEqual(Defeat.Invaded,g.Cause(2));
+        for (int id=1;id<=4;id++) Assert.AreEqual(Defeat.Invaded,g.Cause(id));
     }
 }
